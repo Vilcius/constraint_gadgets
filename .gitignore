@@ -57,3 +57,8 @@ final_experiment/tests/
 *.aux
 *.log
 *.out
+
+# Optimizer continuation state stays local; retain scientific gadget files.
+**/checkpoint.pkl
+**/checkpoint.previous.pkl
+**/.run.lock

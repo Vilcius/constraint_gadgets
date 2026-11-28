@@ -1,0 +1,9 @@
+{
+  "delta_gamma": 0.6,
+  "delta_beta": 0.3,
+  "cost_normalization": "max_abs_nonidentity_pauli",
+  "mixer_convention": "positive_generator_evolution_v1",
+  "shots": 10000,
+  "sampling_seed": 19,
+  "checkpoint_layers": 10
+}

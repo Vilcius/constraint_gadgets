@@ -2,6 +2,9 @@
 from pathlib import Path
 import nbformat as nbf
 ROOT=Path(__file__).resolve().parents[3]
+import sys
+sys.path.insert(0,str(ROOT))
+from final_experiment.random_cops.gate_budget_linear_ramp.notebook_cells import MARKDOWN as RAMP_MARKDOWN, CODE as RAMP_CODE
 nb=nbf.v4.new_notebook();cells=[]
 def md(s):cells.append(nbf.v4.new_markdown_cell(s))
 def code(s):cells.append(nbf.v4.new_code_cell(s))
@@ -468,6 +471,8 @@ retire_figure_exports(["uncompiled_additional_optimization_runtime",
                        "paired_compilation_time_all_methods_qaoa_p1",
                        "paired_recorded_training_time_all_methods_qaoa_p1"])
 ''')
+md(RAMP_MARKDOWN)
+code(RAMP_CODE)
 md('''## Reproducibility
 
 Completed depth records are saved once; frequent checkpoints contain the active optimizer state and scalar progress. NumPy uses the existing integer seed derivation with a different random sequence from JAX. Original saved depths are reused without retraining.''')

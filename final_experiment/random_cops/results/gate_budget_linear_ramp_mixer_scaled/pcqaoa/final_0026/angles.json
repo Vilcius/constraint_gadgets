@@ -1,0 +1,27 @@
+{
+  "layout": "native_gamma_then_generator_time_b",
+  "angles": [
+    [
+      0.035555555555555556,
+      0.3
+    ]
+  ],
+  "native_mixer_angles": [
+    [
+      0.3,
+      0.9424777960769379,
+      -0.6
+    ]
+  ],
+  "mixer_kinds": [
+    "xy",
+    "grover",
+    "rx"
+  ],
+  "mixer_convention": "positive_generator_evolution_v1",
+  "angle_scheme": "linear_ramp_mixer_scaled",
+  "delta_gamma": 0.6,
+  "delta_beta": 0.3,
+  "cost_normalization": 33.75,
+  "target_depth": 1
+}

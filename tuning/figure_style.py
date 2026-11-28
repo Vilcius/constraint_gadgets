@@ -6,8 +6,25 @@ import json
 import shutil
 import subprocess
 import warnings
+from functools import lru_cache
 
 import matplotlib as mpl
+from matplotlib import font_manager
+
+
+@lru_cache(maxsize=1)
+def publication_font():
+    """Use Beamer-style Latin Modern Sans, with bundled CM Sans as fallback."""
+    kpsewhich = shutil.which("kpsewhich")
+    if kpsewhich:
+        result = subprocess.run([kpsewhich, "lmsans10-regular.otf"],
+                                capture_output=True, text=True, check=False)
+        path = Path(result.stdout.strip())
+        if result.returncode == 0 and path.is_file():
+            for face in path.parent.glob("lmsans10-*.otf"):
+                font_manager.fontManager.addfont(str(face))
+            return font_manager.FontProperties(fname=str(path)).get_name()
+    return "cmss10"
 
 
 PALETTE = {
@@ -35,14 +52,18 @@ METHOD_COLORS = {
 
 
 def apply_publication_style():
-    """Apply the house style while retaining Computer Modern typography."""
+    """Apply publication styling with the user's Beamer-style sans default."""
+    family = publication_font()
     mpl.rcParams.update({
-        # Matplotlib ships the original Computer Modern Roman glyphs as
-        # cmr10.ttf.  Using them directly avoids a PGF/LaTeX failure changing
-        # the font partway through a notebook.
-        "font.family": "serif",
-        "font.serif": ["cmr10"],
-        "mathtext.fontset": "cm",
+        "font.family": "sans-serif",
+        "font.sans-serif": [family],
+        "mathtext.fontset": "custom",
+        "mathtext.rm": family,
+        "mathtext.sf": family,
+        "mathtext.it": family + ":italic",
+        "mathtext.bf": family + ":bold",
+        "mathtext.cal": "STIXNonUnicode:italic",
+        "mathtext.fallback": "stixsans",
         "axes.formatter.use_mathtext": True,
         "axes.unicode_minus": False,
         "font.size": 11.5,
@@ -117,17 +138,16 @@ def polish_figure(figure):
 
 
 class FigureWriter:
-    """Computer Modern PDF export with matching 300-DPI PNG previews."""
+    """Beamer-style sans PDF export with matching 300-DPI PNG previews."""
 
     def __init__(self, directory, latex=True, display_inline=False):
         apply_publication_style()
         self.directory = Path(directory)
         self.directory.mkdir(parents=True, exist_ok=True)
-        # Keep one deterministic renderer for every figure.  The bundled cmr10
-        # font is Computer Modern and does not depend on external TeX packages.
+        # Keep the same renderer and font throughout the notebook.
         self.latex = False
         self.display_inline = display_inline
-        self.font_status = "Matplotlib Computer Modern (cmr10)"
+        self.font_status = publication_font() + " (Beamer-style sans serif)"
 
     def save(self, figure, name):
         import matplotlib.pyplot as plt

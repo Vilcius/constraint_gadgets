@@ -13,13 +13,17 @@ def load_comparisons(output, budgets, references):
     output = Path(output)
     rows, completion = [], []
     original_cache = {}
+    timing_path = output / "reference_prefix_timings.json"
+    reference_timings = json.loads(timing_path.read_text()) if timing_path.exists() else {}
     manifest_hash = digest(list(references.values()))
 
     def original_depths(key, iid):
         cache_key = (key, iid)
         if cache_key not in original_cache:
-            source = HERE/'results'/key/iid/'depths.json'
-            original_cache[cache_key] = json.loads(source.read_text()) if source.exists() else []
+            source = HERE/'results/old'/key/iid/'depths.json'
+            original_cache[cache_key] = reference_timings.get(key, {}).get(iid)
+            if original_cache[cache_key] is None:
+                original_cache[cache_key] = json.loads(source.read_text()) if source.exists() else []
         return original_cache[cache_key]
 
     def uncompiled_depths(key, iid):
@@ -41,7 +45,8 @@ def load_comparisons(output, budgets, references):
         return result
 
     for key, label in LABELS.items():
-        directories = [output/key, *sorted(output.glob(f'{key}_qaoa_p*')),
+        directories = [*(([HERE/'results/old/gate_budget'/key]) if output.resolve() == (HERE/'results/gate_budget').resolve() else []),
+                       output/key, *sorted(output.glob(f'{key}_qaoa_p*')),
                        *sorted(output.glob(f'{key}_shard_*'))]
         directories = list(dict.fromkeys(path for path in directories if path.is_dir()))
         for directory in directories:

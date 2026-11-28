@@ -56,7 +56,7 @@ def main(method):
                         help='Read completed depths from an earlier gate-budget run')
     parser.add_argument('--output',type=Path)
     parser.add_argument('--manifest',type=Path,default=HERE/'artifacts/manifest.json')
-    parser.add_argument('--source',type=Path,default=HERE/'results'/method)
+    parser.add_argument('--source',type=Path,default=HERE/'results/old'/method)
     parser.add_argument('--database',type=Path,default=ROOT/'tuning/results/full/selected_vcg_db.pkl')
     parser.add_argument('--resource-dir',type=Path,default=HERE/'results/resource_estimates')
     parser.add_argument('--stateprep-resources',type=Path,default=HERE/'results/stateprep_resource_estimates/stateprep_circuit_resources.csv')
@@ -124,7 +124,7 @@ def main(method):
     config['source_run_identifier']=json.loads((args.source/'run.json').read_text())['identifier']
     # Keep the earlier two-reference output intact and import its finished depths.
     # New single-reference results use a different directory and provenance.
-    reuse = [HERE/'results/gate_budget'/method, *args.reuse_run]
+    reuse = [HERE/'results/old/gate_budget'/method, *args.reuse_run]
     sources = [args.source.resolve()]
     reused_runs = {}
     for directory in reuse:

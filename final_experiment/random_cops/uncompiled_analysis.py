@@ -27,7 +27,7 @@ def load_timing_pairs(here):
         directory=here/'results/uncompiled'/key
         for path in sorted(directory.glob('final_*/result.json')):
             new=json.loads(path.read_text());iid=new['instance_id']
-            oldpath=here/'results'/key/iid/'result.json'
+            oldpath=here/'results/old'/key/iid/'result.json'
             if not oldpath.exists():continue
             old=json.loads(oldpath.read_text())
             if new['depth']!=5 or old['depth']!=5:continue

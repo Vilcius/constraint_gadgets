@@ -15,16 +15,16 @@ The dataset, objectives, constraints, partition, squared-residual slack encoding
 
 StatePrep requires 18,483 additional depth optimizations beyond the original five-depth runs, before accounting for any completed gate-budget training. Existing results are never replaced with a shallower result when the target has not finished.
 
-The notebook automatically reads original saved target depths and completed gate-budget comparisons. The runner imports original depths and also reuses the longest committed prefix from the earlier output at `results/gate_budget/pcqaoa_stateprep/` (or `pcqaoa/`). Earlier two-reference outputs are retained as reuse sources, but their depth-five QAOA+ comparisons are not plotted or scheduled by the corrected runner. Imported settings, state probabilities and losses are verified against the current circuit.
+The notebook automatically reads original saved target depths and completed gate-budget comparisons. The runner imports original depths and also reuses the longest committed prefix from the earlier output at `results/old/gate_budget/pcqaoa_stateprep/` (or `pcqaoa/`). Earlier two-reference outputs are retained as reuse sources, but their depth-five QAOA+ comparisons are not plotted or scheduled by the corrected runner. Imported settings, state probabilities and losses are verified against the current circuit.
 
 A machine needs these existing inputs:
 
 - `final_experiment/random_cops/artifacts/manifest.json`
 - `results/resource_estimates/final_circuit_resources.csv`
 - `results/stateprep_resource_estimates/stateprep_circuit_resources.csv`
-- `results/pcqaoa_stateprep/`, including its run metadata and per-COP depths
-- `results/pcqaoa/` for optional regular VCG PC-QAOA
-- `results/qaoa_plus/` for saved one-layer QAOA+ results
+- `results/old/pcqaoa_stateprep/`, including its run metadata and per-COP depths
+- `results/old/pcqaoa/` for optional regular VCG PC-QAOA
+- `results/uncompiled/qaoa_plus/` for saved one-layer QAOA+ results
 - `tuning/results/full/selected_vcg_db.pkl` relative to the repository root
 
 Other `results/` paths are relative to `final_experiment/random_cops/`. Use the existing dataset.
@@ -82,3 +82,13 @@ Figures retain Computer Modern, method colors and separate PDF/PNG exports under
 python final_experiment/random_cops/gate_budget/build_notebook.py
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m unittest discover -s final_experiment/random_cops/tests -p test_gate_budget.py -v
 ```
+
+## Archived Fixed Linear-Ramp Comparison
+
+The uncalibrated fixed-ramp results are stored in `../results/old/gate_budget_linear_ramp/`. Their figures and summary table are in `../results/old/gate_budget/`. The active notebook and its builder no longer include this comparison. An unchanged copy of the notebook before removing that section is saved with the archived ramp results. Optimized gate-budget comparisons remain active.
+
+## Fixed Ramp with Mixer-Specific Angles
+
+The active notebook also compares the new fixed-ramp runs in `../results/gate_budget_linear_ramp_mixer_scaled/`. They retain the gate-budget target depths and apply Grover = pi*b, RX = -2*b, and XY = b. See `../gate_budget_linear_ramp/README.md` for commands. The archived shared-native-angle ramp is excluded.
+
+The tracked `results/gate_budget/reference_prefix_timings.json` retains only the archived prefix timing fields needed to subtract the old prefix before adding the uncompiled measurements. It does not supply compiled runtime comparisons. Full archives and optimizer checkpoints remain local and are not required for the current gate-budget figures.

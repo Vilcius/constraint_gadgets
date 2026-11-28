@@ -135,3 +135,15 @@ python final_experiment/random_cops/run_qaoa_plus.py run --uncompiled --workers 
 Replace `run` with `smoke` for a reduced test or `resume` to continue. For controlled timing comparisons, use the same hardware and CPU allocations and avoid competing workloads.
 
 The original final-results notebook has two appended timing figures: uncompiled cumulative optimization time through depth five, and paired original-compiled versus uncompiled optimization time. Its original cells, performance data and resource plots are unchanged. The new cells never start optimization. Compiled versus NumPy execution compares implementations, not JIT alone.
+
+## Archived Gate-Budget Linear Ramp
+
+The uncalibrated fixed-ramp experiment is retired. Its data are in `results/old/gate_budget_linear_ramp/`, and its figures and summary table are in `results/old/gate_budget/`. The active gate-budget notebook no longer plots these results. The saved metadata record the earlier shared-native-angle convention.
+
+## Archived Results
+
+Original compiled runs and superseded smoke outputs are stored in `results/old/`. Current notebook references use `results/uncompiled/`; optimized gate-budget comparisons use `results/gate_budget/`, and retired fixed-angle linear-ramp results are in `results/old/gate_budget_linear_ramp/`. The historical compiled comparison section reads the archive. Nothing was deleted.
+
+## Fixed Ramp with Mixer-Specific Angles
+
+The current fixed-ramp workflow applies the deterministic conversions Grover = pi*b, RX = -2*b, and XY = b. It uses the existing gate-budget depths without compilation or optimization. Run `run_gate_budget_linear_ramp_pcqaoa.py` or `run_gate_budget_linear_ramp_stateprep.py` with `run --workers 2 --threads 6`. Results are in `results/gate_budget_linear_ramp_mixer_scaled/` and are read by the gate-budget notebook. See `gate_budget_linear_ramp/README.md` for the schedule, saved-angle layout, resuming and smoke commands. The previous unscaled ramp remains archived.
