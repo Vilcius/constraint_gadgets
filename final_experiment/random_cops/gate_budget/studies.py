@@ -127,7 +127,7 @@ def run_instance(method, instance, budgets, config, output, run_id, source,
                 prepare_seconds=task['prepare_seconds'],
                 peak_memory_mb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024,
                 import_provenance=task['import_provenance'])
-            write_json(store.directory / f'comparison_qaoa_p{budget["reference_depth"]}.json', comparison)
+            write_json(store.directory / f'comparison_{config.get("comparison_prefix", "qaoa")}_p{budget["reference_depth"]}.json', comparison)
 
     def finish_depth(row):
         if row['identity'] != identity or row['depth'] != task['next_depth']:
@@ -198,7 +198,7 @@ def run_instance(method, instance, budgets, config, output, run_id, source,
             finish_depth(row)
         comparisons = []
         for budget in budgets:
-            path = store.directory / f'comparison_qaoa_p{budget["reference_depth"]}.json'
+            path = store.directory / f'comparison_{config.get("comparison_prefix", "qaoa")}_p{budget["reference_depth"]}.json'
             if not path.exists():
                 publish(json.loads(depth_path(store.directory, budget['target_depth']).read_text()))
             comparisons.append(json.loads(path.read_text()))
@@ -209,7 +209,7 @@ def run_instance(method, instance, budgets, config, output, run_id, source,
                    compile_seconds=0., prepare_seconds=task['prepare_seconds']))
         store.status('complete', depth=maximum)
         print(f'{method} {instance["id"]}: ' + ', '.join(
-            f'QAOA+ p={r["reference_depth"]}: PC p={r["depth"]}, P(opt)={r["p_optimal"]:.4f}'
+            f'{config.get("reference_method", "QAOA+")} p={r["reference_depth"]}: PC p={r["depth"]}, P(opt)={r["p_optimal"]:.4f}'
             for r in comparisons), flush=True)
     except Exception as error:
         import traceback

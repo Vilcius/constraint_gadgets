@@ -484,6 +484,9 @@ code(r'''for key,label in LABELS.items():
 print("Figure Fonts:",writer.font_status)
 print("Figure Directory:",FIGURE_DIR)
 ''')
+from final_experiment.random_cops.gate_budget.gm_notebook_cells import MARKDOWN as GM_MARKDOWN, CODE as GM_CODE
+md(GM_MARKDOWN)
+code(GM_CODE)
 nb.cells=cells
 nb.metadata={'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'},'language_info':{'name':'python','version':'3'}}
 path=ROOT/'final_experiment/random_cops/notebooks/gate_budget_results.ipynb'

@@ -61,7 +61,7 @@ def ensure_run(output, provenance):
 
 def smoke_selection(table, references):
     """Exercise depth one, the longest disjoint circuit, and a slack register."""
-    candidates = [table[table.target_depth == 1].iloc[0].to_dict(),
+    candidates = [table.sort_values("target_depth").iloc[0].to_dict(),
                   table[table.regime == "disjoint"].sort_values("target_depth").iloc[-1].to_dict()]
     slack = table[table.instance_id.map(lambda iid: references[iid]["n_slack_pcqaoa"] > 0)]
     candidates.append(slack.iloc[0].to_dict())
@@ -71,6 +71,7 @@ def smoke_selection(table, references):
 def main(method):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["run", "resume", "smoke", "status", "export"])
+    parser.add_argument("--reference-method", choices=["qaoa_plus", "gm_qaoa"], default="qaoa_plus")
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--threads", type=int, default=6)
     parser.add_argument("--config", type=Path, default=CONFIG)
@@ -87,7 +88,9 @@ def main(method):
         parser.error("Positive workers, threads and shard count, and a valid shard index are required")
     smoke = args.command == "smoke"
     suffix = f"_shard_{args.shard_index}" if args.shard_count > 1 else ""
-    output = (args.output or RESULTS / (("smoke_" if smoke else "") + method + suffix)).resolve()
+    results_root = (HERE / "results/gate_budget_linear_ramp_gm_p5"
+                    if args.reference_method == "gm_qaoa" else RESULTS)
+    output = (args.output or results_root / (("smoke_" if smoke else "") + method + suffix)).resolve()
     if args.command == "status":
         print(json.dumps(status_summary(output), indent=2))
         return 0
@@ -104,6 +107,7 @@ def main(method):
     from .schedule import linear_angles
     linear_angles(1, config["delta_gamma"], config["delta_beta"], 1.)
     config.update(method=method, angle_scheme=ANGLE_SCHEME, compiled=False,
+                  reference_method=args.reference_method, reference_depth=5 if args.reference_method == "gm_qaoa" else 1,
                   database=str(args.database.resolve()), profile="smoke" if smoke else "full")
     if smoke:
         config.update(shots=1000, checkpoint_layers=2)
@@ -111,7 +115,8 @@ def main(method):
     if manifest["hash"] != digest(manifest["instances"]):
         raise ValueError("Manifest hash mismatch")
     references = {row["id"]: row for row in manifest["instances"]}
-    table = budget_table(args.resource_dir, args.stateprep_resources, reference_depths=(1,))
+    table = budget_table(args.resource_dir, args.stateprep_resources, reference_depths=(config["reference_depth"],),
+                         reference_method="GM-QAOA" if args.reference_method == "gm_qaoa" else "QAOA+")
     table = table[table.method == method]
     if set(table.instance_id) != set(references):
         raise ValueError("Resource/dataset ID mismatch")
@@ -123,6 +128,8 @@ def main(method):
              HERE / "gate_budget/task_storage.py", ROOT / "tuning/storage.py",
              *sorted((ROOT / "core").glob("*.py")), args.database,
              args.resource_dir / "final_circuit_resources.csv", args.stateprep_resources]
+    if args.reference_method == "gm_qaoa":
+        files.append(HERE / "results/gm_resource_estimates/gm_circuit_resources.csv")
     source = {str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path):
               hashlib.sha256(path.read_bytes()).hexdigest() for path in files}
     provenance = dict(config=config, manifest_hash=manifest["hash"], source=source,

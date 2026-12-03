@@ -39,7 +39,7 @@ def worker(job):
 def export_results(output):
     import pandas as pd
     output=Path(output)
-    rows=[json.loads(p.read_text()) for p in sorted(output.glob('final_*/comparison_qaoa_p*.json'))]
+    rows=[json.loads(p.read_text()) for p in sorted(output.glob('final_*/comparison_*_p*.json'))]
     temporary=output/'comparisons.csv.tmp'
     pd.DataFrame(rows).to_csv(temporary,index=False)
     temporary.replace(output/'comparisons.csv')
@@ -50,7 +50,8 @@ def main(method):
     parser.add_argument('command',choices=['prepare','run','resume','smoke','status','export'])
     parser.add_argument('--workers',type=int,default=2)
     parser.add_argument('--threads',type=int,default=6)
-    parser.add_argument('--reference-depth',choices=['1'],default='1',
+    parser.add_argument('--reference-method',choices=['qaoa_plus','gm_qaoa'],default='qaoa_plus')
+    parser.add_argument('--reference-depth',choices=['1','5'],default=None,
                         help='The gate budget is QAOA+ at one layer')
     parser.add_argument('--reuse-run',type=Path,action='append',default=[],
                         help='Read completed depths from an earlier gate-budget run')
@@ -66,27 +67,37 @@ def main(method):
     if min(args.workers,args.threads,args.shard_count)<1 or not 0<=args.shard_index<args.shard_count:
         parser.error('Positive workers, threads and a valid shard index are required')
     smoke=args.command=='smoke'
-    references=[1]
-    suffix='_qaoa_p1'
+    reference_method = 'GM-QAOA' if args.reference_method == 'gm_qaoa' else 'QAOA+'
+    reference_depth = int(args.reference_depth or ('5' if args.reference_method == 'gm_qaoa' else '1'))
+    if args.reference_method == 'qaoa_plus' and reference_depth != 1:
+        parser.error('The existing QAOA+ comparison uses depth one')
+    if args.reference_method == 'gm_qaoa' and reference_depth != 5:
+        parser.error('GM-QAOA comparison uses depth five')
+    references=[reference_depth]
+    suffix=f'_{args.reference_method}_p{reference_depth}' if args.reference_method == 'gm_qaoa' else '_qaoa_p1'
+    if args.reference_method == 'gm_qaoa':
+        args.source = HERE/'results/uncompiled'/method
     output=(args.output or HERE/'results/gate_budget'/
             (f'smoke_{method}{suffix}' if smoke else f'{method}{suffix}')).resolve()
     if args.command=='status':
         report=status_summary(output)
-        report['comparison_results']={str(p):len(list(output.glob(f'final_*/comparison_qaoa_p{p}.json'))) for p in references}
+        report['comparison_results']={str(p):len(list(output.glob(f'final_*/comparison_*_p{p}.json'))) for p in references}
         print(json.dumps(report,indent=2));return 0
     if args.command=='export':export_results(output);return 0
     cpu.runtime_environment(args.threads)
     os.environ['JAX_ENABLE_X64']='true'
     manifest=json.loads(args.manifest.read_text())
     if manifest['hash']!=digest(manifest['instances']):raise ValueError('Manifest hash mismatch')
-    table=budget_table(args.resource_dir,args.stateprep_resources,reference_depths=references)
+    table=budget_table(args.resource_dir,args.stateprep_resources,reference_depths=references,reference_method=reference_method)
+    if args.reference_method == 'gm_qaoa':
+        table = table[table.method == method].copy()
     instances={r['id']:r for r in manifest['instances']}
     if set(table.instance_id)!=set(instances):raise ValueError('Resource/dataset ID mismatch')
     planning=HERE/'artifacts/gate_budget'
     planning.mkdir(parents=True,exist_ok=True)
     # prepare is deterministic planning only; execution writes its own snapshot.
     if args.command=='prepare':
-        path=planning/f'budgets_uncapped_qaoa_{args.reference_depth}.csv'
+        path=planning/f'budgets_uncapped_{args.reference_method}_{reference_depth}.csv'
         temporary=path.with_suffix('.csv.tmp');table.to_csv(temporary,index=False);temporary.replace(path)
         for name,group in table.groupby(['method','reference_depth']):
             print(name,{'COPs':len(group),'existing_target_depth':int((group.target_depth<=5).sum()),
@@ -96,7 +107,8 @@ def main(method):
         print(path);return 0
     config=json.loads((HERE/'config.json').read_text())
     config.update(method=method,manifest_hash=manifest['hash'],reference_depths=references,
-                  depth_cap=None,
+                  depth_cap=None,reference_method=reference_method,
+                  comparison_prefix='gm' if args.reference_method == 'gm_qaoa' else 'qaoa',
                   backend='NumPy manual adjoint; no JAX compilation',
                   database=str(args.database.resolve()),
                   random_generator='NumPy PCG64; same integer seed derivation as original runner',
@@ -124,7 +136,10 @@ def main(method):
     config['source_run_identifier']=json.loads((args.source/'run.json').read_text())['identifier']
     # Keep the earlier two-reference output intact and import its finished depths.
     # New single-reference results use a different directory and provenance.
-    reuse = [HERE/'results/old/gate_budget'/method, *args.reuse_run]
+    reuse = ([HERE/'results/gate_budget'/f'{method}_qaoa_p1']
+             if args.reference_method == 'gm_qaoa' else [HERE/'results/old/gate_budget'/method]) + args.reuse_run
+    if smoke and args.reference_method == 'gm_qaoa':
+        reuse = []  # Exercise one new optimizer depth instead of importing it.
     sources = [args.source.resolve()]
     reused_runs = {}
     for directory in reuse:
@@ -151,6 +166,8 @@ def main(method):
         ROOT/'core/dicke_state_prep.py',Path(__file__).with_name('optimization.py'),
         Path(__file__).with_name('task_storage.py'),Path(__file__).with_name('runtime.py'),args.database,
         args.resource_dir/'final_circuit_resources.csv',args.stateprep_resources]
+    if args.reference_method == 'gm_qaoa':
+        files.append(HERE/'results/gm_resource_estimates/gm_circuit_resources.csv')
     hashes={str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else str(p):
             hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
     provenance=dict(config=config,manifest_hash=manifest['hash'],source=hashes,
@@ -175,7 +192,7 @@ def main(method):
         cpus=cpu.physical_cpus();workers=min(args.workers,len(cpus),len(jobs))
         if not jobs:print('All selected tasks are complete');return 0
         threads=min(args.threads,max(1,len(cpus)//workers))
-        print(f'{len(jobs)} COPs; {workers} workers x {threads} physical cores; uncapped QAOA+ budgets {references}; no compilation',flush=True)
+        print(f'{len(jobs)} COPs; {workers} workers x {threads} physical cores; uncapped {reference_method} budgets {references}; no compilation',flush=True)
         context=mp.get_context('spawn');stop=context.Event();slots=context.Queue()
         for i in range(workers):slots.put(cpus[i*threads:(i+1)*threads])
         old={s:signal.getsignal(s) for s in (signal.SIGINT,signal.SIGTERM)}

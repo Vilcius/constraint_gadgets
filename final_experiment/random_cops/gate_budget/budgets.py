@@ -8,13 +8,17 @@ HERE = ROOT / 'final_experiment/random_cops'
 LABELS = {'pcqaoa':'PC-QAOA', 'pcqaoa_stateprep':'PC-QAOA (StatePrep)'}
 
 
-def budget_table(resource_dir=None, stateprep_resources=None, reference_depths=(1,)):
+def budget_table(resource_dir=None, stateprep_resources=None, reference_depths=(1,), reference_method='QAOA+', gm_resources=None):
     base = Path(resource_dir or HERE/'results/resource_estimates')
     original = pd.read_csv(base/'final_circuit_resources.csv')
     exact = pd.read_csv(stateprep_resources or
                         HERE/'results/stateprep_resource_estimates/stateprep_circuit_resources.csv')
-    references = {depth: original[(original.method=='QAOA+') &
-                   (original.gate_set=='nisq') & (original.depth==depth)]
+    reference_frame = (pd.read_csv(gm_resources or HERE/'results/gm_resource_estimates/gm_circuit_resources.csv')
+                       if reference_method == 'GM-QAOA' else original)
+    if reference_method not in ('QAOA+', 'GM-QAOA'):
+        raise ValueError('Unknown reference method')
+    references = {depth: reference_frame[(reference_frame.method==reference_method) &
+                   (reference_frame.gate_set=='nisq') & (reference_frame.depth==depth)]
                    .set_index('instance_id').total_gates for depth in reference_depths}
     if not references or not set(references).issubset({1,5}):
         raise ValueError('Reference depths must be 1 and/or 5')

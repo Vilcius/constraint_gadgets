@@ -92,3 +92,45 @@ The uncalibrated fixed-ramp results are stored in `../results/old/gate_budget_li
 The active notebook also compares the new fixed-ramp runs in `../results/gate_budget_linear_ramp_mixer_scaled/`. They retain the gate-budget target depths and apply Grover = pi*b, RX = -2*b, and XY = b. See `../gate_budget_linear_ramp/README.md` for commands. The archived shared-native-angle ramp is excluded.
 
 The tracked `results/gate_budget/reference_prefix_timings.json` retains only the archived prefix timing fields needed to subtract the old prefix before adding the uncompiled measurements. It does not supply compiled runtime comparisons. Full archives and optimizer checkpoints remain local and are not required for the current gate-budget figures.
+
+## GM-QAOA at Five Layers
+
+Compare exact-StatePrep PC-QAOA with the completed uncompiled GM-QAOA results
+at depth five. The budget is the total circuit count in
+`{RX, RY, RZ, H, X, Y, Z, T, S, CNOT}`, including initial preparation.
+PC-QAOA uses the largest whole number of layers within each COP's budget,
+with no depth cap. The resulting depths range from 3 to 33 (median 12).
+All 500 COPs fit at least one layer without exceeding the reference budget.
+
+```bash
+conda activate testWH
+python final_experiment/random_cops/run_gate_budget_stateprep.py prepare --reference-method gm_qaoa
+python final_experiment/random_cops/run_gate_budget_stateprep.py run --reference-method gm_qaoa --workers 2 --threads 6
+python final_experiment/random_cops/run_gate_budget_stateprep.py status --reference-method gm_qaoa
+```
+
+Repeat the `run` command, or use `resume`, after an interruption. Results are
+saved separately in `results/gate_budget/pcqaoa_stateprep_gm_qaoa_p5/`.
+The runner validates and imports completed prefixes from the uncompiled
+StatePrep runs and the previous QAOA+ gate-budget study, then extends only
+where necessary. Optimizer checkpoints retain the current Adam state.
+Compilation remains disabled. The optimizer, slack encoding, random seeds,
+restart budgets and sampling budgets are unchanged.
+
+The existing `notebooks/gate_budget_results.ipynb` includes this comparison
+in a separate final section. It reads available exact target depths before
+launch, reports completion, and exports figures to
+`results/gate_budget/figures/gm_p5/`. Timing totals use uncompiled depths 1–5
+and the saved optimization times for subsequent depths. Matching gates per
+circuit does not match the total classical optimization workload.
+
+The fixed linear-ramp comparison uses the same GM-QAOA p=5 budgets:
+
+```bash
+python final_experiment/random_cops/run_gate_budget_linear_ramp_stateprep.py run --reference-method gm_qaoa --workers 2 --threads 6
+```
+
+It keeps the mixer-scaled schedule (delta_gamma=0.6, delta_beta=0.3),
+performs no optimization or compilation, and saves separately under
+`results/gate_budget_linear_ramp_gm_p5/pcqaoa_stateprep/`. The GM comparison
+section in the gate-budget notebook reads these results as they finish.
