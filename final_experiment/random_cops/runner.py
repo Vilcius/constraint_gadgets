@@ -130,6 +130,8 @@ def main(method):
     parser.add_argument("--shard-count", type=int, default=1)
     parser.add_argument("--shard-index", type=int, default=0)
     args = parser.parse_args()
+    if method == 'gm_qaoa':
+        args.uncompiled = True
     if args.workers < 1 or args.threads < 1:
         parser.error("workers and threads must be positive")
     if args.shard_count < 1 or not 0 <= args.shard_index < args.shard_count:

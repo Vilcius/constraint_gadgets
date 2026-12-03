@@ -18,6 +18,20 @@ from final_experiment.random_cops.storage import TaskStore, digest, write_json
 
 class Simulator(PCSimulator):
     def __init__(self, instance, method, database):
+        if method == 'gm_qaoa':
+            from core.gm_qaoa import GMQAOA
+            self.model = GMQAOA(instance['Q'], instance['feasible_mask'])
+            self.n = self.model.n_total
+            self.initial = self.model.state.copy()
+            # Use the objective diagonal without a dense unitary or projector.
+            values = np.asarray(instance['objective_values'], dtype=float)
+            # Existing objective Hamiltonians omit the identity offset.
+            _, _, offset = base.qubo_to_ising(np.asarray(instance['Q']))
+            self.energy = values.copy()
+            self.phase_energy = values - offset
+            axes = np.arange(self.n)
+            self.operations = [('grover', self.initial, axes, axes)]
+            return
         if method in ('pcqaoa','pcqaoa_stateprep'):
             super().__init__(instance,method,database)
             return
@@ -100,7 +114,11 @@ def run_instance(method,instance,config,directory,run_id,manifest_hash,should_st
     start=time.perf_counter()
     database=Path(config['vcg_database'])
     if not database.is_absolute():database=original.ROOT/database
-    sim=Simulator(instance,method,database)
+    try:
+        sim=Simulator(instance,method,database)
+    except Exception:
+        store.status('failed', phase='preparation', traceback=traceback.format_exc())
+        raise
     task['prepare_seconds']=task.get('prepare_seconds',0.)+time.perf_counter()-start
     step=numpy_step(sim,config['learning_rate'])
     def cost(angles,*args):
@@ -133,12 +151,15 @@ def run_instance(method,instance,config,directory,run_id,manifest_hash,should_st
                         'initial_state':sim.model.initial_state}
                 task['depths'].append(row);task['optimizer']=None;store.save(task)
                 write_json(store.directory/'depths.json',task['depths'])
+        if method == 'gm_qaoa':
+            write_json(store.directory/'preparation.json', sim.model.preparation_metrics)
         final=task['depths'][-1]
         summary=dict(identity=identity,instance_id=instance['id'],method=method,
             n_x=instance['n_x'],depth=final['depth'],n_total=sim.n,n_slack=sim.model.n_slack,
             compiled=False,execution_backend=config['execution_backend'],compile_seconds=0.,
             optimize_seconds=sum(r['optimize_seconds'] for r in task['depths']),
             prepare_seconds=task['prepare_seconds'],
+            **({'preparation': sim.model.preparation_metrics} if method == 'gm_qaoa' else {}),
             probability_seconds=sum(r['probability_seconds'] for r in task['depths']),
             process_peak_rss_mb=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,
             **{k:final[k] for k in ('p_optimal','p_feasible','exact_p_optimal','exact_p_feasible')})

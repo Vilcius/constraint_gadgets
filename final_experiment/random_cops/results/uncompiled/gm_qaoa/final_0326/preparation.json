@@ -1,0 +1,8 @@
+{
+  "target_build_seconds": 0.00012626399984583259,
+  "target_bytes": 16384,
+  "feasible_count": 32,
+  "enumerated_in_runner": false,
+  "synthesis_performed": false,
+  "hamiltonian_build_seconds": 0.007479491003323346
+}

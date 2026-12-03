@@ -48,6 +48,7 @@ METHOD_COLORS = {
     "PC-QAOA (StatePrep)": PALETTE["violet"],
     "PenaltyQAOA": PALETTE["red_strong"],
     "QAOA+": PALETTE["teal"],
+    "GM-QAOA": "#C18A24",
 }
 
 

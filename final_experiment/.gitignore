@@ -84,3 +84,19 @@ random_cops/results/vcg_figures/**
 # Intermediate per-depth records and obsolete archives stay local.
 random_cops/results/gate_budget/**/depth_*.json
 random_cops/results/old/
+
+!random_cops/results/gm_resource_estimates/
+random_cops/results/gm_resource_estimates/**
+!random_cops/results/gm_resource_estimates/*.json
+!random_cops/results/gm_resource_estimates/*.csv
+
+# Short GM runner checks are local validation outputs.
+random_cops/results/uncompiled/smoke_*/
+
+# Generated presentation artifacts are recreated by the notebooks.
+random_cops/results/figures/
+random_cops/results/vcg_figures/
+random_cops/results/**/figures/
+random_cops/results/**/*.pdf
+random_cops/results/**/*.png
+/gate_normalized_performance.csv

@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 
 LABELS={'pcqaoa':'PC-QAOA','pcqaoa_stateprep':'PC-QAOA (StatePrep)',
-        'penaltyqaoa':'PenaltyQAOA','qaoa_plus':'QAOA+'}
+        'penaltyqaoa':'PenaltyQAOA','qaoa_plus':'QAOA+', 'gm_qaoa':'GM-QAOA'}
 
 def prefix_timing(root,key,iid,depth,manifest_hash=None):
     directory=Path(root)/key

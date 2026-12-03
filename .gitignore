@@ -62,3 +62,8 @@ final_experiment/tests/
 **/checkpoint.pkl
 **/checkpoint.previous.pkl
 **/.run.lock
+
+# Keep tuning data, but not generated figure exports.
+tuning/results/**/figures/
+tuning/results/**/*.pdf
+tuning/results/**/*.png
