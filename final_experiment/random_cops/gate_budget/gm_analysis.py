@@ -17,6 +17,9 @@ def load_gm_comparison(output=None):
                HERE/'results/uncompiled/pcqaoa_stateprep']
     timing_file = HERE/'results/gate_budget/reference_prefix_timings.json'
     historical = json.loads(timing_file.read_text()).get('pcqaoa_stateprep', {}) if timing_file.exists() else {}
+    from ..calibrated_linear_ramp.analysis import load_results as load_ramps
+    calibrated, _ = load_ramps(HERE/'results/gate_budget_linear_ramp_calibrated_gm_p5', budgets, instances)
+    calibrated_by_id = {r['instance_id']:r for r in calibrated.to_dict('records')}
     rows, progress = [], []
     for budget in budgets.to_dict('records'):
         iid, target = budget['instance_id'], budget['target_depth']
@@ -72,11 +75,8 @@ def load_gm_comparison(output=None):
         progress.append(dict(instance_id=iid, target_depth=target,
                              status=('available' if chosen else state),
                              source=chosen['source'] if chosen else None))
-        ramp = HERE/'results/gate_budget_linear_ramp_gm_p5/pcqaoa_stateprep'/iid/'result.json'
-        if ramp.exists():
-            record = json.loads(ramp.read_text())
-            if record['depth'] != target or record['gate_budget'] != budget['gate_budget']:
-                raise ValueError(f'Ramp budget mismatch: {iid}')
+        if iid in calibrated_by_id:
+            record=calibrated_by_id[iid]
             rows.append(dict(record, method='PC-QAOA (Linear Ramp)', n_x=instance['n_x'],
                              overlap_level=instance['o']))
         gm = HERE/'results/uncompiled/gm_qaoa'/iid/'depths.json'

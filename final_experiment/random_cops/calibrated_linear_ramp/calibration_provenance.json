@@ -1,0 +1,58 @@
+{
+  "selected_strict_linear": {
+    "family": "wide_followup",
+    "normalization": "initial_std",
+    "gamma": 1.6,
+    "beta": 0.9,
+    "shape": "linear",
+    "grover_gap": 2.0,
+    "depth_power": 0.0,
+    "depth_pivot": 20.0,
+    "id": "f34569b52bbe"
+  },
+  "validation_ranking": {
+    "818c19f2ca17": 0.3837759353477055,
+    "54d8fc1bec95": 0.3794982088016024,
+    "f34569b52bbe": 0.3791573029853055,
+    "dea23ca882c7": 0.37640703351429183,
+    "db2e57a69dff": 0.35860861191653576,
+    "10877c7a7251": 0.35427227175747744,
+    "bbf5d877138b": 0.25223681400469145,
+    "ed8d4af223a1": 0.1659566526003963
+  },
+  "selection_metric": "mean exact P(opt) on 100 validation COPs; primary-constraint groups held out",
+  "research_identity": "8039c9273a52c3dd9fd647bb21bb4fd42f548fa6edc304d6bb8f2708ee1b9981",
+  "research_source_hashes": {
+    "final_experiment/extension/ramp_research/run.py": "295fc9651832f409ab5938eeecf72306fb5a3a692c890e0b926eedd5035b6ac3",
+    "final_experiment/extension/ramp_research/evaluate.py": "70d4741e8436be0bc9431769f4c638ff6464b9648a8af1e7ea6db1b720898366",
+    "final_experiment/extension/ramp_research/schedules.py": "d8b69e63e765bdba9dcd45ca0529995173e87ac27df05e5905fa82a5e91f0fd9",
+    "final_experiment/random_cops/gate_budget_linear_ramp/simulator.py": "f51f7428fb987455a51a344e5b84467831b86be8945e20599e0990115509fc95",
+    "final_experiment/random_cops/gate_budget/simulator.py": "4526fafdffe582828e89dd9a5be4c89b51905674f4b515758efdda904010ed65",
+    "core/__init__.py": "cc543314180d0ce9f623dafbac22f9a1fb85c23d9e7e54c3094b0181db9edcd3",
+    "core/constraint_handler.py": "d36f9ff81d10d44939a8978d659a348d5b87280c19fe3f9cd16f8b2e15166403",
+    "core/constraint_state_prep.py": "a061306962e600a4f87544e3f3c7e9ca35c5025868990a7eb371dfc82356fb87",
+    "core/dicke_state_prep.py": "07f4e8315f43b19fe54f6682a248fe91bbb6b3283131475aaf3298cc5be30383",
+    "core/gm_qaoa.py": "2140f73363be2c1b5f34c440413f809db54f749180d0d9e0192b0d08413eb854",
+    "core/optimization.py": "3babc37cc0ee9d3602741a5d06980d712baa25d1fc0dcde7dc5416b387a6ac97",
+    "core/pc_qaoa.py": "37cff23f52d3c43bfc8a95901aa3d08d6ec94e7d537f873b50b259628919c3d4",
+    "core/penalty_heuristics.py": "0fe54ea1bf7ed778baa3d86c71224c8d0872fe3adab39275cdf4d355dd8f8a2f",
+    "core/penalty_qaoa.py": "a3e390cc96f7730c8d02807353e2cc66650833cb832db6ea693dbc90231eeb54",
+    "core/qaoa_base.py": "ad645de1749f11bc7a333272bb24c1fabb418e0dd1087bfa9fb348ded0b9011e",
+    "core/qaoa_plus.py": "cf15f5054dc54c57eaf2cfee56fd4da4d95647474fcc4bfdeed16cfcc0ee6387",
+    "core/resource_estimation.py": "42946a46ef83b8074d977e39fb3799ad94d0d992a9669b53c072b0548d911356",
+    "core/vcg.py": "f9d39cbc225dbaa76335815c4edb98e59216438785c3b93fdd58937e07d1d424"
+  },
+  "schedule_selected_by": "Highest validation mean among strict linear candidates; restriction to linear schedules requested after exploratory research",
+  "search_counts": {
+    "screen": 12300,
+    "train": 4800,
+    "refine": 13800,
+    "wide": 36300,
+    "validation": 800,
+    "test": 400,
+    "extension": 2000,
+    "test_ablation": 300,
+    "extension_ablation": 1500
+  },
+  "reference_for_calibration": "QAOA+ p=1 gate budgets; GM-QAOA is transfer without retuning"
+}

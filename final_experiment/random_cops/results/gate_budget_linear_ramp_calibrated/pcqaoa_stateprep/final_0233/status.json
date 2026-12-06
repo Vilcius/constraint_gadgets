@@ -1,0 +1,8 @@
+{
+  "status": "complete",
+  "updated": "2026-12-06T01:54:20.420916+00:00",
+  "identity": "1d681189f9ec21599e50fed55230dfa4d3c0a0974a491f563a762de735ff2df1",
+  "method": "pcqaoa_stateprep",
+  "depth": 32,
+  "completed_layers": 32
+}

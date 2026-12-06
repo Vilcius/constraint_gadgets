@@ -115,28 +115,32 @@ def paired_summary(combined):
 def plot_results(combined, ramp, writer, colors, markers):
     """Standalone figures in the notebook's existing colors and typography."""
     import matplotlib.pyplot as plt
+    from ..gate_budget.plot_style import plot_interval, method_label, condition_style
     from matplotlib.lines import Line2D
     if combined.empty:
         return
     metrics = [("p_optimal", r"$P(\mathrm{opt})$"), ("p_feasible", r"$P(\mathrm{feas})$"),
                ("ar_feas", r"$\mathrm{AR}_{\mathrm{feas}}$")]
     order = ["QAOA+", "PC-QAOA (StatePrep)", "PC-QAOA"]
-    styles = {"Optimized": "-", "Mixer-Scaled Ramp": "--"}
+    styles = {"Optimized": "-", "Mixer-Scaled Ramp": "-"}
 
     def legend(ax):
-        handles = [Line2D([], [], color=colors[method], marker=markers[method], label=method)
-                   for method in order if method in set(combined.method)]
-        handles += [Line2D([], [], color="#4D4D4D", linestyle=style, label=condition)
-                    for condition, style in styles.items()]
-        ax.legend(handles=handles, frameon=False, fontsize=9, ncol=2)
+        handles=[]
+        pairs=combined[['method','condition']].drop_duplicates().itertuples(index=False,name=None)
+        for method,condition in pairs:
+            color,marker=condition_style(method,condition)
+            handles.append(Line2D([],[],color=color,marker=marker,
+                                  label=method_label(method,condition),linewidth=1.4))
+        ax.legend(handles=handles,frameon=False,fontsize=9,ncol=3)
 
     def curves(frame, metric, ylabel, filename, extra=""):
         fig, ax = plt.subplots(figsize=(6.8, 4.0))
         for (method, condition), group in frame.groupby(["method", "condition"], sort=False):
             stats = group.groupby("n_x")[metric].agg(["mean", "std", "count"])
             half = t.ppf(.975, stats["count"] - 1) * stats["std"] / np.sqrt(stats["count"])
-            ax.errorbar(stats.index, stats["mean"], yerr=np.nan_to_num(half),
-                        color=colors[method], marker=markers[method], linestyle=styles[condition],
+            color,marker=condition_style(method,condition)
+            plot_interval(ax,stats.index, stats["mean"], yerr=np.nan_to_num(half),
+                        color=color, marker=marker, linestyle=styles[condition],
                         linewidth=2., capsize=3, alpha=.8)
         ax.set(xlabel=r"Problem Size ($n$)", ylabel=ylabel,
                title=ylabel + r" vs. Problem Size ($n$)" + extra)
@@ -159,10 +163,10 @@ def plot_results(combined, ramp, writer, colors, markers):
             for metric, label in metrics:
                 fig, ax = plt.subplots(figsize=(5.9, 4.7))
                 ax.scatter(pair[metric + "_reference"], pair[metric + "_ramp"],
-                           color=colors[method], marker=markers[method], s=22, alpha=.62)
+                           color=condition_style(method,"Mixer-Scaled Ramp")[0], marker=condition_style(method,"Mixer-Scaled Ramp")[1], s=22, alpha=.62)
                 ax.plot([0, 1], [0, 1], "--", color="#4D4D4D", linewidth=1.2)
-                ax.set(xlabel=other + " Optimized " + label,
-                       ylabel=method + " Mixer-Scaled Ramp " + label,
+                ax.set(xlabel=method_label(other) + " " + label,
+                       ylabel=method_label(method,"Mixer-Scaled Ramp") + " " + label,
                        title="Linear-Ramp " + label + " vs. Optimized " + label,
                        xlim=(-.02, 1.02), ylim=(-.02, 1.02))
                 writer.save(fig, f"linear_ramp_mixer_scaled_{slug}_{metric}_vs_{reference_slug}")
@@ -172,12 +176,9 @@ def plot_results(combined, ramp, writer, colors, markers):
     for ((method, condition), group), offset in zip(groups, offsets):
         group = group[group.computation_seconds > 0].sort_values("instance_id")
         jitter = np.random.default_rng(20261110).uniform(-.035, .035, len(group))
-        ax.scatter(group.n_x + offset + jitter, group.computation_seconds, color=colors[method],
-                   marker=markers[method] if condition == "Optimized" else "x", s=18, alpha=.62)
-    handles = [Line2D([], [], color=colors[m], label=m) for m in order]
-    handles += [Line2D([], [], color="#4D4D4D", linestyle="none", marker=marker, label=condition)
-                for marker, condition in [("o", "Optimized"), ("x", "Mixer-Scaled Ramp")]]
-    ax.legend(handles=handles, frameon=False, fontsize=9, ncol=2)
+        ax.scatter(group.n_x + offset + jitter, group.computation_seconds, color=condition_style(method,condition)[0],
+                   marker=condition_style(method,condition)[1], s=18, alpha=.62)
+    legend(ax)
     ax.set(xlabel=r"Problem Size ($n$)", ylabel="Computation Time (s)",
            title=r"Computation Time vs. Problem Size ($n$)", yscale="log")
     ax.set_xticks(sorted(combined.n_x.unique()))
@@ -185,7 +186,7 @@ def plot_results(combined, ramp, writer, colors, markers):
     fig, ax = plt.subplots(figsize=(6.8, 4.0))
     for index, (method, group) in enumerate(ramp.groupby("method", sort=False)):
         ax.scatter(group.n_x + (-.13 if index == 0 else .13), group.total_seconds,
-                   color=colors[method], marker=markers[method], s=18, alpha=.62, label=method)
+                   color=condition_style(method,"Mixer-Scaled Ramp")[0], marker=condition_style(method,"Mixer-Scaled Ramp")[1], s=18, alpha=.62, label=method_label(method,"Mixer-Scaled Ramp"))
     ax.set(xlabel=r"Problem Size ($n$)", ylabel="Run Time (s)",
            title=r"Mixer-Scaled Ramp Run Time vs. Problem Size ($n$)", yscale="log")
     ax.set_xticks(sorted(ramp.n_x.unique()))

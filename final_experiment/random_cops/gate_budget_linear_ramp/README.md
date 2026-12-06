@@ -1,3 +1,8 @@
+> The main gate-budget notebooks now use the selected strict linear schedule in
+> `../calibrated_linear_ramp/`. This page documents the earlier schedule, whose
+> saved results remain available. The StatePrep launch wrapper now selects the
+> calibrated runner; the trained-VCG wrapper retains this earlier schedule.
+
 # Gate-Budget Linear Ramp with Mixer-Specific Angles
 
 This experiment changes the deterministic angle assignments of the existing

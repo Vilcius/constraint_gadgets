@@ -147,7 +147,7 @@ Original compiled runs and superseded smoke outputs are stored in `results/old/`
 
 ## Fixed Ramp with Mixer-Specific Angles
 
-The current fixed-ramp workflow applies the deterministic conversions Grover = pi*b, RX = -2*b, and XY = b. It uses the existing gate-budget depths without compilation or optimization. Run `run_gate_budget_linear_ramp_pcqaoa.py` or `run_gate_budget_linear_ramp_stateprep.py` with `run --workers 2 --threads 6`. Results are in `results/gate_budget_linear_ramp_mixer_scaled/` and are read by the gate-budget notebook. See `gate_budget_linear_ramp/README.md` for the schedule, saved-angle layout, resuming and smoke commands. The previous unscaled ramp remains archived.
+The current fixed-ramp workflow applies the deterministic conversions Grover = pi*b, RX = -2*b, and XY = b. It uses the existing gate-budget depths without compilation or optimization. Run `run_gate_budget_linear_ramp_pcqaoa.py` or `run_gate_budget_linear_ramp_stateprep.py` with `run --workers 2 --threads 6`. These earlier results remain in `results/gate_budget_linear_ramp_mixer_scaled/`; the main notebook now uses the calibrated schedule described below. See `gate_budget_linear_ramp/README.md` for the schedule, saved-angle layout, resuming and smoke commands. The previous unscaled ramp remains archived.
 
 ## GM-QAOA on the same 500 COPs
 
@@ -211,3 +211,24 @@ section shows available preflight records; full-comparison GM resource curves
 wait for estimates on all dataset instances. Uncompiled optimizer-update time,
 simulator setup, circuit synthesis, and resource-estimator runtime have separate
 scopes and should not be combined into an unsupported end-to-end speedup.
+
+
+### Selected calibrated linear ramp
+
+The gate-budget notebook now reads `results/gate_budget_linear_ramp_calibrated/`
+(QAOA+ p=1 budget) and `results/gate_budget_linear_ramp_calibrated_gm_p5/`
+(GM-QAOA p=5 budget). Both use the same validation-ranked strict linear schedule:
+cost amplitude 1.6, mixer amplitude 0.9, initial-state energy-standard-deviation
+normalization, and Grover projector rotation scale two. There is no circuit JIT
+or angle optimization. Earlier ramp results remain at their previous paths and
+are not loaded as substitutes. The selected schedule applies to exact-StatePrep
+PC-QAOA; it has not been calibrated for trained-VCG PC-QAOA.
+
+```bash
+python -m final_experiment.random_cops.calibrated_linear_ramp.runner run --reference-method qaoa_plus --workers 2 --threads 6
+python -m final_experiment.random_cops.calibrated_linear_ramp.runner run --reference-method gm_qaoa --workers 2 --threads 6
+```
+
+Add `--dataset extension` for the larger-instance dataset. Commands skip completed
+compatible tasks. See `calibrated_linear_ramp/MANUSCRIPT_HANDOFF.md` for the
+calibration protocol, formulas, selection limits, and data locations.

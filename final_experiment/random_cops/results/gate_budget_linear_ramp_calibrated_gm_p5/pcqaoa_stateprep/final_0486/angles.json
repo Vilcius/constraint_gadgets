@@ -1,0 +1,44 @@
+{
+  "layout": "native_gamma_then_generator_time_b",
+  "angles": [
+    [
+      0.017540013774268216,
+      0.9
+    ],
+    [
+      0.03508002754853643,
+      0.675
+    ],
+    [
+      0.05262004132280466,
+      0.45
+    ],
+    [
+      0.07016005509707286,
+      0.225
+    ]
+  ],
+  "native_mixer_angles": [
+    [
+      5.654866776461628
+    ],
+    [
+      4.241150082346221
+    ],
+    [
+      2.827433388230814
+    ],
+    [
+      1.413716694115407
+    ]
+  ],
+  "mixer_kinds": [
+    "grover"
+  ],
+  "mixer_convention": "positive_generator_grover_gap2_v1",
+  "angle_scheme": "calibrated_linear_ramp_v1",
+  "delta_gamma": 1.6,
+  "delta_beta": 0.9,
+  "cost_normalization": 45.609998389717724,
+  "target_depth": 4
+}

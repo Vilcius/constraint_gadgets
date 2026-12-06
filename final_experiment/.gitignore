@@ -107,3 +107,18 @@ random_cops/results/gate_budget_linear_ramp_gm_p5/**
 !random_cops/results/gate_budget_linear_ramp_gm_p5/**/
 !random_cops/results/gate_budget_linear_ramp_gm_p5/**/*.json
 !random_cops/results/gate_budget_linear_ramp_gm_p5/**/*.csv
+
+# Optional larger-instance continuation stays local until selected for publication.
+/extension/
+
+# Selected calibrated linear ramp: raw data needed by the gate-budget notebook.
+!random_cops/results/gate_budget_linear_ramp_calibrated/
+random_cops/results/gate_budget_linear_ramp_calibrated/**
+!random_cops/results/gate_budget_linear_ramp_calibrated/**/
+!random_cops/results/gate_budget_linear_ramp_calibrated/**/*.json
+!random_cops/results/gate_budget_linear_ramp_calibrated/**/*.csv
+!random_cops/results/gate_budget_linear_ramp_calibrated_gm_p5/
+random_cops/results/gate_budget_linear_ramp_calibrated_gm_p5/**
+!random_cops/results/gate_budget_linear_ramp_calibrated_gm_p5/**/
+!random_cops/results/gate_budget_linear_ramp_calibrated_gm_p5/**/*.json
+!random_cops/results/gate_budget_linear_ramp_calibrated_gm_p5/**/*.csv
