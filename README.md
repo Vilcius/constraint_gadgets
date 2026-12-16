@@ -131,7 +131,7 @@ Completed simulation outputs are saved under [experiments/results/](experiments/
 uv run python reproduce.py all
 ```
 
-This writes Figures 2, 3, 4, and Appendix Figure 6 (PDF and PNG) to `paper_outputs/figures/` and prints Tables 1, 7, 8 to 10, Appendix C dataset counts, Appendix E held-out test metrics, and Appendix F 50-cluster paired-difference confidence intervals.
+This writes Figures 2, 3, 4, and Appendix Figure 6 (PDF and PNG) and prints Tables 1, 7, 8 to 10, Appendix C dataset counts, Appendix E held-out test metrics, and Appendix F 50-cluster paired-difference confidence intervals.
 
 To inspect the figures and tables interactively, open JupyterLab:
 
@@ -184,7 +184,7 @@ uv run python -m tests.test_flow_graph
 uv run python -m tests.test_grover_decomp
 ```
 
-Additional runner options, checkpointing behavior, and multi-machine sharding are described in [experiments/README.md](experiments/README.md).
+Additional runner options and multi-machine sharding are described in [experiments/README.md](experiments/README.md).
 
 ## Reproducibility
 

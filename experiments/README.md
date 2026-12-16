@@ -18,7 +18,7 @@ This folder holds the fixed 500-COP benchmark dataset, experiment runners, logic
 | [compute_resources.py](compute_resources.py) | Logical gate-count estimation for PC-QAOA, QAOA+, and PenaltyQAOA. |
 | [gm_analysis.py](gm_analysis.py) | Logical gate-count estimation for GM-QAOA. |
 | [paper_reproduction.py](paper_reproduction.py) | Data loader and plotting functions used by [reproduce.py](../reproduce.py) and [notebooks/01_paper_figures_and_tables.ipynb](../notebooks/01_paper_figures_and_tables.ipynb). |
-| [gate_budget/README.md](gate_budget/README.md) | Gate-budget allocation rules, NumPy statevector simulator, and checkpointing details. |
+| [gate_budget/README.md](gate_budget/README.md) | Gate-budget allocation rules, NumPy statevector simulator, and simulator details. |
 | [linear_ramp/](linear_ramp/) | Linear-ramp schedule ($g_\ell = \frac{1.6}{\sigma_i}\frac{\ell}{p_i}$, $d_\ell = 0.9\frac{p_i - \ell + 1}{p_i}$), simulator, and 100-COP test split (`calibration_split.json`). |
 | [results/](results/) | Saved 500-COP optimization results and logical resource tables. |
 
