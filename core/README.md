@@ -1,58 +1,28 @@
-# core
+# Core Package (`core/`)
 
-Core library for constraint-aware QAOA.
+This package implements constraint parsing and partitioning, feasible-state preparation circuits, mixers, the four QAOA solvers, and logical gate-count estimation.
 
 ## Modules
 
-| File | Purpose |
-|---|---|
-| `qaoa_base.py` | Shared primitives: QUBO→Ising conversion, Hamiltonian construction, cost unitaries, X/XY mixers, Adam optimisation loop, resource estimation |
-| `constraint_handler.py` | Constraint parsing, type classification, variable sets, slack allocation, feasibility checking, and constraint normalisation for DB lookup |
-| `vcg.py` | Variational Constraint Gadget (VCG): builds a Z-diagonal constraint Hamiltonian via Walsh-Hadamard transform and trains a QAOA circuit to prepare the uniform superposition over feasible states |
-| `hybrid_qaoa.py` | PC-QAOA: partitions constraints into structural (enforced via VCG/Dicke gadgets) and penalty (added to cost Hamiltonian); runs QAOA in the feasible subspace |
-| `penalty_qaoa.py` | PenaltyQAOA: baseline approach that converts all constraints to quadratic penalty terms and runs standard QAOA with X-mixer |
-| `dicke_state_prep.py` | Exact Dicke state preparation for `sum x_i == k` constraints (Bartschi & Eidenbenz, 2019); uses XY mixer to preserve Hamming weight |
+| Module | Description |
+| --- | --- |
+| [constraint_handler.py](constraint_handler.py) | Parses constraint strings, identifies constraint families (cardinality, assignment, flow conservation, independent set, weighted, quadratic), checks feasibility, and partitions constraints using the greedy disjoint-support rule. |
+| [dicke_state_prep.py](dicke_state_prep.py) | Log-depth Dicke-state preparation circuits (equality, $\le k$, $\ge k$), $XY$ mixers, and the four-step ancilla-free flow-conservation preparation circuit (`FlowStatePrep`). |
+| [constraint_state_prep.py](constraint_state_prep.py) | Exact uniform feasible-state preparation via `qml.StatePrep` (Möttönen decomposition) for arbitrary small-support constraints. |
+| [pc_qaoa.py](pc_qaoa.py) | PC-QAOA solver combining structural gadgets and mixers on disjoint supports with penalty terms on residual constraints. |
+| [penalty_qaoa.py](penalty_qaoa.py) | PenaltyQAOA baseline with logarithmic slack variables for inequality constraints. |
+| [qaoa_plus.py](qaoa_plus.py) | QAOA+ baseline using SOPform controlled bit-flips, $XY$ swaps, and two-state bridge rotations to connect $\mathcal{F}$. |
+| [gm_qaoa.py](gm_qaoa.py) | GM-QAOA baseline preparing the joint uniform feasible state $|\mathcal{F}\rangle$ with a global Grover mixer. |
+| [qaoa_base.py](qaoa_base.py) | Shared QUBO-to-Ising Hamiltonian construction, slack encoding, and circuit utilities. |
+| [resource_estimation.py](resource_estimation.py) | Logical gate-count estimator for the NISQ gate set $\mathcal{G} = \{RX,RY,RZ,H,X,Y,Z,T,S,\mathrm{CNOT}\}$ and FTQC Clifford+$T$ counts via PennyLane `qre`. |
+| [optimization.py](optimization.py) | Warm-start Adam optimization routines. |
+| [penalty_heuristics.py](penalty_heuristics.py) | Penalty-weight formulas (coefficient range, feasible-solution bound, Verma-Lewis signed local change, absolute local change, maximum coefficient). |
+| [vcg.py](vcg.py) | Variational constraint gadget (VCG) implementation. |
+| [storage.py](storage.py) | Atomic JSON/pickle task storage, hashing, and provenance recording. |
+| [figure_style.py](figure_style.py) | Shared Matplotlib styling and export helpers used by the exploratory notebooks. |
 
-## Architecture
+## Related Folders
 
-```
-constraint_handler   <── parses / classifies all constraints
-       │
-       ├── dicke_state_prep  ← DickeStatePrep: exact circuit for sum x_i == k
-       │                        CardinalityLeqStatePrep: superposition of Dicke
-       │                        states for sum x_i <= k
-       │
-       └── vcg               ← QAOA-trained gadget for general constraints
-              │
-              └── qaoa_base  ← shared circuit / optimisation primitives
-                     ▲
-                     │
-            hybrid_qaoa ──── penalty_qaoa
-```
-
-`PC-QAOA` and `PenaltyQAOA` both delegate to `qaoa_base` for optimisation.
-`PC-QAOA` additionally uses `vcg` and `dicke_state_prep` for its initial state
-and Grover mixer.
-
-## Constraint types
-
-| `ConstraintType` | Example | Structural handler |
-|---|---|---|
-| `DICKE` | `x_0 + x_1 + x_2 == 2` | `DickeStatePrep` (exact `\|D^n_k⟩`) + XY mixer |
-| `CARDINALITY_LEQ` | `x_0 + x_1 + x_2 <= 2` | `CardinalityLeqStatePrep` (uniform superposition of `\|D^n_0⟩…\|D^n_k⟩`) + Grover mixer |
-| `FLOW` | `x_0 + x_1 - x_2 - x_3 == 0` | `FlowStatePrep` + Grover mixer |
-| `WEIGHTED_SUM` | `3*x_0 + 5*x_1 <= 7` | `VCG` |
-| `QUADRATIC` | `x_0*x_1 + 2*x_2 <= 1` | `VCG` |
-
-Note: GEQ cardinality constraints (`sum x_i >= k`) are currently handled by `VCG`.
-Structural support via a superposition of Dicke states is planned.
-
-## Angle strategies
-
-| Strategy | Parameters per layer | Description |
-|---|---|---|
-| `QAOA` | 2 (one γ, one β) | Shared angles across all Pauli terms and qubits |
-| `ma-QAOA` | `num_gamma + num_beta` | Independent angle per Pauli term and per qubit |
-
-`ma-QAOA` strictly generalises `QAOA`; QAOA is a special case with all angles
-tied equal.
+- [experiments/README.md](../experiments/README.md)
+- [notebooks/README.md](../notebooks/README.md)
+- [tests/README.md](../tests/README.md)

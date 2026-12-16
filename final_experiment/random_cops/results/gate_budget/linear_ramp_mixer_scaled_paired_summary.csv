@@ -1,7 +1,0 @@
-Method,Reference,Metric,COPs,Mean_Difference,CI95_Half_Width,Ramp_Wins,Ties,Ramp_Losses,Units
-PC-QAOA (StatePrep),PC-QAOA (StatePrep),p_optimal,500,-19.45664,2.217339793520965,121,0,379,Percentage Points
-PC-QAOA (StatePrep),PC-QAOA (StatePrep),p_feasible,500,-7.75952,1.4258167607148182,43,256,201,Percentage Points
-PC-QAOA (StatePrep),PC-QAOA (StatePrep),ar_feas,500,-0.08503782764280271,0.01350212307964185,131,0,369,Ratio Units
-PC-QAOA (StatePrep),QAOA+,p_optimal,500,0.030440000000000113,3.1710752835476255,388,0,112,Percentage Points
-PC-QAOA (StatePrep),QAOA+,p_feasible,500,-14.78014,2.0936068065110596,0,258,242,Percentage Points
-PC-QAOA (StatePrep),QAOA+,ar_feas,500,-0.03205350709361389,0.02188982540769047,231,0,269,Ratio Units

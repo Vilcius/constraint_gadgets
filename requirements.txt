@@ -3,6 +3,7 @@
 # PennyLane calls jax.core.is_concrete, which JAX 0.11 removed.
 pennylane==0.43.1
 pennylane-lightning==0.43.0
+gast>=0.5.4
 jax==0.6.2
 jaxlib==0.6.2
 optax==0.2.5

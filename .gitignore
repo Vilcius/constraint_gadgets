@@ -49,9 +49,8 @@ tuning/report/
 tuning/artifacts/
 tuning/tests/
 
-# Local final-experiment datasets, artifacts, and test suites
-final_experiment/artifacts/
-final_experiment/tests/
+# Local experiment test suites
+experiments/tests/
 
 # Local report recovery and LaTeX build intermediates
 *.aux
@@ -67,3 +66,9 @@ final_experiment/tests/
 tuning/results/**/figures/
 tuning/results/**/*.pdf
 tuning/results/**/*.png
+
+# Local uv virtual environment, reproduced paper figure outputs, and archived v1 files
+.venv/
+.pytest_cache/
+paper_outputs/
+/old/

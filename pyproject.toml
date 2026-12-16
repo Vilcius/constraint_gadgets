@@ -1,0 +1,39 @@
+[project]
+name = "pc-qaoa-constraint-gadgets"
+version = "2.0.0"
+description = "Partitioned-Constraint QAOA (PC-QAOA): Structural State Preparation and Penalty Enforcement for Quantum Optimization"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    # Exact versions used for the completed 500-COP benchmarks and tuning studies.
+    # Newer JAX 0.11+ releases removed jax.core.is_concrete required by PennyLane 0.43.x.
+    "pennylane==0.43.1",
+    "pennylane-lightning==0.43.0",
+    "gast>=0.5.4",
+    "jax==0.6.2",
+    "jaxlib==0.6.2",
+    "optax==0.2.5",
+    "chex==0.1.90",
+    "numpy==2.2.6",
+    "scipy==1.15.3",
+    "matplotlib==3.10.3",
+    "pandas==2.3.1",
+    "sympy==1.14.0",
+    "seaborn>=0.13.2",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=6.29.5",
+    "jupyterlab>=4.3.0",
+    "nbconvert>=7.16.4",
+    "pytest>=8.3.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

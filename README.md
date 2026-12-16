@@ -1,408 +1,203 @@
-# Constraint Gadget QAOA
+# Partitioned-Constraint QAOA (PC-QAOA)
 
-Code for studying constraint-handling strategies in the Quantum Approximate Optimisation Algorithm (QAOA) for solving Combinatorial Optimisation Problems (COPs).
+This repository accompanies *Partitioned-Constraint QAOA (PC-QAOA): Structural State Preparation and Penalty Enforcement for Quantum Optimization*. The paper studies constrained binary combinatorial optimization problems (COPs) using a hybrid constraint-handling strategy. A greedy partitioning rule separates constraints into a pairwise disjoint-support structural subset, handled through exact feasible-state preparation circuits and feasibility-preserving mixers, and a residual subset enforced through logarithmic slack-variable penalty terms.
 
-The central idea is a **Variational Constraint Gadget (VCG)**: rather than penalising constraint violations in the cost Hamiltonian, a small QAOA circuit is built whose ground state is the uniform superposition over feasible bitstrings. This gadget then acts as a structured state-preparation oracle and mixer inside the problem QAOA, biasing the search toward the feasible subspace from the outset.
+![PC-QAOA pipeline illustrating constraint partitioning, structural gadget preparation, and energetic enforcement](assets/pc_qaoa_pipeline.png)
 
-## File Structure
+The benchmark evaluates 500 constrained binary optimization problems with $n \in \{4,\dots,10\}$ decision variables, grouped into 50 primary-constraint clusters of ten instances each. The code compares PC-QAOA against a fully penalized baseline (PenaltyQAOA) and two fully structural baselines (QAOA+ and GM-QAOA). Experiments cover equal circuit depths ($p = 1,\dots,5$) as well as matched logical gate budgets using variational optimization ($\mathrm{PC\text{-}QAOA}^{\mathrm{V\text{-}GB}}$) and a fixed non-variational linear-ramp schedule ($\mathrm{PC\text{-}QAOA}^{\mathrm{LR\text{-}GB}}$).
 
+## Setup
+
+Use Python 3.11 with [uv](https://docs.astral.sh/uv/). Dependencies are pinned in [pyproject.toml](pyproject.toml) and locked in [uv.lock](uv.lock). A matching [requirements.txt](requirements.txt) is also provided for `pip`.
+
+```bash
+uv sync
 ```
+
+With `pip` in a Python 3.11 virtual environment:
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt jupyterlab ipykernel
+```
+
+Reproducing the paper figures and tables reads the saved 500-COP results and does not run optimization or circuit synthesis.
+
+## Repository Organization
+
+<pre>
 📦 constraint_gadgets/
 │
-├── 📄 README.md
+├── 📄 <a href="README.md">README.md</a>                                         ← Project overview and commands
+├── 📄 <a href="LICENSE">LICENSE</a>                                           ← Repository license
+├── 📄 <a href="pyproject.toml">pyproject.toml</a>                                    ← uv project and pinned dependencies
+├── 📄 <a href="uv.lock">uv.lock</a>                                           ← Lockfile (Python 3.11)
+├── 📄 <a href="requirements.txt">requirements.txt</a>                                  ← Pinned pip requirements
+├── 📄 <a href="reproduce.py">reproduce.py</a>                                      ← Script to reproduce paper figures and tables
 │
-├── 📁 core/
-│   ├── qaoa_base.py          ← Shared QAOA logic: Hamiltonians, circuits, optimisation, resources
-│   ├── constraint_handler.py ← Parsing, classification, partitioning, feasibility checking
-│   ├── vcg.py                ← Variational Constraint Gadget (VCG) -- no ancilla qubits
-│   ├── pc_qaoa.py            ← PC-QAOA: structural (VCG/Dicke) + penalty constraints
-│   ├── penalty_qaoa.py       ← Standard penalty-based QAOA baseline
-│   ├── dicke_state_prep.py   ← Log-depth Dicke state prep + XY mixer
-│   └── resource_estimation.py ← Analytical gate-count resource estimation
+├── 📁 <a href="assets/">assets/</a>                                           ← Figures displayed in this README
+│   ├── 📄 <a href="assets/pc_qaoa_pipeline.png">pc_qaoa_pipeline.png</a>
+│   ├── 📄 <a href="assets/main_solution_comparison.png">main_solution_comparison.png</a>
+│   └── 📄 <a href="assets/gate_budget_comparison.png">gate_budget_comparison.png</a>
 │
-├── 📁 run/
-│   ├── generate_vcg_params.py        ← Extract unique VCG constraints → vcg_params_experiments.jsonl
-│   ├── generate_experiment_params.py ← Enumerate PC-QAOA vs PenaltyQAOA tasks → JSONL
-│   ├── create_vcg_database.py        ← Train all VCG gadgets; save to gadgets/vcg_db.pkl
-│   ├── run_pc_qaoa_vs_penalty.py     ← Run experiments (single COP or merge pending results)
-│   └── params/
-│       ├── vcg_params_experiments.jsonl          ← VCG training task list
-│       ├── experiment_params_overlapping.jsonl   ← 250 overlapping COP tasks
-│       └── experiment_params_disjoint.jsonl      ← 250 disjoint COP tasks
+├── 📁 <a href="core/">core/</a>                                             ← Quantum circuits, solvers, and resource estimator
+│   ├── 📄 <a href="core/README.md">README.md</a>
+│   ├── 📄 <a href="core/constraint_handler.py">constraint_handler.py</a>                         ← Constraint parsing, classification, partitioning
+│   ├── 📄 <a href="core/dicke_state_prep.py">dicke_state_prep.py</a>                           ← Dicke prep, XY mixers, flow-conservation prep
+│   ├── 📄 <a href="core/constraint_state_prep.py">constraint_state_prep.py</a>                      ← Exact StatePrep for small-support constraints
+│   ├── 📄 <a href="core/pc_qaoa.py">pc_qaoa.py</a>                                    ← PC-QAOA solver
+│   ├── 📄 <a href="core/penalty_qaoa.py">penalty_qaoa.py</a>                               ← PenaltyQAOA baseline
+│   ├── 📄 <a href="core/qaoa_plus.py">qaoa_plus.py</a>                                  ← QAOA+ baseline
+│   ├── 📄 <a href="core/gm_qaoa.py">gm_qaoa.py</a>                                    ← GM-QAOA baseline
+│   ├── 📄 <a href="core/qaoa_base.py">qaoa_base.py</a>                                  ← Shared QUBO/Ising mapping and circuit base
+│   ├── 📄 <a href="core/resource_estimation.py">resource_estimation.py</a>                        ← Logical gate-count estimator (NISQ and FTQC)
+│   ├── 📄 <a href="core/optimization.py">optimization.py</a>                               ← Warm-start Adam optimization helpers
+│   ├── 📄 <a href="core/penalty_heuristics.py">penalty_heuristics.py</a>                         ← Penalty coefficient rules
+│   ├── 📄 <a href="core/vcg.py">vcg.py</a>                                        ← Variational constraint gadget implementation
+│   ├── 📄 <a href="core/storage.py">storage.py</a>                                    ← Atomic JSON/pickle task storage and hashing
+│   └── 📄 <a href="core/figure_style.py">figure_style.py</a>                               ← Matplotlib figure styling helpers
 │
-├── 📁 analyze_results/       ← Analysis and plotting package
-│   ├── split_results.py              ← Split raw merged pkl into typed DataFrames
-│   ├── compute_circuit_resources.py  ← Analytical gate-count table for all experiments
-│   ├── compute_vcg_resources.py      ← Analytical gate-count table for trained VCGs
-│   ├── generate_plots.py             ← Top-level orchestrator: combine splits, run analysis, copy to paper
-│   ├── generate_results_markdown.py  ← GitHub-readable markdown tables of raw results
-│   ├── main_analysis.py              ← Core analysis: plots, stats, paper summaries
-│   ├── build_problem_table.py        ← Problem metadata table from raw results
-│   ├── results_helper.py             ← ResultsCollector, CSV parsing, constraint remapping
-│   ├── metrics.py                    ← P(feasible), P(optimal), AR_feas, summary stats
-│   ├── plot_utils.py                 ← Shared matplotlib styling (rose-pine palette)
-│   ├── plot_ar.py                    ← Approximation ratio plots
-│   ├── plot_feasibility.py           ← P(feasible) and P(optimal) plots
-│   ├── plot_resources.py             ← Circuit depth, shot budget, time breakdown
-│   ├── plot_vcg_db.py                ← VCG database summary plots
-│   ├── statistical_tests.py          ← Mann-Whitney U, Kruskal-Wallis significance tests
-│   └── README.md
+├── 📁 <a href="experiments/">experiments/</a>                                      ← 500-COP benchmark code, dataset, and results
+│   ├── 📄 <a href="experiments/README.md">README.md</a>
+│   ├── 📄 <a href="experiments/config.json">config.json</a>                                   ← Benchmark parameters and seeds
+│   ├── 📄 <a href="experiments/generate_dataset.py">generate_dataset.py</a>                           ← Generate or audit the 500-COP manifest
+│   ├── 📄 <a href="experiments/run_pcqaoa_stateprep.py">run_pcqaoa_stateprep.py</a>                       ← Equal-layer PC-QAOA runner
+│   ├── 📄 <a href="experiments/run_penaltyqaoa.py">run_penaltyqaoa.py</a>                            ← Equal-layer PenaltyQAOA runner
+│   ├── 📄 <a href="experiments/run_qaoa_plus.py">run_qaoa_plus.py</a>                              ← Equal-layer QAOA+ runner
+│   ├── 📄 <a href="experiments/run_gm_qaoa.py">run_gm_qaoa.py</a>                                ← Equal-layer GM-QAOA runner
+│   ├── 📄 <a href="experiments/run_gate_budget_stateprep.py">run_gate_budget_stateprep.py</a>                  ← Variational gate-budget PC-QAOA runner
+│   ├── 📄 <a href="experiments/run_linear_ramp.py">run_linear_ramp.py</a>                            ← Linear-ramp gate-budget PC-QAOA runner
+│   ├── 📄 <a href="experiments/compute_resources.py">compute_resources.py</a>                          ← Logical resource counts (PC-QAOA, QAOA+, Penalty)
+│   ├── 📄 <a href="experiments/gm_analysis.py">gm_analysis.py</a>                                ← Logical resource counts (GM-QAOA)
+│   ├── 📄 <a href="experiments/paper_reproduction.py">paper_reproduction.py</a>                         ← Data loading and plotting for paper figures/tables
+│   ├── 📁 <a href="experiments/artifacts/">artifacts/</a>                                    ← Fixed 500-COP manifest (<a href="experiments/artifacts/manifest.json">manifest.json</a>)
+│   ├── 📁 <a href="experiments/gate_budget/">gate_budget/</a>                                  ← Gate-budget allocation rules and simulator
+│   ├── 📁 <a href="experiments/linear_ramp/">linear_ramp/</a>                                  ← Linear-ramp schedule, simulator, and test split
+│   └── 📁 <a href="experiments/results/">results/</a>                                      ← Saved 500-COP simulation and resource outputs
+│       ├── 📁 <a href="experiments/results/equal_layer/">equal_layer/</a>                      ← Equal-layer runs (4 methods, p=1..5)
+│       ├── 📁 <a href="experiments/results/resource_estimates/">resource_estimates/</a>               ← Logical gate counts (QAOA+, PenaltyQAOA)
+│       ├── 📁 <a href="experiments/results/stateprep_resource_estimates/">stateprep_resource_estimates/</a>     ← Logical gate counts (PC-QAOA)
+│       ├── 📁 <a href="experiments/results/gm_resource_estimates/">gm_resource_estimates/</a>            ← Logical gate counts (GM-QAOA)
+│       ├── 📁 <a href="experiments/results/gate_budget/">gate_budget/</a>                      ← Variational gate-budget results (V-GB)
+│       ├── 📁 <a href="experiments/results/linear_ramp_qaoa_p1/">linear_ramp_qaoa_p1/</a>              ← Linear-ramp results, QAOA+ p=1 budget (LR-GB)
+│       └── 📁 <a href="experiments/results/linear_ramp_gm_p5/">linear_ramp_gm_p5/</a>                ← Linear-ramp results, GM-QAOA p=5 budget (LR-GB)
 │
-├── 📁 examples/
-│   ├── example_vcg.py        ← VCG demo: train on a single constraint, plot counts
-│   ├── example_pc_qaoa.py    ← PC-QAOA vs PenaltyQAOA on a three-constraint QUBO
-│   ├── results/              ← Saved result pickles
-│   └── figures/              ← Generated plots
+├── 📁 <a href="notebooks/">notebooks/</a>                                        ← Analysis and figure-reproduction notebooks
+│   ├── 📄 <a href="notebooks/README.md">README.md</a>
+│   ├── 📄 <a href="notebooks/01_paper_figures_and_tables.ipynb">01_paper_figures_and_tables.ipynb</a>             ← Reproduces paper figures and tables
+│   ├── 📄 <a href="notebooks/02_equal_layer_benchmark.ipynb">02_equal_layer_benchmark.ipynb</a>                ← Equal-layer breakdown and timings
+│   └── 📄 <a href="notebooks/03_gate_budget_and_linear_ramp.ipynb">03_gate_budget_and_linear_ramp.ipynb</a>          ← Gate-budget and linear-ramp diagnostics
 │
-├── 📁 tests/
-│   ├── test_grover_decomp.py     ← Grover mixer decomposition tests
-│   ├── test_flow_graph.py        ← Flow constraint graph tests
-│   └── test_flow_state_prep.py   ← Flow state preparation tests
-│
-├── 📁 slurm/  (HPC)
-│   ├── submit.sh           ← Full pipeline: submit VCG training + all experiments in dependency order
-│   ├── vcg_train.sh        ← Single job: train all VCG gadgets (8 parallel workers)
-│   ├── experiment_array.sh ← SLURM array: run one COP per task
-│   ├── experiment_merge.sh ← Single job: merge pending results → pc_qaoa_vs_penalty.pkl
-│   └── check_failed.sh     ← Utility: report failed tasks and print resubmit commands
-│
-├── 📁 data/                  ← Constraint CSVs, QUBO instances, and data utilities
-│   ├── make_data.py              ← QUBO generation and optimal-x brute force search
-│   ├── make_constraints.py       ← Constraint CSV generation scripts
-│   ├── cardinality_constraints.csv
-│   ├── knapsack_constraints.csv
-│   ├── quadratic_knapsack_constraints.csv
-│   ├── flow_constraints.csv
-│   ├── assignment_constraints.csv
-│   ├── subtour_constraints.csv
-│   └── qubos.csv             ← Random QUBOs, sizes 2–10 (10 per size)
-│
-├── 📁 gadgets/
-│   └── vcg_db.pkl            ← Trained VCG gadget database
-│
-├── 📁 results/               ← Split result DataFrames and circuit resource tables
-└── 📁 analysis_output/       ← Figures, stats, and summaries from analysis pipeline
-```
+└── 📁 <a href="tests/">tests/</a>                                            ← Unit tests for state prep and Grover mixers
+    ├── 📄 <a href="tests/README.md">README.md</a>
+    ├── 📄 <a href="tests/test_flow_state_prep.py">test_flow_state_prep.py</a>
+    ├── 📄 <a href="tests/test_flow_graph.py">test_flow_graph.py</a>
+    └── 📄 <a href="tests/test_grover_decomp.py">test_grover_decomp.py</a>
+</pre>
 
-## Quick Start
+Folder guides describe the [core package](core/README.md), [benchmark experiments](experiments/README.md), [notebooks](notebooks/README.md), and [unit tests](tests/README.md).
 
-### Build and optimise a constraint gadget (Python)
+## Main Results
 
-```python
-from core.vcg import VCG
+### Equal-Layer Comparison ($p = 1,\dots,5$)
 
-gadget = VCG(
-    constraints=["3*x_0 + 2*x_1 + x_2 <= 3"],
-    ar_threshold=0.999,
-    max_layers=8,
-    qaoa_restarts=5,
-    qaoa_steps=150,
-    ma_restarts=20,
-    ma_steps=200,
-    lr=0.05,
-    samples=10_000,
-)
-gadget.train(verbose=True)
-counts = gadget.do_counts_circuit(shots=10_000)
-p_feas = gadget.p_feasible(shots=10_000)
-```
+![Equal-layer comparison of PC-QAOA, QAOA+, GM-QAOA, and PenaltyQAOA across layers and problem sizes](assets/main_solution_comparison.png)
 
-### Solve a constrained QUBO with PC-QAOA
+### Gate-Budget Comparisons (1-Layer QAOA+ and 5-Layer GM-QAOA Budgets)
 
-```python
-import numpy as np
-from core import constraint_handler as ch
-from core.pc_qaoa import PCQAOA
+![Gate-budget comparison of variational and linear-ramp PC-QAOA against 1-layer QAOA+ and 5-layer GM-QAOA](assets/gate_budget_comparison.png)
 
-Q = np.array([[1, -2, 0], [-2, 3, -1], [0, -1, 2]], dtype=float)
-constraints = ["x_0 + x_1 + x_2 == 1"]
-parsed = ch.parse_constraints(constraints)
+Mean values and pointwise 95% Student-$t$ confidence-interval half-widths across all 500 COPs:
 
-solver = PCQAOA(
-    qubo=Q,
-    all_constraints=parsed,
-    structural_indices=[0],   # enforce via Dicke state prep
-    penalty_indices=[],
-    angle_strategy="ma-QAOA",
-    n_layers=1,
-    steps=50,
-    num_restarts=10,
-    gadget_db_path="gadgets/vcg_db.pkl",
-)
-opt_cost, opt_angles = solver.optimize_angles()
-counts = solver.do_counts_circuit(shots=10_000)
-```
+| Study (500 COPs) | Method | $\mathrm{AR}_{\mathrm{feas}}$ | $P(\mathrm{feas})$ | $P(\mathrm{opt})$ |
+| --- | --- | --- | --- | --- |
+| Equal layers ($p=5$) | PC-QAOA | $0.7331 \pm 0.0148$ | $0.9546 \pm 0.0101$ | $0.2636 \pm 0.0273$ |
+| Equal layers ($p=5$) | QAOA+ | $0.8065 \pm 0.0131$ | $1.0000 \pm 0.0000$ | $0.3514 \pm 0.0353$ |
+| Equal layers ($p=5$) | GM-QAOA | $0.8547 \pm 0.0089$ | $1.0000 \pm 0.0000$ | $0.3801 \pm 0.0300$ |
+| Equal layers ($p=5$) | PenaltyQAOA | $0.5031 \pm 0.0095$ | $0.2341 \pm 0.0153$ | $0.0116 \pm 0.0018$ |
+| 1-layer QAOA+ budget | $\mathrm{PC\text{-}QAOA}^{\mathrm{V\text{-}GB}}$ | $0.7407 \pm 0.0181$ | $0.9298 \pm 0.0137$ | $0.3513 \pm 0.0310$ |
+| 1-layer QAOA+ budget | $\mathrm{PC\text{-}QAOA}^{\mathrm{LR\text{-}GB}}$ | $0.7415 \pm 0.0173$ | $0.8364 \pm 0.0213$ | $0.3274 \pm 0.0286$ |
+| 1-layer QAOA+ budget | QAOA+, $p=1$ | $0.6877 \pm 0.0160$ | $1.0000 \pm 0.0000$ | $0.1565 \pm 0.0292$ |
+| 5-layer GM-QAOA budget | $\mathrm{PC\text{-}QAOA}^{\mathrm{V\text{-}GB}}$ | $0.7981 \pm 0.0167$ | $0.9633 \pm 0.0089$ | $0.4092 \pm 0.0329$ |
+| 5-layer GM-QAOA budget | $\mathrm{PC\text{-}QAOA}^{\mathrm{LR\text{-}GB}}$ | $0.8035 \pm 0.0147$ | $0.9096 \pm 0.0142$ | $0.3686 \pm 0.0283$ |
+| 5-layer GM-QAOA budget | GM-QAOA, $p=5$ | $0.8547 \pm 0.0089$ | $1.0000 \pm 0.0000$ | $0.3801 \pm 0.0300$ |
 
-### Run the toy examples
+## Reproduce the Figures and Tables
+
+Completed simulation outputs are saved under [experiments/results/](experiments/results/). From the repository root, run:
 
 ```bash
-# VCG demo: train on 3*x_0 + 2*x_1 + x_2 <= 3, print AR / P(feasible), plot counts
-python examples/example_vcg.py
-
-# PC-QAOA vs PenaltyQAOA – three-constraint COP on 7 decision variables
-python examples/example_pc_qaoa.py
+uv run python reproduce.py all
 ```
 
-## Running Experiments
+This writes Figures 2, 3, 4, and Appendix Figure 6 (PDF and PNG) to `paper_outputs/figures/` and prints Tables 1, 7, 8 to 10, Appendix C dataset counts, Appendix E held-out test metrics, and Appendix F 50-cluster paired-difference confidence intervals.
 
-### 1. Generate parameter files
+To inspect the figures and tables interactively, open JupyterLab:
 
 ```bash
-# Extract unique VCG constraints from the experiment params
-python run/generate_vcg_params.py
-
-# Enumerate 250 overlapping + 250 disjoint COPs
-python run/generate_experiment_params.py
+uv run jupyter lab notebooks/
 ```
 
-### 2. Train the VCG gadget database
+[notebooks/01_paper_figures_and_tables.ipynb](notebooks/01_paper_figures_and_tables.ipynb) reproduces the manuscript figures and tables. [notebooks/02_equal_layer_benchmark.ipynb](notebooks/02_equal_layer_benchmark.ipynb) and [notebooks/03_gate_budget_and_linear_ramp.ipynb](notebooks/03_gate_budget_and_linear_ramp.ipynb) provide additional diagnostics.
+
+## Run Experiments
+
+Running the full 500-COP simulations from scratch takes several hours across CPU workers. Use the saved results above unless you need to rerun or extend the benchmark. Replace `run` with `smoke` for a short test run, or use `resume` and `status` to continue or inspect an in-progress run.
+
+Audit the fixed 500-COP dataset:
 
 ```bash
-python run/create_vcg_database.py \
-    --params run/params/vcg_params_experiments.jsonl \
-    --db gadgets/vcg_db.pkl \
-    --workers 8
+uv run python experiments/generate_dataset.py --check
 ```
 
-### 3. Run PC-QAOA vs PenaltyQAOA experiments
+Run the equal-layer benchmarks ($p = 1,\dots,5$, 10 restarts, 50 Adam steps, 10,000 shots):
 
 ```bash
-# Sequential (local)
-python run/run_pc_qaoa_vs_penalty.py \
-    --params run/params/experiment_params_overlapping.jsonl \
-    --db gadgets/vcg_db.pkl
-
-# Merge SLURM results
-python run/run_pc_qaoa_vs_penalty.py \
-    --merge \
-    --pending-dir results/pending_overlapping/ \
-    --output results/overlapping/pc_qaoa_vs_penalty.pkl
+uv run python experiments/run_pcqaoa_stateprep.py run --workers 2 --threads 6
+uv run python experiments/run_penaltyqaoa.py      run --workers 2 --threads 6
+uv run python experiments/run_qaoa_plus.py        run --workers 2 --threads 6
+uv run python experiments/run_gm_qaoa.py          run --workers 2 --threads 6
 ```
 
-### 4. Post-process and generate plots
+Compute logical gate counts:
 
 ```bash
-# Split raw results into typed DataFrames (run once per split)
-python analyze_results/split_results.py \
-    --pc-qaoa results/overlapping/pc_qaoa_vs_penalty.pkl \
-    --output-dir results/overlapping/
-
-python analyze_results/split_results.py \
-    --pc-qaoa results/disjoint/pc_qaoa_vs_penalty.pkl \
-    --output-dir results/disjoint/
-
-# Compute circuit resources
-python analyze_results/compute_circuit_resources.py
-python analyze_results/compute_vcg_resources.py
-
-# Combine splits, generate all plots, and copy to paper/
-python analyze_results/generate_plots.py
+uv run python experiments/compute_resources.py
+uv run python experiments/compute_resources.py --stateprep-only
+uv run python -m experiments.gm_analysis --limit 0 --timeout 120
 ```
 
-### SLURM (HPC)
+Run the gate-budget and linear-ramp studies:
 
 ```bash
-# Submit VCG training + all 500 experiments in dependency order
-bash slurm/submit.sh
-
-# After merges complete, run post-processing manually
-python analyze_results/split_results.py ...   # once per split
-python analyze_results/compute_circuit_resources.py
-python analyze_results/compute_vcg_resources.py
-python analyze_results/generate_plots.py
-
-# Check for failed tasks
-bash slurm/check_failed.sh overlapping 250
-bash slurm/check_failed.sh disjoint 250
+uv run python experiments/run_gate_budget_stateprep.py run --workers 2 --threads 6
+uv run python experiments/run_linear_ramp.py run --reference-method qaoa_plus --workers 2 --threads 6
+uv run python experiments/run_linear_ramp.py run --reference-method gm_qaoa   --workers 2 --threads 6
 ```
 
-## How the VCG Works
-
-A **Variational Constraint Gadget (VCG)** is a small QAOA circuit whose
-ground state is the uniform superposition over all bitstrings that satisfy a
-given constraint.  Once trained, it acts as both the initial state and the
-Grover mixer inside PC-QAOA, keeping the search within the feasible
-subspace.  The Hamiltonian is defined directly on the decision-variable qubits
-— no ancilla or flag qubit is used.
-
-### Step 1 — Constraint Hamiltonian
-
-VCG builds a diagonal Hamiltonian whose eigenvalues encode feasibility:
-
-```
-H_constraint = diag(outcomes)   where outcomes[s] = -1 if s is feasible, +1 otherwise
-```
-
-Concretely:
-
-1. **Truth table** — enumerate every assignment of the `n_x` decision variables.
-   For each assignment, evaluate whether all constraints are satisfied.
-   All `2^n_x` states are labelled −1 (feasible) or +1 (infeasible).
-
-2. **Pauli decomposition** — because the Hamiltonian is diagonal, all its
-   Pauli terms are products of Z operators (no off-diagonal terms).  There
-   are at most `2^n` such Z-string terms.  Their coefficients are computed
-   via a **Walsh-Hadamard transform (WHT)** of the `outcomes` vector:
-
-   ```
-   c_S = (1/2^n) · Σ_x  outcomes[x] · (−1)^{popcount(x & S)}
-   ```
-
-   WHT runs in O(n · 2^n) time and O(2^n) memory.  This replaces the naive
-   approach of constructing a full `2^n × 2^n` matrix and calling
-   `qml.pauli_decompose`, which costs O(4^n) in both time and memory and
-   fails for constraints beyond n≈13 qubits due to OOM.
-
-   The result — `num_gamma` non-trivial Pauli terms — determines the number
-   of independent cost angles for ma-QAOA.
-
-> **The `decompose` flag.**  Because the VCG Hamiltonian is always diagonal,
-> all its Pauli terms are products of Z operators and therefore mutually
-> commute.  The decomposed product `∏_k exp(−iγ w_k P_k)` and the
-> matrix-exponential form `exp(−iγ H)` implement **exactly the same unitary**
-> for standard QAOA.  `decompose=True` is nonetheless always recommended
-> because:
-> - it is **required** for ma-QAOA (each Pauli term needs its own angle), and
-> - it keeps the circuit in native gate form (MultiRZ), enabling exact
->   parameter-shift gradients and transparent resource counting.
-
-### Step 2 — QAOA circuit
-
-```
-|+⟩^n  →  [Cost(γ) · Mixer(β)]^p  →  measure
-```
-
-- **Initialisation**: Hadamard on every qubit → equal superposition.
-- **Cost layer**: for each non-identity Pauli term `k`,
-  apply `MultiRZ(w_k · γ_k, wires)`.
-- **Mixer layer**: `RX(β_i, wire_i)` on every qubit (standard X-mixer).
-- Repeat for `p = n_layers` rounds.
-
-### Step 3 — Angle strategies
-
-| Strategy | Parameters per layer | Description |
-|---|---|---|
-| `QAOA` | 2 (one γ, one β) | All Pauli terms share γ; all qubits share β |
-| `ma-QAOA` | `num_gamma + num_beta` | Independent angle per Pauli term and per qubit |
-
-QAOA is a special case of ma-QAOA (all γ equal, all β equal), so ma-QAOA's
-optimal AR is always ≥ QAOA's.  In practice, QAOA has a **structural
-ceiling** below AR=1 for constraints with many Pauli terms — the shared γ
-cannot independently weight each term.  For a 5-variable knapsack, QAOA
-saturates at AR≈0.985 regardless of depth.
-
-### Step 4 — Depth sweep strategy
-
-A single QAOA run at p=1 (2 parameters, ~8 s) provides a warm-start for
-ma-QAOA.  Its optimal angles are broadcast (one γ → all `num_gamma` entries,
-one β → all `num_beta` entries) as the first restart's starting point:
-
-```python
-# Fast QAOA p=1 warm-up
-opt_cost, qaoa_angles = qaoa_gadget.optimize_angles(
-    qaoa_gadget.do_evolution_circuit,
-)
-
-# ma-QAOA p=1: first restart seeded from QAOA
-opt_cost, _ = ma_gadget.optimize_angles(
-    ma_gadget.do_evolution_circuit,
-    starting_angles_from_qaoa=qaoa_angles,
-)
-
-# ma-QAOA p>1: joint re-opt all layers, warm-started from previous depth
-opt_cost, _ = ma_gadget.optimize_angles(
-    ma_gadget.do_evolution_circuit,
-    prev_layer_angles=prev_best_ma,
-)
-```
-
-### Step 5 — Quality metric
-
-```
-AR = (⟨H_constraint⟩ − C_max) / (C_min − C_max)
-```
-
-For a binary VCG, `C_min = −1` (all weight on good states) and
-`C_max = +1` (all weight on bad states), so `AR = (⟨H⟩ − 1) / −2`.
-A gadget is considered well-trained when `AR ≥ 0.95`.
-
-## VCG Parameters
-
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `constraints` | list[str] | — | Constraint strings, e.g. `["x_0 + x_1 == 1"]` |
-| `ar_threshold` | float | `0.999` | Stop training when AR >= this value |
-| `entropy_threshold` | float | `0.9999` | Stop when normalised entropy >= this value (once AR met) |
-| `max_layers` | int | `8` | Maximum ma-QAOA layers in the sweep |
-| `qaoa_restarts` | int | `5` | Random restarts for Stage 1 QAOA warm-start |
-| `qaoa_steps` | int | `150` | Optimisation steps for Stage 1 QAOA warm-start |
-| `ma_restarts` | int | `20` | Random restarts per ma-QAOA layer |
-| `ma_steps` | int | `200` | Optimisation steps per ma-QAOA layer |
-| `lr` | float | `0.05` | Adam learning rate |
-| `samples` | int | `10_000` | Measurement shots for counts / P(feasible) |
-
-## PC-QAOA Parameters
-
-| Parameter | Type | Default | Description |
-|---|---|---|---|
-| `qubo` | np.ndarray | — | QUBO matrix (n_x × n_x) |
-| `all_constraints` | list[ParsedConstraint] | — | All parsed constraints |
-| `structural_indices` | list[int] | — | Indices enforced via gadget / Dicke prep |
-| `penalty_indices` | list[int] | — | Indices enforced via penalty term |
-| `angle_strategy` | str | `"ma-QAOA"` | `"QAOA"` or `"ma-QAOA"` |
-| `n_layers` | int | `1` | QAOA circuit depth |
-| `steps` | int | `50` | Optimisation steps per restart |
-| `num_restarts` | int | `5` | Random restarts per layer |
-| `gadget_db_path` | str | `None` | Path to trained VCG database pickle |
-| `cqaoa_steps` | int | `30` | Steps for inline VCG training when gadget not in DB |
-| `cqaoa_num_restarts` | int | `5` | Restarts for inline VCG training |
-
-## Constraint Families
-
-| Family | Example constraint | CSV file |
-|---|---|---|
-| Cardinality (equality) | `x_0 + x_1 + x_2 == 1` | `cardinality_constraints.csv` |
-| Cardinality (LEQ) | `x_0 + x_1 + x_2 <= 2` | `cardinality_constraints.csv` |
-| Knapsack | `3*x_0 + 2*x_1 + x_2 <= 4` | `knapsack_constraints.csv` |
-| Quadratic knapsack | `x_0*x_1 + 2*x_2 <= 2` | `quadratic_knapsack_constraints.csv` |
-| Flow conservation | `x_0 + x_1 - x_2 - x_3 == 0` | `flow_constraints.csv` |
-| Assignment | `x_0 + x_1 == 1` (rows + cols) | `assignment_constraints.csv` |
-| Subtour elimination | Multi-constraint TSP subtours | `subtour_constraints.csv` |
-
-## Angle Strategies
-
-- **QAOA** — one shared γ and β per layer.
-- **ma-QAOA** — one independent angle per Pauli term and per qubit per layer.
-
-## Mixers
-
-| Mixer | Description |
-|---|---|
-| **Grover** | Reflects about the gadget-prepared feasible state |
-| **X-Mixer** | Standard transverse-field mixer on all qubits |
-| **XY / Ring-XY** | Hamming-weight-preserving mixer for Dicke-enforced constraints |
-
-## Dependencies
-
-```
-pennylane >= 0.38
-pennylane-lightning
-numpy
-pandas
-matplotlib
-seaborn
-scipy
-jax
-```
-
-Install with:
+Run the unit tests:
 
 ```bash
-pip install pennylane pennylane-lightning numpy pandas matplotlib seaborn scipy jax
+uv run python -m tests.test_flow_state_prep
+uv run python -m tests.test_flow_graph
+uv run python -m tests.test_grover_decomp
 ```
 
-## Links
+Additional runner options, checkpointing behavior, and multi-machine sharding are described in [experiments/README.md](experiments/README.md).
 
-- [Analysis Package](analyze_results/README.md)
-- [Run Scripts](run/README.md)
-- [SLURM Pipeline](slurm/README.md)
+## Reproducibility
+
+The dataset manifest ([experiments/artifacts/manifest.json](experiments/artifacts/manifest.json)) stores all 500 objective matrices, constraint sets, structural partitions, feasible sets, optimal solutions, and random seeds. Each saved result directory records its manifest hash, hyperparameters, optimizer settings, and 10,000-shot measurement metrics so all paper figures and tables can be regenerated directly from disk.
+
+## Citation
+
+If you use this code in your work, please cite:
+
+```bibtex
+@article{wilkie2026pcqaoa,
+  title={Partitioned-Constraint QAOA (PC-QAOA): Structural State Preparation and Penalty Enforcement for Quantum Optimization},
+  author={Wilkie, Anthony and DeLise, Alexander and Del Real, Andrew and Herrman, Rebekah and Ostrowski, James},
+  year={2026}
+}
+```
