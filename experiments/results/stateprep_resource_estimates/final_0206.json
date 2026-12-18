@@ -1,5 +1,5 @@
 {
-  "identity": "6be8a6f18598f9f05507a98a74300098609105f4e7a7736bedc84ad46ea42acf",
+  "identity": "d8eb8eea5cdea308342a18c2c3e6413ffe58a6fc7c60a058aae378c6d7ddfd7d",
   "rows": [
     {
       "instance_id": "final_0206",
@@ -16,8 +16,8 @@
       "total_wires": 12,
       "algorithmic_wires": 7,
       "allocated_wires": 5,
-      "total_gates": 816,
-      "one_qubit_gates": 456,
+      "total_gates": 817,
+      "one_qubit_gates": 457,
       "two_qubit_gates": 360,
       "t_gates": 80
     },
@@ -36,8 +36,8 @@
       "total_wires": 12,
       "algorithmic_wires": 7,
       "allocated_wires": 5,
-      "total_gates": 3660,
-      "one_qubit_gates": 2108,
+      "total_gates": 3661,
+      "one_qubit_gates": 2109,
       "two_qubit_gates": 1552,
       "t_gates": 400
     },
@@ -56,8 +56,8 @@
       "total_wires": 12,
       "algorithmic_wires": 7,
       "allocated_wires": 5,
-      "total_gates": 8472,
-      "one_qubit_gates": 8112,
+      "total_gates": 8473,
+      "one_qubit_gates": 8113,
       "two_qubit_gates": 360,
       "t_gates": 7824
     },
@@ -76,8 +76,8 @@
       "total_wires": 12,
       "algorithmic_wires": 7,
       "allocated_wires": 5,
-      "total_gates": 34544,
-      "one_qubit_gates": 32992,
+      "total_gates": 34545,
+      "one_qubit_gates": 32993,
       "two_qubit_gates": 1552,
       "t_gates": 31552
     }

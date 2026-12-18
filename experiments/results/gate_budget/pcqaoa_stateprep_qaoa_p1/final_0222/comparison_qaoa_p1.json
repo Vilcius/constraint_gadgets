@@ -1,5 +1,5 @@
 {
-  "identity": "259c248e45000d1f09b422672283cccad387cd6a07973f01eee59b4b137281ac",
+  "identity": "ae7296f7fe00dd05d6f3e2d7c8915fd5ccb2347a67ec27a3bf9a448495230808",
   "instance_id": "final_0222",
   "method": "pcqaoa_stateprep",
   "method_label": "PC-QAOA (StatePrep)",
@@ -18,28 +18,26 @@
   "budget_fraction": 0.9988235294117647,
   "unused_gates": 122,
   "overrun_gates": 0,
-  "p_optimal": 0.9934,
+  "p_optimal": 0.9913,
   "p_feasible": 0.9999999999999999,
-  "ar_feas": 0.9990228571428572,
-  "conditional_objective": -25.9658,
-  "exact_p_optimal": 0.9934650378979943,
-  "exact_p_feasible": 1.0,
-  "exact_ar_feas": 0.9989372137767804,
-  "exact_conditional_objective": -25.962802482187314,
+  "ar_feas": 0.9988085714285717,
+  "conditional_objective": -25.958300000000005,
+  "exact_p_optimal": 0.9910696863765588,
+  "exact_p_feasible": 0.9999999999999999,
+  "exact_ar_feas": 0.9986791369121032,
+  "exact_conditional_objective": -25.953769791923612,
   "depth": 134,
   "n_total": 8,
   "n_slack": 0,
-  "new_optimization_seconds": 758.3515600049868,
-  "imported_optimization_seconds": 9.914097724016756,
-  "imported_depths": 5,
+  "new_optimization_seconds": 1658.756882368587,
+  "imported_optimization_seconds": 0.0,
+  "imported_depths": 0,
   "compile_seconds": 0.0,
-  "prepare_seconds": 0.03704113233834505,
-  "peak_memory_mb": 293.83984375,
-  "import_provenance": {
-    "run_identifier": "78d7652fb21518237be5d89062149ab19f5f1798756eafb61fec46e7d532980b",
-    "directory": "/home/ard22l/PCQAOA/code-tuning/final_experiment/random_cops/results/pcqaoa_stateprep/final_0222",
-    "files": {
-      "depths.json": "c8aab22674b4cbce83ae5b869d9a456d9c3a0a26cdda8626bb2b64f6b3fe92ba"
-    }
-  }
+  "prepare_seconds": 2.10469180601649,
+  "import_provenance": {},
+  "optimizer_protocol": "original_gate_budget_numpy_prng_numpy_adam",
+  "loss": -25.953769791924433,
+  "optimize_seconds": 24.957831676350906,
+  "optimizer_segment_wall_seconds": 26.047031993977726,
+  "measurement_seconds": 0.011289539048448205
 }

@@ -1,13 +1,10 @@
 {
-  "identity": "56b6e3e9619059d232e531197bc3ad94e18826099cf257385887f90c6426c525",
+  "identity": "dfac355dbdfe9b4077d9c5de761c10706b9820a6d2637ab172e10f877bd97860",
   "instance_id": "final_0475",
   "method": "pcqaoa_stateprep",
   "maximum_depth": 14,
-  "completed_comparisons": [
-    5
-  ],
-  "new_optimization_seconds": 0.0,
-  "imported_optimization_seconds": 88.87442668899894,
+  "new_optimization_seconds": 21.749933432554826,
+  "imported_optimization_seconds": 0.0,
   "compile_seconds": 0.0,
-  "prepare_seconds": 0.12707262000185438
+  "prepare_seconds": 2.33456751704216
 }

@@ -1,5 +1,5 @@
 {
-  "identity": "6490471fbfc333e98ac57f783049d0576ef860a7dab9315d61862e8fd18744f5",
+  "identity": "89120d2f7426750f3d6b37c31ce1881c6555665359ef5a1a2b55c336f3a6eb02",
   "instance_id": "final_0219",
   "method": "pcqaoa_stateprep",
   "method_label": "PC-QAOA (StatePrep)",
@@ -18,28 +18,26 @@
   "budget_fraction": 15.25,
   "unused_gates": 0,
   "overrun_gates": 741,
-  "p_optimal": 0.5732,
-  "p_feasible": 0.6694,
-  "ar_feas": 0.8562892142216911,
-  "conditional_objective": -4.70660292799522,
-  "exact_p_optimal": 0.5755137442428191,
-  "exact_p_feasible": 0.671605704538253,
-  "exact_ar_feas": 0.856922060598786,
-  "exact_conditional_objective": -4.712298545389073,
+  "p_optimal": 0.5805,
+  "p_feasible": 0.6744,
+  "ar_feas": 0.8607651245551602,
+  "conditional_objective": -4.746886120996441,
+  "exact_p_optimal": 0.575513744242816,
+  "exact_p_feasible": 0.6716057045382664,
+  "exact_ar_feas": 0.8569220605987642,
+  "exact_conditional_objective": -4.712298545388878,
   "depth": 1,
   "n_total": 6,
   "n_slack": 0,
-  "new_optimization_seconds": 0.0,
-  "imported_optimization_seconds": 0.32516015600413084,
-  "imported_depths": 1,
+  "new_optimization_seconds": 0.08520085597410798,
+  "imported_optimization_seconds": 0.0,
+  "imported_depths": 0,
   "compile_seconds": 0.0,
-  "prepare_seconds": 0.028727320954203606,
-  "peak_memory_mb": 292.015625,
-  "import_provenance": {
-    "run_identifier": "78d7652fb21518237be5d89062149ab19f5f1798756eafb61fec46e7d532980b",
-    "directory": "/home/ard22l/PCQAOA/code-tuning/final_experiment/random_cops/results/pcqaoa_stateprep/final_0219",
-    "files": {
-      "depths.json": "13ac53ffddeceaf85fd227db63e633519d5c5d5de4e1b8e97a32990f8935970c"
-    }
-  }
+  "prepare_seconds": 2.914221913088113,
+  "import_provenance": {},
+  "optimizer_protocol": "original_main_jax_prng_numpy_adam",
+  "loss": 23.93839592975695,
+  "optimize_seconds": 0.08520085597410798,
+  "optimizer_segment_wall_seconds": 1.8715774330776185,
+  "measurement_seconds": 0.00027662888169288635
 }

@@ -2,11 +2,11 @@
   "layout": "native_gamma_then_generator_time_b",
   "angles": [
     [
-      0.041940621204640274,
+      0.02932518066346531,
       0.9
     ],
     [
-      0.08388124240928055,
+      0.05865036132693062,
       0.45
     ]
   ],
@@ -29,7 +29,7 @@
   ],
   "mixer_convention": "positive_generator_grover_gap2_v1",
   "angle_scheme": "calibrated_linear_ramp_v1",
-  "delta_gamma": 1.6,
+  "delta_gamma": 1.2,
   "delta_beta": 0.9,
   "cost_normalization": 38.1491726646857,
   "target_depth": 2

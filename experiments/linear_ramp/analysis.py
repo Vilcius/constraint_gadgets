@@ -26,7 +26,7 @@ def load_results(output, budgets, references):
                 continue
             run = json.loads(path.read_text())
             config = run["config"]
-            if (config.get('delta_gamma') != 1.6 or config.get('delta_beta') != .9 or
+            if (config.get('delta_gamma') != 1.2 or config.get('delta_beta') != .9 or
                     config.get('cost_normalization') != 'initial_state_energy_std'):
                 raise ValueError(f'Not the selected calibrated schedule: {directory}')
             if config.get("profile") != "full":

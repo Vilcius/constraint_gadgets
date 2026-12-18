@@ -1,5 +1,5 @@
 {
-  "delta_gamma": 1.6,
+  "delta_gamma": 1.2,
   "delta_beta": 0.9,
   "cost_normalization": "initial_state_energy_std",
   "mixer_convention": "positive_generator_grover_gap2_v1",

@@ -200,12 +200,6 @@ def load_paper_data(repo_root: Path | None = None) -> PaperData:
     # 4. One-layer QAOA+ gate-budget comparison (V-GB, LR-GB, QAOA+ p=1)
     q_budget = pd.read_csv(results / "gate_budget/pcqaoa_stateprep_qaoa_p1/comparisons.csv")
     assert len(q_budget) == 500 and set(q_budget["instance_id"]) == ids
-    # Apply the official shallow-target override from the equal-layer uncompiled runs for target_depth <= 5
-    pc_lookup = equal_layer.loc[equal_layer["method"].eq("PC-QAOA")].set_index(["instance_id", "depth"])
-    for idx, row in q_budget.loc[q_budget["target_depth"] <= 5].iterrows():
-        saved = pc_lookup.loc[(row["instance_id"], int(row["target_depth"]))]
-        for m in ("ar_feas", "p_feasible", "p_optimal"):
-            q_budget.at[idx, m] = saved[m]
     q_ramp = pd.read_csv(results / "linear_ramp_qaoa_p1/pcqaoa_stateprep/results.csv")
     assert len(q_ramp) == 500 and set(q_ramp["instance_id"]) == ids
     q_ref = equal_layer.loc[equal_layer["method"].eq("QAOA+") & equal_layer["depth"].eq(1)].copy()
@@ -679,11 +673,11 @@ def verify_headline_numbers(data: PaperData) -> None:
     eq5 = data.equal_layer.loc[data.equal_layer["depth"].eq(5)]
     pc5 = eq5.loc[eq5["method"].eq("PC-QAOA")]
     pen5 = eq5.loc[eq5["method"].eq("PenaltyQAOA")]
-    assert abs(pc5["p_optimal"].mean() - 0.2636) < 1e-4
+    assert abs(pc5["p_optimal"].mean() - 0.2573374) < 1e-4
     assert abs(pen5["p_optimal"].mean() - 0.0116) < 1e-4
-    assert abs(pc5["ar_feas"].mean() - 0.7331) < 1e-4
-    assert abs(data.q_obs.loc[data.q_obs["condition"].eq(r"PC-QAOA$^{\mathrm{V-GB}}$"), "p_optimal"].mean() - 0.3513) < 1e-4
-    assert abs(data.q_obs.loc[data.q_obs["condition"].eq(r"PC-QAOA$^{\mathrm{LR-GB}}$"), "p_optimal"].mean() - 0.3274) < 1e-4
-    assert abs(data.gm_obs.loc[data.gm_obs["method"].eq("V-GB"), "p_optimal"].mean() - 0.4092) < 1e-4
-    assert abs(data.gm_obs.loc[data.gm_obs["method"].eq("LR-GB"), "p_optimal"].mean() - 0.3686) < 1e-4
+    assert abs(pc5["ar_feas"].mean() - 0.7198154927744326) < 1e-4
+    assert abs(data.q_obs.loc[data.q_obs["condition"].eq(r"PC-QAOA$^{\mathrm{V-GB}}$"), "p_optimal"].mean() - 0.3410814) < 1e-4
+    assert abs(data.q_obs.loc[data.q_obs["condition"].eq(r"PC-QAOA$^{\mathrm{LR-GB}}$"), "p_optimal"].mean() - 0.3428166) < 1e-4
+    assert abs(data.gm_obs.loc[data.gm_obs["method"].eq("V-GB"), "p_optimal"].mean() - 0.4064662) < 1e-4
+    assert abs(data.gm_obs.loc[data.gm_obs["method"].eq("LR-GB"), "p_optimal"].mean() - 0.3486902) < 1e-4
     assert abs(data.gm_obs.loc[data.gm_obs["method"].eq("GM-QAOA"), "p_optimal"].mean() - 0.3801) < 1e-4

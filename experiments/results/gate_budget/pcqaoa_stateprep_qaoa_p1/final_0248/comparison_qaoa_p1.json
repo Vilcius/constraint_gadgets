@@ -1,5 +1,5 @@
 {
-  "identity": "b29da4d58fc3edcb8f9fa8a95d9d9809663aeb9eb01bce072df738b0b7134e7a",
+  "identity": "cfe24baeb7e626e322db0b3aaad9d58a3bd14742f6b488ea57ddfcb3b5e4c1a6",
   "instance_id": "final_0248",
   "method": "pcqaoa_stateprep",
   "method_label": "PC-QAOA (StatePrep)",
@@ -18,28 +18,26 @@
   "budget_fraction": 0.9457496796240923,
   "unused_gates": 127,
   "overrun_gates": 0,
-  "p_optimal": 0.057499999999999996,
-  "p_feasible": 0.8002999999999999,
-  "ar_feas": 0.46433629055770753,
-  "conditional_objective": 3.42796451330751,
-  "exact_p_optimal": 0.056306447749919566,
-  "exact_p_feasible": 0.8002688962080668,
-  "exact_ar_feas": 0.464698564929865,
-  "exact_conditional_objective": 3.42361722084162,
+  "p_optimal": 0.055900000000000005,
+  "p_feasible": 0.8047000000000001,
+  "ar_feas": 0.4641895530425417,
+  "conditional_objective": 3.429725363489499,
+  "exact_p_optimal": 0.05630644774992055,
+  "exact_p_feasible": 0.8002688962080683,
+  "exact_ar_feas": 0.46469856492986267,
+  "exact_conditional_objective": 3.423617220841648,
   "depth": 3,
   "n_total": 7,
   "n_slack": 1,
-  "new_optimization_seconds": 0.0,
-  "imported_optimization_seconds": 2.7635260596871376,
-  "imported_depths": 3,
+  "new_optimization_seconds": 0.5163879236206412,
+  "imported_optimization_seconds": 0.0,
+  "imported_depths": 0,
   "compile_seconds": 0.0,
-  "prepare_seconds": 0.025361445732414722,
-  "peak_memory_mb": 301.68359375,
-  "import_provenance": {
-    "run_identifier": "78d7652fb21518237be5d89062149ab19f5f1798756eafb61fec46e7d532980b",
-    "directory": "/home/ard22l/PCQAOA/code-tuning/final_experiment/random_cops/results/pcqaoa_stateprep/final_0248",
-    "files": {
-      "depths.json": "4ce35d24f7dd9d742465a0b0cf9b76d0d1df8a74e3a8688e6fa5dc62e2844be9"
-    }
-  }
+  "prepare_seconds": 2.1182926958426833,
+  "import_provenance": {},
+  "optimizer_protocol": "original_main_jax_prng_numpy_adam",
+  "loss": 16.67389267311897,
+  "optimize_seconds": 0.2438113773241639,
+  "optimizer_segment_wall_seconds": 0.8397501390427351,
+  "measurement_seconds": 0.0002917158417403698
 }

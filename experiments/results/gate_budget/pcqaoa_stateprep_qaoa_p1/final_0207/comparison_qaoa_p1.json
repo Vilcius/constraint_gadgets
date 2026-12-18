@@ -1,5 +1,5 @@
 {
-  "identity": "e2e4130904019bc4a523e673fd435497511d958705cf7b89f7845c169ad27bcf",
+  "identity": "185975e0144e1106a37024ef048620ce52625fcec6741d61ea3e5bd34f2707e7",
   "instance_id": "final_0207",
   "method": "pcqaoa_stateprep",
   "method_label": "PC-QAOA (StatePrep)",
@@ -18,28 +18,26 @@
   "budget_fraction": 3.390557939914163,
   "unused_gates": 0,
   "overrun_gates": 557,
-  "p_optimal": 0.3628,
-  "p_feasible": 0.8877999999999999,
-  "ar_feas": 0.5065330029285876,
-  "conditional_objective": -5.052264023428701,
-  "exact_p_optimal": 0.36334262583203786,
+  "p_optimal": 0.3546,
+  "p_feasible": 0.8833000000000001,
+  "ar_feas": 0.5051511377787841,
+  "conditional_objective": -5.0412091022302725,
+  "exact_p_optimal": 0.3633426258320377,
   "exact_p_feasible": 0.8855516068305919,
-  "exact_ar_feas": 0.5117611420334366,
-  "exact_conditional_objective": -5.094089136267493,
+  "exact_ar_feas": 0.511761142033437,
+  "exact_conditional_objective": -5.094089136267496,
   "depth": 1,
   "n_total": 6,
   "n_slack": 0,
-  "new_optimization_seconds": 0.0,
-  "imported_optimization_seconds": 0.3275471325032413,
-  "imported_depths": 1,
+  "new_optimization_seconds": 0.05662027234211564,
+  "imported_optimization_seconds": 0.0,
+  "imported_depths": 0,
   "compile_seconds": 0.0,
-  "prepare_seconds": 0.027730997651815414,
-  "peak_memory_mb": 291.140625,
-  "import_provenance": {
-    "run_identifier": "78d7652fb21518237be5d89062149ab19f5f1798756eafb61fec46e7d532980b",
-    "directory": "/home/ard22l/PCQAOA/code-tuning/final_experiment/random_cops/results/pcqaoa_stateprep/final_0207",
-    "files": {
-      "depths.json": "9ee6684b981e0fe8b4c39792226a7e0c0aa71058a959d3192efee90576ec1346"
-    }
-  }
+  "prepare_seconds": 2.085787817137316,
+  "import_provenance": {},
+  "optimizer_protocol": "original_main_jax_prng_numpy_adam",
+  "loss": 1.1797128010523625,
+  "optimize_seconds": 0.05662027234211564,
+  "optimizer_segment_wall_seconds": 1.3922706129960716,
+  "measurement_seconds": 0.0002164121251553297
 }

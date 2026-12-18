@@ -1,5 +1,5 @@
 {
-  "identity": "1481396428265efbae403871d332edccefc68bd66292d22cbc0bb37d449be86c",
+  "identity": "4fb090eb01e58416dec9c4f0807a1dbb3fc16a92f92c0964dc3d806781d258b0",
   "instance_id": "final_0351",
   "method": "pcqaoa_stateprep",
   "method_label": "PC-QAOA (StatePrep)",
@@ -20,26 +20,24 @@
   "overrun_gates": 0,
   "p_optimal": 0.9975,
   "p_feasible": 1.0,
-  "ar_feas": 0.9989953488372093,
-  "conditional_objective": -19.9568,
-  "exact_p_optimal": 0.996651700811043,
-  "exact_p_feasible": 1.0000000000000002,
-  "exact_ar_feas": 0.9987608282474831,
-  "exact_conditional_objective": -19.94671561464177,
+  "ar_feas": 0.9990046511627907,
+  "conditional_objective": -19.9572,
+  "exact_p_optimal": 0.9966673027996248,
+  "exact_p_feasible": 0.9999999999999999,
+  "exact_ar_feas": 0.998735200205082,
+  "exact_conditional_objective": -19.945613608818526,
   "depth": 133,
   "n_total": 9,
   "n_slack": 0,
-  "new_optimization_seconds": 994.6570644099265,
-  "imported_optimization_seconds": 26.626921255141497,
-  "imported_depths": 5,
+  "new_optimization_seconds": 942.5129531701095,
+  "imported_optimization_seconds": 0.0,
+  "imported_depths": 0,
   "compile_seconds": 0.0,
-  "prepare_seconds": 0.0659524779766798,
-  "peak_memory_mb": 312.515625,
-  "import_provenance": {
-    "run_identifier": "78d7652fb21518237be5d89062149ab19f5f1798756eafb61fec46e7d532980b",
-    "directory": "/home/ard22l/PCQAOA/code-tuning/final_experiment/random_cops/results/pcqaoa_stateprep/final_0351",
-    "files": {
-      "depths.json": "35a1e9ff95b01f49a89b5f2afb902770403e8ae497b7297250aad04d43e390ad"
-    }
-  }
+  "prepare_seconds": 2.4796296460554004,
+  "import_provenance": {},
+  "optimizer_protocol": "original_gate_budget_numpy_prng_numpy_adam",
+  "loss": -19.945613608818547,
+  "optimize_seconds": 14.199158592382446,
+  "optimizer_segment_wall_seconds": 14.957290797960013,
+  "measurement_seconds": 0.0071916040033102036
 }

@@ -1,5 +1,5 @@
 {
-  "identity": "b0fe761e6744993e86673d19b4db4a3cbec5d9152f73662f0e932de64fd0a430",
+  "identity": "a70d7482c4e2c5b3de80541dbe04cf2a1f1e4a944d128ca3305ca35d1e1a2b7a",
   "instance_id": "final_0031",
   "method": "pcqaoa_stateprep",
   "method_label": "PC-QAOA (StatePrep)",
@@ -18,28 +18,26 @@
   "budget_fraction": 0.9333333333333333,
   "unused_gates": 37,
   "overrun_gates": 0,
-  "p_optimal": 0.2297,
-  "p_feasible": 1.0,
-  "ar_feas": 0.8528666666666667,
-  "conditional_objective": -14.1446,
-  "exact_p_optimal": 0.2306420684289348,
-  "exact_p_feasible": 1.0,
-  "exact_ar_feas": 0.8525843337895294,
-  "exact_conditional_objective": -14.135283015054469,
+  "p_optimal": 0.2308,
+  "p_feasible": 0.9999999999999999,
+  "ar_feas": 0.851409090909091,
+  "conditional_objective": -14.096500000000002,
+  "exact_p_optimal": 0.23064206906475632,
+  "exact_p_feasible": 1.0000000000000002,
+  "exact_ar_feas": 0.8525843341166918,
+  "exact_conditional_objective": -14.135283025850828,
   "depth": 2,
   "n_total": 6,
   "n_slack": 0,
-  "new_optimization_seconds": 0.0,
-  "imported_optimization_seconds": 0.4757000324316323,
-  "imported_depths": 2,
+  "new_optimization_seconds": 0.28450059657916427,
+  "imported_optimization_seconds": 0.0,
+  "imported_depths": 0,
   "compile_seconds": 0.0,
-  "prepare_seconds": 0.013419208116829395,
-  "peak_memory_mb": 280.84765625,
-  "import_provenance": {
-    "run_identifier": "78d7652fb21518237be5d89062149ab19f5f1798756eafb61fec46e7d532980b",
-    "directory": "/home/ard22l/PCQAOA/code-tuning/final_experiment/random_cops/results/pcqaoa_stateprep/final_0031",
-    "files": {
-      "depths.json": "5563e9fa20ead39a844b8548965fa4c144fd40802c5d25369dcb9b5af9fae0ea"
-    }
-  }
+  "prepare_seconds": 2.3848104709759355,
+  "import_provenance": {},
+  "optimizer_protocol": "original_main_jax_prng_numpy_adam",
+  "loss": -14.135283025850821,
+  "optimize_seconds": 0.18248392385430634,
+  "optimizer_segment_wall_seconds": 0.8308887619059533,
+  "measurement_seconds": 0.00025201798416674137
 }

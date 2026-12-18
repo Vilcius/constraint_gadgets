@@ -234,6 +234,11 @@ class PCQAOA:
         for prep in self.state_prep:
             prep.opt_circuit()
 
+        # Uniform state on decision wires uncovered by structural gadgets.
+        for wire in self.free_wires:
+            if wire in self.x_wires:
+                qml.Hadamard(wires=wire)
+
         # --- initialise slack qubits in |+> ---
         for wire in self.slack_wires:
             qml.Hadamard(wires=wire)

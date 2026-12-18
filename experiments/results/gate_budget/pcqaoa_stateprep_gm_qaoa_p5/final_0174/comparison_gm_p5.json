@@ -1,5 +1,5 @@
 {
-  "identity": "2323ff8e0cb551813a16c70ef2f1a4b3d07cfafd0dd2ed0af8659433f9c41a86",
+  "identity": "4ac181b58098d4bec8feb3dc93db08cb2a3c89df8a2c13afd07cdc9b9d54af4b",
   "instance_id": "final_0174",
   "method": "pcqaoa_stateprep",
   "method_label": "PC-QAOA (StatePrep)",
@@ -22,30 +22,22 @@
   "p_feasible": 1.0,
   "ar_feas": 0.961275,
   "conditional_objective": -10.070599999999999,
-  "exact_p_optimal": 0.8539520497073382,
+  "exact_p_optimal": 0.853952049701231,
   "exact_p_feasible": 1.0000000000000002,
-  "exact_ar_feas": 0.9620710233943247,
-  "exact_conditional_objective": -10.089704561463794,
+  "exact_ar_feas": 0.9620710233932351,
+  "exact_conditional_objective": -10.089704561437644,
   "depth": 11,
   "n_total": 7,
   "n_slack": 0,
-  "new_optimization_seconds": 3.181221722945338,
-  "imported_optimization_seconds": 5.06416105106473,
-  "imported_depths": 7,
+  "new_optimization_seconds": 5.75942201516591,
+  "imported_optimization_seconds": 0.0,
+  "imported_depths": 0,
   "compile_seconds": 0.0,
-  "prepare_seconds": 0.01910651900107041,
-  "peak_memory_mb": 291.78515625,
-  "import_provenance": {
-    "run_identifier": "685809d3d5501229853f5fecc3be4fb0e4e2307a0e1ff65bb3b215476fde8785",
-    "directory": "/home/ard22l/PCQAOA/code-tuning/final_experiment/random_cops/results/gate_budget/pcqaoa_stateprep_qaoa_p1/final_0174",
-    "files": {
-      "depths/depth_00001.json": "0fa7de48f82157d5fd94f4f2aa21e4fc40dd40d8cf974375aa4c25f892867c68",
-      "depths/depth_00002.json": "fb9318ea24bef6cab1e9524f4e3c72587cc9528b4d74fec712019e6dfc7f324e",
-      "depths/depth_00003.json": "322b527d4d24dcc058855703d4d7f1a3de6e78823347b6d790d61fda31cf9d96",
-      "depths/depth_00004.json": "a8ff8a050c4a173c80fcf505df26c2e114c19358158d8dd4866de033e13bc498",
-      "depths/depth_00005.json": "14533b0d585cdb7b7d40a04342c2f0c0bafd00019d849ee3320a4295d7d7bd85",
-      "depths/depth_00006.json": "a088b9dfd4530dd00ef963611bf0dd7c8f48060ebd9eafd43586a7303ef68756",
-      "depths/depth_00007.json": "41f6984e65fbcbb7a1219fbc85703396314120aa80267890d972f135a97e7af3"
-    }
-  }
+  "prepare_seconds": 2.164558342890814,
+  "import_provenance": {},
+  "optimizer_protocol": "original_gate_budget_numpy_prng_numpy_adam",
+  "loss": -10.089704561437635,
+  "optimize_seconds": 0.9229342711623758,
+  "optimizer_segment_wall_seconds": 1.3814737659413368,
+  "measurement_seconds": 0.0005854659248143435
 }

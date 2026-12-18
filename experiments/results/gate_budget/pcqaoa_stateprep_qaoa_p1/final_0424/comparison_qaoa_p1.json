@@ -1,5 +1,5 @@
 {
-  "identity": "0ca93f8f00b87e2fb3a4b865ea30901c71ff730854135b973492bb09f1947845",
+  "identity": "e3f5bd0854ac70f5e43d3c4360b0dd3756b224ebd8d60e785e76b670479733e4",
   "instance_id": "final_0424",
   "method": "pcqaoa_stateprep",
   "method_label": "PC-QAOA (StatePrep)",
@@ -18,28 +18,26 @@
   "budget_fraction": 0.9981643660901887,
   "unused_gates": 1445,
   "overrun_gates": 0,
-  "p_optimal": 0.707,
-  "p_feasible": 0.9999999999999999,
-  "ar_feas": 0.9887072727272728,
-  "conditional_objective": -14.378900000000003,
-  "exact_p_optimal": 0.7053395654398752,
+  "p_optimal": 0.7242,
+  "p_feasible": 1.0,
+  "ar_feas": 0.9899181818181817,
+  "conditional_objective": -14.4455,
+  "exact_p_optimal": 0.721817553150095,
   "exact_p_feasible": 0.9999999999999999,
-  "exact_ar_feas": 0.9890973101398813,
-  "exact_conditional_objective": -14.400352057693475,
+  "exact_ar_feas": 0.9901378982801936,
+  "exact_conditional_objective": -14.457584405410651,
   "depth": 409,
   "n_total": 10,
   "n_slack": 0,
-  "new_optimization_seconds": 11848.128750997595,
-  "imported_optimization_seconds": 75.89270260278136,
-  "imported_depths": 5,
+  "new_optimization_seconds": 12067.908225869061,
+  "imported_optimization_seconds": 0.0,
+  "imported_depths": 0,
   "compile_seconds": 0.0,
-  "prepare_seconds": 0.11964107397943735,
-  "peak_memory_mb": 331.546875,
-  "import_provenance": {
-    "run_identifier": "78d7652fb21518237be5d89062149ab19f5f1798756eafb61fec46e7d532980b",
-    "directory": "/home/ard22l/PCQAOA/code-tuning/final_experiment/random_cops/results/pcqaoa_stateprep/final_0424",
-    "files": {
-      "depths.json": "e61af01a4953a3c8a5e75c721d9aea8bab23cacc068e4af558790f1f3e6da81b"
-    }
-  }
+  "prepare_seconds": 2.42060625879094,
+  "import_provenance": {},
+  "optimizer_protocol": "original_gate_budget_numpy_prng_numpy_adam",
+  "loss": -14.457584405410449,
+  "optimize_seconds": 59.07768330676481,
+  "optimizer_segment_wall_seconds": 60.76410117209889,
+  "measurement_seconds": 0.03133103996515274
 }

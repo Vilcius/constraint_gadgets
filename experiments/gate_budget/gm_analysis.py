@@ -32,7 +32,7 @@ def load_gm_comparison(output=None):
             record = json.loads(comparison.read_text())
             if record['target_depth'] != target or record['gate_budget'] != budget['gate_budget']:
                 raise ValueError(f'Completed comparison budget mismatch: {iid}')
-            origin = record['import_provenance']['directory']
+            origin = record.get('import_provenance', {}).get('directory', '/uncompiled/')
             old_prefix = prefix if '/uncompiled/' in origin else historical.get(iid, [])
             if len(old_prefix) < min(5, target):
                 raise ValueError(f'Missing timing prefix: {iid}')

@@ -1,8 +1,4 @@
 {
   "status": "complete",
-  "updated": "2026-12-06T01:54:58.961541+00:00",
-  "identity": "f64d02afc55ca77e43df20390e78dccd6c642146467b479125036a2a6af7ab8f",
-  "method": "pcqaoa_stateprep",
-  "depth": 11,
-  "completed_layers": 11
+  "identity": "921c3fcb40602d97f1c5279906fcbfa5e97e39b94e69e4c6bc4ef2566a33e612"
 }

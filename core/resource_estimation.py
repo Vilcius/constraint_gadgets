@@ -471,8 +471,9 @@ def _gadget_descriptor(pc, constraint_str, vcg_db=None) -> dict:
 
 # ── Full-circuit qre mirrors (state prep / one layer) ──────────────────────
 
-def _qre_state_prep_layer(slack_wires, descriptors):
-    _qre_hadamard_init(slack_wires)
+def _qre_state_prep_layer(slack_wires, descriptors, decision_wires=()):
+    covered = {w for d in descriptors for w in d["wires"]}
+    _qre_hadamard_init([*slack_wires, *[w for w in decision_wires if w not in covered]])
     for d in descriptors:
         if d.get("fn") is not None:
             d["fn"]()
@@ -595,7 +596,7 @@ def estimate_pc_qaoa_resources(pcqaoa, gate_sets=None) -> dict:
 
     out = {}
     for gs_name, gate_set in gate_sets.items():
-        sp_res = _run_estimate(_closure(_qre_state_prep_layer, slack_wires, descriptors), gate_set)
+        sp_res = _run_estimate(_closure(_qre_state_prep_layer, slack_wires, descriptors, pcqaoa.x_wires), gate_set)
         layer_res = _run_estimate(
             _closure(_qre_mixer_layer, all_wires, descriptors, pcqaoa.problem_ham), gate_set)
         full_res = sp_res.add_series(layer_res.multiply_series(pcqaoa.n_layers))
@@ -798,7 +799,7 @@ def estimate_from_task(
     }
 
     for gs_name, gate_set in gate_sets.items():
-        sp_res = _run_estimate(_closure(_qre_state_prep_layer, slack_wires_pc, descriptors), gate_set)
+        sp_res = _run_estimate(_closure(_qre_state_prep_layer, slack_wires_pc, descriptors, x_wires), gate_set)
         layer_res = _run_estimate(
             _closure(_qre_mixer_layer, all_wires_pc, descriptors, problem_ham), gate_set)
         full_res = sp_res.add_series(layer_res.multiply_series(n_layers))

@@ -1,5 +1,5 @@
 {
-  "identity": "537a14811f98a08f1e2f7091ad9389a37a64ad1541252d83aa7c5ea562d5be29",
+  "identity": "b0acf2602f295205cabd10f1043cd3539bcfd106d0be7f65053e6864022ad3a3",
   "instance_id": "final_0253",
   "method": "pcqaoa_stateprep",
   "method_label": "PC-QAOA (StatePrep)",
@@ -18,28 +18,26 @@
   "budget_fraction": 0.9957503130879674,
   "unused_gates": 716,
   "overrun_gates": 0,
-  "p_optimal": 0.9991000000000001,
+  "p_optimal": 0.9990000000000001,
   "p_feasible": 1.0,
-  "ar_feas": 0.9999125,
-  "conditional_objective": -6.9965,
-  "exact_p_optimal": 0.9984984209816377,
-  "exact_p_feasible": 0.9999999999999999,
-  "exact_ar_feas": 0.9997692830832088,
-  "exact_conditional_objective": -6.990771323328352,
+  "ar_feas": 0.99996,
+  "conditional_objective": -6.998399999999999,
+  "exact_p_optimal": 0.9985237644051683,
+  "exact_p_feasible": 1.0000000000000002,
+  "exact_ar_feas": 0.9997644660290714,
+  "exact_conditional_objective": -6.990578641162859,
   "depth": 201,
   "n_total": 10,
   "n_slack": 0,
-  "new_optimization_seconds": 3676.486663101241,
-  "imported_optimization_seconds": 29.12918147444725,
-  "imported_depths": 5,
+  "new_optimization_seconds": 3700.934043381596,
+  "imported_optimization_seconds": 0.0,
+  "imported_depths": 0,
   "compile_seconds": 0.0,
-  "prepare_seconds": 0.042590757831931114,
-  "peak_memory_mb": 294.46484375,
-  "import_provenance": {
-    "run_identifier": "78d7652fb21518237be5d89062149ab19f5f1798756eafb61fec46e7d532980b",
-    "directory": "/home/ard22l/PCQAOA/code-tuning/final_experiment/random_cops/results/pcqaoa_stateprep/final_0253",
-    "files": {
-      "depths.json": "99466a12d5e4b8f55d623c84aa07fdf6f8fa92a62f77fe54bc4c892153016f00"
-    }
-  }
+  "prepare_seconds": 2.159175909124315,
+  "import_provenance": {},
+  "optimizer_protocol": "original_gate_budget_numpy_prng_numpy_adam",
+  "loss": -6.990578641162969,
+  "optimize_seconds": 36.20944472332485,
+  "optimizer_segment_wall_seconds": 37.405546800931916,
+  "measurement_seconds": 0.01831155503168702
 }

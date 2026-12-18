@@ -1,5 +1,5 @@
 {
-  "identity": "68d184dddd11912c8d0fe33a04c493271d23d1f53e4e9a08b8e9a3a787fb3af2",
+  "identity": "24a417a20e09bf39680a2e003bd9696ea3814c94a6fd82c7c3abb537b133c62f",
   "instance_id": "final_0113",
   "method": "pcqaoa_stateprep",
   "method_label": "PC-QAOA (StatePrep)",
@@ -18,28 +18,26 @@
   "budget_fraction": 1.825938566552901,
   "unused_gates": 0,
   "overrun_gates": 242,
-  "p_optimal": 0.3983,
-  "p_feasible": 0.9999999999999999,
-  "ar_feas": 0.8781105263157896,
-  "conditional_objective": -4.684100000000001,
-  "exact_p_optimal": 0.39468116179679896,
-  "exact_p_feasible": 0.9999999999999998,
-  "exact_ar_feas": 0.8763774285976759,
-  "exact_conditional_objective": -4.651171143355842,
+  "p_optimal": 0.3916,
+  "p_feasible": 1.0,
+  "ar_feas": 0.8793736842105264,
+  "conditional_objective": -4.7081,
+  "exact_p_optimal": 0.3946811617967992,
+  "exact_p_feasible": 1.0,
+  "exact_ar_feas": 0.8763774285976758,
+  "exact_conditional_objective": -4.65117114335584,
   "depth": 1,
   "n_total": 7,
   "n_slack": 0,
-  "new_optimization_seconds": 0.0,
-  "imported_optimization_seconds": 0.3269102657213807,
-  "imported_depths": 1,
+  "new_optimization_seconds": 0.16393684572540224,
+  "imported_optimization_seconds": 0.0,
+  "imported_depths": 0,
   "compile_seconds": 0.0,
-  "prepare_seconds": 0.021463707089424133,
-  "peak_memory_mb": 289.12109375,
-  "import_provenance": {
-    "run_identifier": "78d7652fb21518237be5d89062149ab19f5f1798756eafb61fec46e7d532980b",
-    "directory": "/home/ard22l/PCQAOA/code-tuning/final_experiment/random_cops/results/pcqaoa_stateprep/final_0113",
-    "files": {
-      "depths.json": "b0de01ecbda7e3a20724044b9c260066c417ebcea63f50307ad9e2a366ee5237"
-    }
-  }
+  "prepare_seconds": 3.1093438589014113,
+  "import_provenance": {},
+  "optimizer_protocol": "original_main_jax_prng_numpy_adam",
+  "loss": -4.651171143355834,
+  "optimize_seconds": 0.16393684572540224,
+  "optimizer_segment_wall_seconds": 1.910714847035706,
+  "measurement_seconds": 0.00032799807377159595
 }

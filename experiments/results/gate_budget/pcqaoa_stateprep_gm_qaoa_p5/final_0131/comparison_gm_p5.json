@@ -1,5 +1,5 @@
 {
-  "identity": "878678aaa89a43e2284e4899fe017fa2418afd39d3502a3109ab2fbd382c4f6a",
+  "identity": "df707d9538103c78eb23c0e6c0b8b02182d162a33468c423dab43ea6e3104f09",
   "instance_id": "final_0131",
   "method": "pcqaoa_stateprep",
   "method_label": "PC-QAOA (StatePrep)",
@@ -22,31 +22,22 @@
   "p_feasible": 0.9999999999999999,
   "ar_feas": 0.9920173913043479,
   "conditional_objective": -13.632800000000003,
-  "exact_p_optimal": 0.8822457282218436,
+  "exact_p_optimal": 0.8822457266364631,
   "exact_p_feasible": 0.9999999999999999,
-  "exact_ar_feas": 0.9919182362957303,
-  "exact_conditional_objective": -13.628238869603589,
+  "exact_ar_feas": 0.9919182362071151,
+  "exact_conditional_objective": -13.628238865527292,
   "depth": 13,
   "n_total": 7,
   "n_slack": 0,
-  "new_optimization_seconds": 4.233154005545657,
-  "imported_optimization_seconds": 6.306576726492494,
-  "imported_depths": 8,
+  "new_optimization_seconds": 10.60484836017713,
+  "imported_optimization_seconds": 0.0,
+  "imported_depths": 0,
   "compile_seconds": 0.0,
-  "prepare_seconds": 0.021056280005723238,
-  "peak_memory_mb": 285.96875,
-  "import_provenance": {
-    "run_identifier": "685809d3d5501229853f5fecc3be4fb0e4e2307a0e1ff65bb3b215476fde8785",
-    "directory": "/home/ard22l/PCQAOA/code-tuning/final_experiment/random_cops/results/gate_budget/pcqaoa_stateprep_qaoa_p1/final_0131",
-    "files": {
-      "depths/depth_00001.json": "08529a4e102766ae2b5d4084d0354b8e50a5695818a7a17a0e1e040507b3a2f2",
-      "depths/depth_00002.json": "55eadb3d410bbc0a2e703a699ff24342a194d561879c4a2a0bb8c360b93168dd",
-      "depths/depth_00003.json": "f08edd93c877d52cb1e56231f1e5fc8bdb5fad70f8599e93b65b17709c3ed778",
-      "depths/depth_00004.json": "ab8a833e0401f4e4e786019ab0d6faaeb3430ce77a07c7199ccda7316ebd94a5",
-      "depths/depth_00005.json": "dbb7757dbf2a614726682d0468abd35733d263d2f28bf87847f281a696f0a9d4",
-      "depths/depth_00006.json": "1623dbf513da7e30a6278408286de5dbfe7f859568782139c01aead86e687378",
-      "depths/depth_00007.json": "45403e3e8a635815715d63de3f760435e69d570b6f88822016bf92531f003ea6",
-      "depths/depth_00008.json": "0384585630f8f77ce86798f63372107294315f113c9c513c1ea5c3f35f2ad4e4"
-    }
-  }
+  "prepare_seconds": 2.787175786914304,
+  "import_provenance": {},
+  "optimizer_protocol": "original_gate_budget_numpy_prng_numpy_adam",
+  "loss": -13.628238865527425,
+  "optimize_seconds": 1.65713683469221,
+  "optimizer_segment_wall_seconds": 2.1674455599859357,
+  "measurement_seconds": 0.0008980899583548307
 }

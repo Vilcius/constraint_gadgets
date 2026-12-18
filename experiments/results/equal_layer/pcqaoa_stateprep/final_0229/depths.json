@@ -354,9 +354,8 @@
     ],
     "n_slack": 0,
     "n_total": 8,
-    "probability_seconds": 0.00011449120938777924,
     "compile_seconds": 0.0,
-    "optimize_seconds": 0.11457255948334932,
+    "optimize_seconds": 0.11211622413247824,
     "counts": [
       0,
       0,
@@ -884,7 +883,13 @@
     "exact_p_optimal": 0.027692059041345325,
     "exact_conditional_objective": -0.23904045182642306,
     "exact_conditional_quality": 0.5295616180730569,
-    "exact_weighted_quality": 0.5097588686986698
+    "exact_weighted_quality": 0.5097588686986698,
+    "instance_id": "final_0229",
+    "optimizer_protocol": "original_main_jax_prng_numpy_adam",
+    "optimizer_segment_wall_seconds": 1.4527428050059825,
+    "measurement_seconds": 0.00024678907357156277,
+    "ar_feas": 0.5247579472262622,
+    "exact_ar_feas": 0.5295616180730569
   },
   {
     "depth": 2,
@@ -1245,9 +1250,8 @@
     ],
     "n_slack": 0,
     "n_total": 8,
-    "probability_seconds": 0.00017402321100234985,
     "compile_seconds": 0.0,
-    "optimize_seconds": 0.1988929957151413,
+    "optimize_seconds": 0.1938651988748461,
     "counts": [
       0,
       0,
@@ -1775,7 +1779,13 @@
     "exact_p_optimal": 0.028727329433698295,
     "exact_conditional_objective": -0.3569059995714537,
     "exact_conditional_quality": 0.5342762399828582,
-    "exact_weighted_quality": 0.5146782264236333
+    "exact_weighted_quality": 0.5146782264236333,
+    "instance_id": "final_0229",
+    "optimizer_protocol": "original_main_jax_prng_numpy_adam",
+    "optimizer_segment_wall_seconds": 0.8577728578820825,
+    "measurement_seconds": 0.00026628398336470127,
+    "ar_feas": 0.5316157024793388,
+    "exact_ar_feas": 0.5342762399828582
   },
   {
     "depth": 3,
@@ -2140,9 +2150,8 @@
     ],
     "n_slack": 0,
     "n_total": 8,
-    "probability_seconds": 0.00018883869051933289,
     "compile_seconds": 0.0,
-    "optimize_seconds": 0.27557361777871847,
+    "optimize_seconds": 0.26887321122922003,
     "counts": [
       0,
       0,
@@ -2670,7 +2679,13 @@
     "exact_p_optimal": 0.03168832458683739,
     "exact_conditional_objective": -0.6194952215980231,
     "exact_conditional_quality": 0.5447798088639209,
-    "exact_weighted_quality": 0.5303006533220578
+    "exact_weighted_quality": 0.5303006533220578,
+    "instance_id": "final_0229",
+    "optimizer_protocol": "original_main_jax_prng_numpy_adam",
+    "optimizer_segment_wall_seconds": 0.7727485650684685,
+    "measurement_seconds": 0.00033849291503429413,
+    "ar_feas": 0.5486523658010879,
+    "exact_ar_feas": 0.5447798088639209
   },
   {
     "depth": 4,
@@ -3039,9 +3054,8 @@
     ],
     "n_slack": 0,
     "n_total": 8,
-    "probability_seconds": 0.00023315753787755966,
     "compile_seconds": 0.0,
-    "optimize_seconds": 0.3738986421376467,
+    "optimize_seconds": 0.35078428965061903,
     "counts": [
       0,
       0,
@@ -3569,7 +3583,13 @@
     "exact_p_optimal": 0.035305958979062316,
     "exact_conditional_objective": -0.9703105628699867,
     "exact_conditional_quality": 0.5588124225147995,
-    "exact_weighted_quality": 0.5518318760857465
+    "exact_weighted_quality": 0.5518318760857465,
+    "instance_id": "final_0229",
+    "optimizer_protocol": "original_main_jax_prng_numpy_adam",
+    "optimizer_segment_wall_seconds": 0.8739978689700365,
+    "measurement_seconds": 0.0003363960422575474,
+    "ar_feas": 0.559651892329488,
+    "exact_ar_feas": 0.5588124225147995
   },
   {
     "depth": 5,
@@ -3942,9 +3962,8 @@
     ],
     "n_slack": 0,
     "n_total": 8,
-    "probability_seconds": 0.0002668136730790138,
     "compile_seconds": 0.0,
-    "optimize_seconds": 0.4359605750069022,
+    "optimize_seconds": 0.44131185626611114,
     "counts": [
       0,
       0,
@@ -4472,6 +4491,12 @@
     "exact_p_optimal": 0.03675525416951284,
     "exact_conditional_objective": -1.1025723947273733,
     "exact_conditional_quality": 0.5641028957890949,
-    "exact_weighted_quality": 0.5588905697200808
+    "exact_weighted_quality": 0.5588905697200808,
+    "instance_id": "final_0229",
+    "optimizer_protocol": "original_main_jax_prng_numpy_adam",
+    "optimizer_segment_wall_seconds": 0.9775823629461229,
+    "measurement_seconds": 0.00037453602999448776,
+    "ar_feas": 0.5644399637060187,
+    "exact_ar_feas": 0.5641028957890949
   }
 ]

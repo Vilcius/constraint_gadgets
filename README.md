@@ -112,15 +112,15 @@ Mean values and pointwise 95% Student-$t$ confidence-interval half-widths across
 
 | Study (500 COPs) | Method | $\mathrm{AR}_{\mathrm{feas}}$ | $P(\mathrm{feas})$ | $P(\mathrm{opt})$ |
 | --- | --- | --- | --- | --- |
-| Equal layers ($p=5$) | PC-QAOA | $0.7331 \pm 0.0148$ | $0.9546 \pm 0.0101$ | $0.2636 \pm 0.0273$ |
+| Equal layers ($p=5$) | PC-QAOA | $0.7198 \pm 0.0151$ | $0.9548 \pm 0.0101$ | $0.2573 \pm 0.0264$ |
 | Equal layers ($p=5$) | QAOA+ | $0.8065 \pm 0.0131$ | $1.0000 \pm 0.0000$ | $0.3514 \pm 0.0353$ |
 | Equal layers ($p=5$) | GM-QAOA | $0.8547 \pm 0.0089$ | $1.0000 \pm 0.0000$ | $0.3801 \pm 0.0300$ |
 | Equal layers ($p=5$) | PenaltyQAOA | $0.5031 \pm 0.0095$ | $0.2341 \pm 0.0153$ | $0.0116 \pm 0.0018$ |
-| 1-layer QAOA+ budget | $\mathrm{PC\text{-}QAOA}^{\mathrm{V\text{-}GB}}$ | $0.7407 \pm 0.0181$ | $0.9298 \pm 0.0137$ | $0.3513 \pm 0.0310$ |
-| 1-layer QAOA+ budget | $\mathrm{PC\text{-}QAOA}^{\mathrm{LR\text{-}GB}}$ | $0.7415 \pm 0.0173$ | $0.8364 \pm 0.0213$ | $0.3274 \pm 0.0286$ |
+| 1-layer QAOA+ budget | $\mathrm{PC\text{-}QAOA}^{\mathrm{V\text{-}GB}}$ | $0.7240 \pm 0.0187$ | $0.9190 \pm 0.0155$ | $0.3411 \pm 0.0306$ |
+| 1-layer QAOA+ budget | $\mathrm{PC\text{-}QAOA}^{\mathrm{LR\text{-}GB}}$ | $0.7547 \pm 0.0165$ | $0.9177 \pm 0.0155$ | $0.3428 \pm 0.0277$ |
 | 1-layer QAOA+ budget | QAOA+, $p=1$ | $0.6877 \pm 0.0160$ | $1.0000 \pm 0.0000$ | $0.1565 \pm 0.0292$ |
-| 5-layer GM-QAOA budget | $\mathrm{PC\text{-}QAOA}^{\mathrm{V\text{-}GB}}$ | $0.7981 \pm 0.0167$ | $0.9633 \pm 0.0089$ | $0.4092 \pm 0.0329$ |
-| 5-layer GM-QAOA budget | $\mathrm{PC\text{-}QAOA}^{\mathrm{LR\text{-}GB}}$ | $0.8035 \pm 0.0147$ | $0.9096 \pm 0.0142$ | $0.3686 \pm 0.0283$ |
+| 5-layer GM-QAOA budget | $\mathrm{PC\text{-}QAOA}^{\mathrm{V\text{-}GB}}$ | $0.7873 \pm 0.0172$ | $0.9635 \pm 0.0088$ | $0.4065 \pm 0.0325$ |
+| 5-layer GM-QAOA budget | $\mathrm{PC\text{-}QAOA}^{\mathrm{LR\text{-}GB}}$ | $0.7790 \pm 0.0155$ | $0.9892 \pm 0.0038$ | $0.3487 \pm 0.0271$ |
 | 5-layer GM-QAOA budget | GM-QAOA, $p=5$ | $0.8547 \pm 0.0089$ | $1.0000 \pm 0.0000$ | $0.3801 \pm 0.0300$ |
 
 ## Reproduce the Figures and Tables

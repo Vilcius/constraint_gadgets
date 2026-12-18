@@ -65,7 +65,7 @@ def load_comparisons(output, budgets, references):
                 path = next((directory/iid/f'comparison_qaoa_p{reference_depth}.json'
                              for directory in directories
                              if (directory/iid/f'comparison_qaoa_p{reference_depth}.json').exists()), None)
-                if path is not None and budget['target_depth'] > 5:
+                if path is not None:
                     data = json.loads(path.read_text())
                     for name in ('target_depth','reference_depth','gate_budget','actual_gates'):
                         if data[name] != budget[name]:
@@ -97,7 +97,7 @@ def load_comparisons(output, budgets, references):
                 saved = original_depths(key,iid)
                 prefix = [item for item in saved if item['depth'] <= min(budget['target_depth'],5)]
                 timing = recorded_timing(prefix)
-                if path is not None and budget['target_depth'] > 5:
+                if path is not None:
                     timing['optimization_seconds'] = (
                         data['imported_optimization_seconds'] + data['new_optimization_seconds']
                         if all(k in data for k in ('imported_optimization_seconds','new_optimization_seconds'))
@@ -113,6 +113,9 @@ def load_comparisons(output, budgets, references):
                     row.update(optimization_seconds=remeasured, compilation_seconds=0.,
                                recorded_training_seconds=remeasured,
                                uncompiled_total_optimization_seconds=remeasured)
+                if path is not None and data.get('imported_depths') == 0:
+                    fresh = data['new_optimization_seconds']
+                    row.update(optimization_seconds=fresh, compilation_seconds=0., recorded_training_seconds=fresh, uncompiled_total_optimization_seconds=fresh)
                 baseline_rows = uncompiled_depths(key, iid)
                 baseline = next((item for item in baseline_rows if item['depth']==5),None)
                 row['original_depth5_p_feasible'] = (

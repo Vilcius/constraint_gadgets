@@ -1,5 +1,5 @@
 {
-  "identity": "d991aa0c144af4b042acb50b019c28b8a31a601f502c68bf04e3354a4ece0e7b",
+  "identity": "f18fbfa5a8f6aa623adfe20462e9ddffb11776dc32eac43b9c7d9456d27abde6",
   "instance_id": "final_0211",
   "method": "pcqaoa_stateprep",
   "method_label": "PC-QAOA (StatePrep)",
@@ -18,28 +18,26 @@
   "budget_fraction": 1.5504424778761061,
   "unused_gates": 0,
   "overrun_gates": 311,
-  "p_optimal": 0.387,
-  "p_feasible": 1.0000000000000002,
-  "ar_feas": 0.7877624999999999,
-  "conditional_objective": -9.906299999999998,
-  "exact_p_optimal": 0.38444331696826844,
-  "exact_p_feasible": 0.9999999999999999,
-  "exact_ar_feas": 0.7861993013768198,
-  "exact_conditional_objective": -9.868783233043676,
+  "p_optimal": 0.3834,
+  "p_feasible": 0.9999999999999998,
+  "ar_feas": 0.7867375000000001,
+  "conditional_objective": -9.881700000000002,
+  "exact_p_optimal": 0.38444331696826983,
+  "exact_p_feasible": 1.0,
+  "exact_ar_feas": 0.7861993013768203,
+  "exact_conditional_objective": -9.868783233043684,
   "depth": 1,
   "n_total": 8,
   "n_slack": 0,
-  "new_optimization_seconds": 0.0,
-  "imported_optimization_seconds": 0.6556273377500474,
-  "imported_depths": 1,
+  "new_optimization_seconds": 0.12744764750823379,
+  "imported_optimization_seconds": 0.0,
+  "imported_depths": 0,
   "compile_seconds": 0.0,
-  "prepare_seconds": 0.034122359938919544,
-  "peak_memory_mb": 291.359375,
-  "import_provenance": {
-    "run_identifier": "78d7652fb21518237be5d89062149ab19f5f1798756eafb61fec46e7d532980b",
-    "directory": "/home/ard22l/PCQAOA/code-tuning/final_experiment/random_cops/results/pcqaoa_stateprep/final_0211",
-    "files": {
-      "depths.json": "fef18a30b6632387405ac31e0fa1089780d3b67e8c0f3e867c7d7936faa21a5e"
-    }
-  }
+  "prepare_seconds": 2.064604626968503,
+  "import_provenance": {},
+  "optimizer_protocol": "original_main_jax_prng_numpy_adam",
+  "loss": -9.868783233043697,
+  "optimize_seconds": 0.12744764750823379,
+  "optimizer_segment_wall_seconds": 1.4364246970508248,
+  "measurement_seconds": 0.0002693859860301018
 }

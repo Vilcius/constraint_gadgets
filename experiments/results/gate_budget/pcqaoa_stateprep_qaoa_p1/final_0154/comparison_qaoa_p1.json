@@ -1,5 +1,5 @@
 {
-  "identity": "6cfce06a15d24ec01c3777db26b2040335cf2848d64c28f04525494ac54f69b5",
+  "identity": "758252cecfe0eb6a4b20fe0a6c8139c35ac526771aba8c5e0056aff5cb4afead",
   "instance_id": "final_0154",
   "method": "pcqaoa_stateprep",
   "method_label": "PC-QAOA (StatePrep)",
@@ -18,28 +18,26 @@
   "budget_fraction": 0.9902195327891923,
   "unused_gates": 278,
   "overrun_gates": 0,
-  "p_optimal": 0.9973000000000001,
-  "p_feasible": 1.0,
-  "ar_feas": 0.9997263157894738,
-  "conditional_objective": -8.994800000000001,
-  "exact_p_optimal": 0.9974105528282239,
+  "p_optimal": 0.9968999999999999,
+  "p_feasible": 0.9999999999999999,
+  "ar_feas": 0.9996105263157894,
+  "conditional_objective": -8.9926,
+  "exact_p_optimal": 0.9972352322454736,
   "exact_p_feasible": 1.0000000000000002,
-  "exact_ar_feas": 0.9996084918938447,
-  "exact_conditional_objective": -8.992561345983047,
+  "exact_ar_feas": 0.9995548580802417,
+  "exact_conditional_objective": -8.991542303524593,
   "depth": 60,
   "n_total": 7,
   "n_slack": 0,
-  "new_optimization_seconds": 140.10813102964312,
-  "imported_optimization_seconds": 4.343144872225821,
-  "imported_depths": 5,
+  "new_optimization_seconds": 240.469670238439,
+  "imported_optimization_seconds": 0.0,
+  "imported_depths": 0,
   "compile_seconds": 0.0,
-  "prepare_seconds": 0.021255282685160637,
-  "peak_memory_mb": 289.12109375,
-  "import_provenance": {
-    "run_identifier": "78d7652fb21518237be5d89062149ab19f5f1798756eafb61fec46e7d532980b",
-    "directory": "/home/ard22l/PCQAOA/code-tuning/final_experiment/random_cops/results/pcqaoa_stateprep/final_0154",
-    "files": {
-      "depths.json": "3dd94b0c1abce1b64285eca49d24d062fd00e1cf3046b3f207e3ede589121922"
-    }
-  }
+  "prepare_seconds": 2.3514301939867437,
+  "import_provenance": {},
+  "optimizer_protocol": "original_gate_budget_numpy_prng_numpy_adam",
+  "loss": -8.991542303524627,
+  "optimize_seconds": 10.519855842692778,
+  "optimizer_segment_wall_seconds": 11.267492505954579,
+  "measurement_seconds": 0.004565943963825703
 }

@@ -1,5 +1,5 @@
 {
-  "identity": "ba87f837aefeea41163e4c4a2da31d112a8a701da725219c658c356886f3736b",
+  "identity": "0a5f3efcaedd25985428af536b7b48b65b06541963998a9b67985fab2b04c5e7",
   "instance_id": "final_0414",
   "method": "pcqaoa_stateprep",
   "method_label": "PC-QAOA (StatePrep)",
@@ -18,28 +18,26 @@
   "budget_fraction": 1.5364360073484384,
   "unused_gates": 0,
   "overrun_gates": 876,
-  "p_optimal": 0.0114,
-  "p_feasible": 0.9999999999999999,
-  "ar_feas": 0.45297400000000004,
-  "conditional_objective": -11.648700000000002,
-  "exact_p_optimal": 0.011686006259190647,
+  "p_optimal": 0.0119,
+  "p_feasible": 1.0000000000000002,
+  "ar_feas": 0.453738,
+  "conditional_objective": -11.686899999999998,
+  "exact_p_optimal": 0.011686006259190555,
   "exact_p_feasible": 0.9999999999999999,
-  "exact_ar_feas": 0.45378313133765924,
-  "exact_conditional_objective": -11.68915656688296,
+  "exact_ar_feas": 0.45378313133765885,
+  "exact_conditional_objective": -11.689156566882945,
   "depth": 1,
   "n_total": 10,
   "n_slack": 0,
-  "new_optimization_seconds": 0.0,
-  "imported_optimization_seconds": 5.103711784817278,
-  "imported_depths": 1,
+  "new_optimization_seconds": 0.17906459677033126,
+  "imported_optimization_seconds": 0.0,
+  "imported_depths": 0,
   "compile_seconds": 0.0,
-  "prepare_seconds": 0.12655732780694962,
-  "peak_memory_mb": 328.484375,
-  "import_provenance": {
-    "run_identifier": "78d7652fb21518237be5d89062149ab19f5f1798756eafb61fec46e7d532980b",
-    "directory": "/home/ard22l/PCQAOA/code-tuning/final_experiment/random_cops/results/pcqaoa_stateprep/final_0414",
-    "files": {
-      "depths.json": "7f9e358a2a48b2510b6b2b99d58fde764bed4a403a3b79ebab7246984733b4d6"
-    }
-  }
+  "prepare_seconds": 2.15921583189629,
+  "import_provenance": {},
+  "optimizer_protocol": "original_main_jax_prng_numpy_adam",
+  "loss": -11.689156566882932,
+  "optimize_seconds": 0.17906459677033126,
+  "optimizer_segment_wall_seconds": 1.3704783711582422,
+  "measurement_seconds": 0.0003029480576515198
 }

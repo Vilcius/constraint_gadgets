@@ -6,7 +6,7 @@ GM-QAOA uses its saved optimized result at $p=5$. For each COP, PC-QAOA uses exa
 $$G_{\mathrm{PC}}(p)=A+Bp\leq G_{\mathrm{GM}}(5),\qquad
 p=\max\left(1,\left\lfloor\frac{G_{\mathrm{GM}}(5)-A}{B}\right\rfloor\right).$$
 
-The linear-ramp variant uses the same target depths with the selected calibrated strict linear schedule (cost amplitude 1.6, mixer amplitude 0.9, initial-state energy standard deviation, and doubled Grover projector rotations), rerun for each target depth. It performs one forward circuit execution without angle optimization. Its line includes only completed ramp results.
+The linear-ramp variant uses the same target depths with the selected calibrated strict linear schedule (cost amplitude 1.2, mixer amplitude 0.9, initial-state energy standard deviation, and doubled Grover projector rotations), rerun for each target depth. It performs one forward circuit execution without angle optimization. Its line includes only completed ramp results.
 
 Gate counts include initial preparation and all repeated operations, decomposed into $\{RX,RY,RZ,H,X,Y,Z,T,S,\mathrm{CNOT}\}$. The allocated depths and minimum-depth exceptions are calculated from the saved resource tables and reported below. The circuits, slack penalties, optimizer settings and measurements remain unchanged. There is no depth cap or circuit compilation.
 

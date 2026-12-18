@@ -1,5 +1,5 @@
 {
-  "identity": "71836313d83419aae51abe097a50d18b5cd0602597b4a5558fc9b64451cdfd2e",
+  "identity": "99436efb6da144096198a2a2d4f5abe718f9645619011b16021965573312baea",
   "instance_id": "final_0271",
   "method": "pcqaoa_stateprep",
   "method_label": "PC-QAOA (StatePrep)",
@@ -18,28 +18,26 @@
   "budget_fraction": 0.9971314564139115,
   "unused_gates": 491,
   "overrun_gates": 0,
-  "p_optimal": 0.9889,
+  "p_optimal": 0.9807,
   "p_feasible": 1.0,
-  "ar_feas": 0.9988473684210525,
-  "conditional_objective": -28.9562,
-  "exact_p_optimal": 0.9905454354595306,
-  "exact_p_feasible": 1.0000000000000002,
-  "exact_ar_feas": 0.9990099953381698,
-  "exact_conditional_objective": -28.96237982285045,
+  "ar_feas": 0.9980578947368424,
+  "conditional_objective": -28.926200000000005,
+  "exact_p_optimal": 0.9828771290510468,
+  "exact_p_feasible": 0.9999999999999999,
+  "exact_ar_feas": 0.9983747960221796,
+  "exact_conditional_objective": -28.93824224884283,
   "depth": 204,
   "n_total": 10,
   "n_slack": 0,
-  "new_optimization_seconds": 4224.044118410908,
-  "imported_optimization_seconds": 29.189434627071023,
-  "imported_depths": 5,
+  "new_optimization_seconds": 4116.588959716726,
+  "imported_optimization_seconds": 0.0,
+  "imported_depths": 0,
   "compile_seconds": 0.0,
-  "prepare_seconds": 0.04007268324494362,
-  "peak_memory_mb": 294.46484375,
-  "import_provenance": {
-    "run_identifier": "78d7652fb21518237be5d89062149ab19f5f1798756eafb61fec46e7d532980b",
-    "directory": "/home/ard22l/PCQAOA/code-tuning/final_experiment/random_cops/results/pcqaoa_stateprep/final_0271",
-    "files": {
-      "depths.json": "4ea18b4d67884c6dffaf5aefbdd4cafe3d2577a430757968587a870cfcdb8645"
-    }
-  }
+  "prepare_seconds": 2.3622697761747986,
+  "import_provenance": {},
+  "optimizer_protocol": "original_gate_budget_numpy_prng_numpy_adam",
+  "loss": -28.938242248843068,
+  "optimize_seconds": 39.72837061341852,
+  "optimizer_segment_wall_seconds": 41.00138944014907,
+  "measurement_seconds": 0.019643581937998533
 }

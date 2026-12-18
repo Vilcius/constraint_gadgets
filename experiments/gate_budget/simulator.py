@@ -52,6 +52,9 @@ class Simulator:
         def initial():
             for prep in model.state_prep:
                 prep.opt_circuit()
+            for wire in model.free_wires:
+                if wire in model.x_wires:
+                    qml.Hadamard(wire)
             for wire in model.slack_wires:
                 qml.Hadamard(wire)
             return qml.state()

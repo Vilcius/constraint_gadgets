@@ -1,5 +1,5 @@
 {
-  "identity": "1030ef6a0c80c01334512b1466dbc2504eff9752f504b76d57e84d8a5faf8aab",
+  "identity": "9e977379125ab20793259c2d8b1e9b1630ac6f22cf73bf297d5ffa3a3abf0c5b",
   "instance_id": "final_0262",
   "method": "pcqaoa_stateprep",
   "method_label": "PC-QAOA (StatePrep)",
@@ -18,28 +18,26 @@
   "budget_fraction": 0.9994017569453919,
   "unused_gates": 57,
   "overrun_gates": 0,
-  "p_optimal": 0.4865,
+  "p_optimal": 0.6411,
   "p_feasible": 1.0,
-  "ar_feas": 0.9619447368421052,
-  "conditional_objective": -23.553900000000002,
-  "exact_p_optimal": 0.48754588282182465,
-  "exact_p_feasible": 1.0,
-  "exact_ar_feas": 0.9617593496149316,
-  "exact_conditional_objective": -23.546855285367403,
+  "ar_feas": 0.977742105263158,
+  "conditional_objective": -24.154200000000003,
+  "exact_p_optimal": 0.6423405277639094,
+  "exact_p_feasible": 1.0000000000000004,
+  "exact_ar_feas": 0.9774021248949947,
+  "exact_conditional_objective": -24.1412807460098,
   "depth": 112,
   "n_total": 10,
   "n_slack": 0,
-  "new_optimization_seconds": 1165.7420752020553,
-  "imported_optimization_seconds": 30.01043925061822,
-  "imported_depths": 5,
+  "new_optimization_seconds": 1171.7462833789177,
+  "imported_optimization_seconds": 0.0,
+  "imported_depths": 0,
   "compile_seconds": 0.0,
-  "prepare_seconds": 0.042341023683547974,
-  "peak_memory_mb": 294.46484375,
-  "import_provenance": {
-    "run_identifier": "78d7652fb21518237be5d89062149ab19f5f1798756eafb61fec46e7d532980b",
-    "directory": "/home/ard22l/PCQAOA/code-tuning/final_experiment/random_cops/results/pcqaoa_stateprep/final_0262",
-    "files": {
-      "depths.json": "22c413ca6a3edcf474bede9f2721ff292cd0c502bb69e835c7fbcf72d0a354e1"
-    }
-  }
+  "prepare_seconds": 2.2038871529512107,
+  "import_provenance": {},
+  "optimizer_protocol": "original_gate_budget_numpy_prng_numpy_adam",
+  "loss": -24.141280746010207,
+  "optimize_seconds": 20.923492529895157,
+  "optimizer_segment_wall_seconds": 21.83577840216458,
+  "measurement_seconds": 0.010400117840617895
 }

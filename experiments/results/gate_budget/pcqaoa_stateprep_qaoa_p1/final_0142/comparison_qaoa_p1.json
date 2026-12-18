@@ -1,5 +1,5 @@
 {
-  "identity": "b65f0a2cdd2979fd8968b1e0166ddec5b94c742eba15779d09599c712cbdc26e",
+  "identity": "f3a6833019505aa3d18e1bb1c035b7fb8f580bfa2e0cb14f938139a64b9dd93c",
   "instance_id": "final_0142",
   "method": "pcqaoa_stateprep",
   "method_label": "PC-QAOA (StatePrep)",
@@ -18,28 +18,26 @@
   "budget_fraction": 0.9895902681111178,
   "unused_gates": 344,
   "overrun_gates": 0,
-  "p_optimal": 0.9995,
-  "p_feasible": 1.0,
-  "ar_feas": 0.9997321428571428,
-  "conditional_objective": -14.992500000000001,
-  "exact_p_optimal": 0.9995710134995411,
+  "p_optimal": 0.9993,
+  "p_feasible": 0.9999999999999999,
+  "ar_feas": 0.9996285714285715,
+  "conditional_objective": -14.989600000000001,
+  "exact_p_optimal": 0.9994907438709558,
   "exact_p_feasible": 1.0,
-  "exact_ar_feas": 0.9998215470428543,
-  "exact_conditional_objective": -14.99500331719992,
+  "exact_ar_feas": 0.9998005965141237,
+  "exact_conditional_objective": -14.994416702395464,
   "depth": 69,
   "n_total": 7,
   "n_slack": 0,
-  "new_optimization_seconds": 190.54126956220716,
-  "imported_optimization_seconds": 4.718529646284878,
-  "imported_depths": 5,
+  "new_optimization_seconds": 392.95326725556515,
+  "imported_optimization_seconds": 0.0,
+  "imported_depths": 0,
   "compile_seconds": 0.0,
-  "prepare_seconds": 0.021428166888654232,
-  "peak_memory_mb": 287.33203125,
-  "import_provenance": {
-    "run_identifier": "78d7652fb21518237be5d89062149ab19f5f1798756eafb61fec46e7d532980b",
-    "directory": "/home/ard22l/PCQAOA/code-tuning/final_experiment/random_cops/results/pcqaoa_stateprep/final_0142",
-    "files": {
-      "depths.json": "7c2948ce2630aafc98c7329f219163f8f8bd558d9666b614b57dbd104b6fe88c"
-    }
-  }
+  "prepare_seconds": 2.0458328740205616,
+  "import_provenance": {},
+  "optimizer_protocol": "original_gate_budget_numpy_prng_numpy_adam",
+  "loss": -14.99441670239559,
+  "optimize_seconds": 12.331454226281494,
+  "optimizer_segment_wall_seconds": 13.135938812047243,
+  "measurement_seconds": 0.005389465019106865
 }

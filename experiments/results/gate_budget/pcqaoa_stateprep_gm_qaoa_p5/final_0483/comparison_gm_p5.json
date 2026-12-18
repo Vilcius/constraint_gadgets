@@ -1,5 +1,5 @@
 {
-  "identity": "ddfbd210163a0da4adb84a8a52f436e731a591678a811dc5c5c27c6796805f9d",
+  "identity": "dfed3a41b665bb26339523072193bf8ed0b9fc8dfb6a8c16bda0598b908431ad",
   "instance_id": "final_0483",
   "method": "pcqaoa_stateprep",
   "method_label": "PC-QAOA (StatePrep)",
@@ -22,33 +22,22 @@
   "p_feasible": 1.0,
   "ar_feas": 0.8751781818181817,
   "conditional_objective": -18.134800000000002,
-  "exact_p_optimal": 0.06329309562986644,
+  "exact_p_optimal": 0.06329309489727937,
   "exact_p_feasible": 1.0,
-  "exact_ar_feas": 0.8749309661118709,
-  "exact_conditional_objective": -18.121203136152904,
+  "exact_ar_feas": 0.8749309660943648,
+  "exact_conditional_objective": -18.121203135190065,
   "depth": 13,
   "n_total": 10,
   "n_slack": 0,
-  "new_optimization_seconds": 7.813915586244548,
-  "imported_optimization_seconds": 90.28444123733789,
-  "imported_depths": 10,
+  "new_optimization_seconds": 22.372265061363578,
+  "imported_optimization_seconds": 0.0,
+  "imported_depths": 0,
   "compile_seconds": 0.0,
-  "prepare_seconds": 0.22900935498182662,
-  "peak_memory_mb": 364.5234375,
-  "import_provenance": {
-    "run_identifier": "685809d3d5501229853f5fecc3be4fb0e4e2307a0e1ff65bb3b215476fde8785",
-    "directory": "/home/ard22l/PCQAOA/code-tuning/final_experiment/random_cops/results/gate_budget/pcqaoa_stateprep_qaoa_p1/final_0483",
-    "files": {
-      "depths/depth_00001.json": "91eb572f5895dbba38c06157895faa873b1e776336122c0e30e614de01c26444",
-      "depths/depth_00002.json": "05ea6d360efd4daf1fb3ea0993a3f9a726669dbf54cf3bdf42b13817e1309fd9",
-      "depths/depth_00003.json": "c30d41647ac866c2b6efbef3f97344869ea68ebab3c710f1fd11c5c8ee201fb6",
-      "depths/depth_00004.json": "d7c4338731cbac8a3016c8e9784c6d96a4d35ca0c7f197d4c3b901e2bebb0e00",
-      "depths/depth_00005.json": "5390f6c7c8b22ff20caa791822550948797f39710ea49876252e42bedee6307d",
-      "depths/depth_00006.json": "dd2b3ba65eb8553c458137d6dcd23b30d62aaf8d7904188766c7751357ec0a2c",
-      "depths/depth_00007.json": "505738f767cdc8904ea5b34d5c91f6bcada9aac916adbfd9ac05c5a3b872dd55",
-      "depths/depth_00008.json": "adf79100b2fb47bcfbead8a217be6ef0c5bb73deb8e59f4f18d9a2396eed3125",
-      "depths/depth_00009.json": "7f04585cdb90d78ada8fc6c8e2020616b412429c6a1f9b29513ab9a7830f2966",
-      "depths/depth_00010.json": "bf6e7c5fdfcc8db2b33d682754ba7e3b2a2f88ef3b798c4c7abffadc9a78790d"
-    }
-  }
+  "prepare_seconds": 3.1991555741988122,
+  "import_provenance": {},
+  "optimizer_protocol": "original_gate_budget_numpy_prng_numpy_adam",
+  "loss": -18.121203135189496,
+  "optimize_seconds": 3.17683355207555,
+  "optimizer_segment_wall_seconds": 3.7415081751532853,
+  "measurement_seconds": 0.0019017350859940052
 }

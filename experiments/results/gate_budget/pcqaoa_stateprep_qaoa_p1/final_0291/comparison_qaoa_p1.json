@@ -1,5 +1,5 @@
 {
-  "identity": "7fda50817b1c1732c81608fd1352859833ebbdef14e87e59699f47381ede6ceb",
+  "identity": "177fb64f665e82c2f126a3cbda1da45f647b01f8141de847fedf9f23846ba00d",
   "instance_id": "final_0291",
   "method": "pcqaoa_stateprep",
   "method_label": "PC-QAOA (StatePrep)",
@@ -18,28 +18,26 @@
   "budget_fraction": 0.9982831278289371,
   "unused_gates": 121,
   "overrun_gates": 0,
-  "p_optimal": 0.7775,
-  "p_feasible": 0.9999999999999998,
-  "ar_feas": 0.9798500000000001,
-  "conditional_objective": -19.194,
-  "exact_p_optimal": 0.780496964096637,
-  "exact_p_feasible": 0.9999999999999999,
-  "exact_ar_feas": 0.98004657552721,
-  "exact_conditional_objective": -19.201863021088403,
+  "p_optimal": 0.7569,
+  "p_feasible": 1.0,
+  "ar_feas": 0.9782175000000001,
+  "conditional_objective": -19.128700000000002,
+  "exact_p_optimal": 0.7601283151890661,
+  "exact_p_feasible": 1.0,
+  "exact_ar_feas": 0.9783461893039256,
+  "exact_conditional_objective": -19.133847572157027,
   "depth": 89,
   "n_total": 8,
   "n_slack": 0,
-  "new_optimization_seconds": 337.7708622990176,
-  "imported_optimization_seconds": 10.729017142672092,
-  "imported_depths": 5,
+  "new_optimization_seconds": 336.43531849468127,
+  "imported_optimization_seconds": 0.0,
+  "imported_depths": 0,
   "compile_seconds": 0.0,
-  "prepare_seconds": 0.037864889949560165,
-  "peak_memory_mb": 294.46484375,
-  "import_provenance": {
-    "run_identifier": "78d7652fb21518237be5d89062149ab19f5f1798756eafb61fec46e7d532980b",
-    "directory": "/home/ard22l/PCQAOA/code-tuning/final_experiment/random_cops/results/pcqaoa_stateprep/final_0291",
-    "files": {
-      "depths.json": "41f5380801e0a9e1480366f5885079b43b8c1e17748520c42c017215e91c806f"
-    }
-  }
+  "prepare_seconds": 2.0151750470977277,
+  "import_provenance": {},
+  "optimizer_protocol": "original_gate_budget_numpy_prng_numpy_adam",
+  "loss": -19.13384757215743,
+  "optimize_seconds": 7.500689274631441,
+  "optimizer_segment_wall_seconds": 8.101526919053867,
+  "measurement_seconds": 0.0035424400120973587
 }

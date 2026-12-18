@@ -1,5 +1,5 @@
 {
-  "identity": "33e9c6a6b4417a0da03adc081812be587324d3a7f6ae197c3887ca6023ac73b9",
+  "identity": "f1d7c98d8daeb9b60d22ed96d2bb44e583e11a2ef4c8b17253ea1558a493ac3b",
   "instance_id": "final_0224",
   "method": "pcqaoa_stateprep",
   "method_label": "PC-QAOA (StatePrep)",
@@ -18,28 +18,26 @@
   "budget_fraction": 0.9969836849155336,
   "unused_gates": 313,
   "overrun_gates": 0,
-  "p_optimal": 0.7973,
-  "p_feasible": 1.0,
-  "ar_feas": 0.9564833333333332,
-  "conditional_objective": -32.388999999999996,
-  "exact_p_optimal": 0.7960899674593863,
-  "exact_p_feasible": 1.0,
-  "exact_ar_feas": 0.9568375690765906,
-  "exact_conditional_objective": -32.410254144595434,
+  "p_optimal": 0.8559,
+  "p_feasible": 0.9999999999999999,
+  "ar_feas": 0.9448083333333336,
+  "conditional_objective": -31.688500000000012,
+  "exact_p_optimal": 0.856905240270449,
+  "exact_p_feasible": 0.9999999999999998,
+  "exact_ar_feas": 0.9460112338494822,
+  "exact_conditional_objective": -31.76067403096893,
   "depth": 123,
   "n_total": 10,
   "n_slack": 0,
-  "new_optimization_seconds": 1393.2180227795616,
-  "imported_optimization_seconds": 29.658917082007974,
-  "imported_depths": 5,
+  "new_optimization_seconds": 2004.5239921582397,
+  "imported_optimization_seconds": 0.0,
+  "imported_depths": 0,
   "compile_seconds": 0.0,
-  "prepare_seconds": 0.04113289713859558,
-  "peak_memory_mb": 293.83984375,
-  "import_provenance": {
-    "run_identifier": "78d7652fb21518237be5d89062149ab19f5f1798756eafb61fec46e7d532980b",
-    "directory": "/home/ard22l/PCQAOA/code-tuning/final_experiment/random_cops/results/pcqaoa_stateprep/final_0224",
-    "files": {
-      "depths.json": "031ce4355a2dad19f572dbb7ec501a4a1d52510abe8d74f05ce791428868a161"
-    }
-  }
+  "prepare_seconds": 5.3560603451915085,
+  "import_provenance": {},
+  "optimizer_protocol": "original_gate_budget_numpy_prng_numpy_adam",
+  "loss": -31.760674030969298,
+  "optimize_seconds": 22.796793363289908,
+  "optimizer_segment_wall_seconds": 23.740773312048987,
+  "measurement_seconds": 0.011152968974784017
 }

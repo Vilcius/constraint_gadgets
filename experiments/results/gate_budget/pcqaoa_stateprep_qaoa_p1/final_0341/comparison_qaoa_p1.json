@@ -1,5 +1,5 @@
 {
-  "identity": "4356867a316650d3f5b3be71c48e68cb0786ec92ee4eb8e4d2c9a0029cc68e6b",
+  "identity": "ffe7f13096dac96b30bbb545853a5a6963d7ee404da89b3aa478355f07dbf025",
   "instance_id": "final_0341",
   "method": "pcqaoa_stateprep",
   "method_label": "PC-QAOA (StatePrep)",
@@ -18,28 +18,26 @@
   "budget_fraction": 0.987946898002103,
   "unused_gates": 917,
   "overrun_gates": 0,
-  "p_optimal": 0.5452,
-  "p_feasible": 0.9999999999999999,
-  "ar_feas": 0.9843882352941177,
-  "conditional_objective": -37.2038,
-  "exact_p_optimal": 0.5465033186319009,
-  "exact_p_feasible": 1.0,
-  "exact_ar_feas": 0.9838279441149997,
-  "exact_conditional_objective": -37.175225149864985,
+  "p_optimal": 0.5207,
+  "p_feasible": 1.0,
+  "ar_feas": 0.9804019607843137,
+  "conditional_objective": -37.0005,
+  "exact_p_optimal": 0.5203012401603648,
+  "exact_p_feasible": 0.9999999999999999,
+  "exact_ar_feas": 0.9793794315874456,
+  "exact_conditional_objective": -36.948351010959726,
   "depth": 61,
   "n_total": 9,
   "n_slack": 0,
-  "new_optimization_seconds": 192.06573585607111,
-  "imported_optimization_seconds": 25.0087111457251,
-  "imported_depths": 5,
+  "new_optimization_seconds": 199.27164497878402,
+  "imported_optimization_seconds": 0.0,
+  "imported_depths": 0,
   "compile_seconds": 0.0,
-  "prepare_seconds": 0.06458425335586071,
-  "peak_memory_mb": 303.63671875,
-  "import_provenance": {
-    "run_identifier": "78d7652fb21518237be5d89062149ab19f5f1798756eafb61fec46e7d532980b",
-    "directory": "/home/ard22l/PCQAOA/code-tuning/final_experiment/random_cops/results/pcqaoa_stateprep/final_0341",
-    "files": {
-      "depths.json": "046271534cfd503601e81890ba4cefdfc26dafbbcb5ad553c95d2a538d6bb3ef"
-    }
-  }
+  "prepare_seconds": 2.456604538951069,
+  "import_provenance": {},
+  "optimizer_protocol": "original_gate_budget_numpy_prng_numpy_adam",
+  "loss": -36.9483510109596,
+  "optimize_seconds": 6.373088167281821,
+  "optimizer_segment_wall_seconds": 6.948406843002886,
+  "measurement_seconds": 0.0033476168755441904
 }

@@ -1,5 +1,5 @@
 {
-  "identity": "fb5acb080fb73bca66cd517d1e3e8bc8e2ce27988c2549ca3ac44ee39810a4ef",
+  "identity": "26bacb9d960f885067deececc150012675277772b927348829c1904ab20d5103",
   "instance_id": "final_0330",
   "method": "pcqaoa_stateprep",
   "method_label": "PC-QAOA (StatePrep)",
@@ -18,28 +18,26 @@
   "budget_fraction": 3.355889724310777,
   "unused_gates": 0,
   "overrun_gates": 940,
-  "p_optimal": 0.0273,
-  "p_feasible": 0.9446,
-  "ar_feas": 0.6316754659763819,
-  "conditional_objective": -1.5819394452678384,
-  "exact_p_optimal": 0.02977281361657968,
-  "exact_p_feasible": 0.9387324169104871,
-  "exact_ar_feas": 0.6347417119989784,
-  "exact_conditional_objective": -1.6769930719683326,
+  "p_optimal": 0.0315,
+  "p_feasible": 0.9383999999999999,
+  "ar_feas": 0.6355051838407172,
+  "conditional_objective": -1.7006606990622335,
+  "exact_p_optimal": 0.029772813616579,
+  "exact_p_feasible": 0.9387324169104873,
+  "exact_ar_feas": 0.6347417119989778,
+  "exact_conditional_objective": -1.6769930719683126,
   "depth": 1,
   "n_total": 9,
   "n_slack": 0,
-  "new_optimization_seconds": 0.0,
-  "imported_optimization_seconds": 1.5470839249901474,
-  "imported_depths": 1,
+  "new_optimization_seconds": 0.14031857554800808,
+  "imported_optimization_seconds": 0.0,
+  "imported_depths": 0,
   "compile_seconds": 0.0,
-  "prepare_seconds": 0.1573796086013317,
-  "peak_memory_mb": 298.55859375,
-  "import_provenance": {
-    "run_identifier": "78d7652fb21518237be5d89062149ab19f5f1798756eafb61fec46e7d532980b",
-    "directory": "/home/ard22l/PCQAOA/code-tuning/final_experiment/random_cops/results/pcqaoa_stateprep/final_0330",
-    "files": {
-      "depths.json": "d5b85e6fbcef229e52234461b4bbb8f6a15b195901af0a12e20e07fe0fb83db4"
-    }
-  }
+  "prepare_seconds": 2.16233474900946,
+  "import_provenance": {},
+  "optimizer_protocol": "original_main_jax_prng_numpy_adam",
+  "loss": 26.30512952698465,
+  "optimize_seconds": 0.14031857554800808,
+  "optimizer_segment_wall_seconds": 1.5039374539628625,
+  "measurement_seconds": 0.000653544906526804
 }

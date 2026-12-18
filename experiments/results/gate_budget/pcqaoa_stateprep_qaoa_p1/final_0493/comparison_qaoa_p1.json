@@ -1,5 +1,5 @@
 {
-  "identity": "e41445c213580424a05822635bb8e5998996fb45fe4150018079311233cf1ca6",
+  "identity": "0ae4fdd3f1d1a2f3aa7ba2b99ab9c85a600c6a724c3bdce0c426371958990bff",
   "instance_id": "final_0493",
   "method": "pcqaoa_stateprep",
   "method_label": "PC-QAOA (StatePrep)",
@@ -18,28 +18,26 @@
   "budget_fraction": 0.9984701302397753,
   "unused_gates": 1333,
   "overrun_gates": 0,
-  "p_optimal": 0.4595,
+  "p_optimal": 0.4118,
   "p_feasible": 1.0,
-  "ar_feas": 0.964292156862745,
-  "conditional_objective": -22.178900000000002,
-  "exact_p_optimal": 0.458633558592568,
-  "exact_p_feasible": 0.9999999999999999,
-  "exact_ar_feas": 0.963687313003688,
-  "exact_conditional_objective": -22.14805296318809,
+  "ar_feas": 0.963386274509804,
+  "conditional_objective": -22.1327,
+  "exact_p_optimal": 0.4122792953963538,
+  "exact_p_feasible": 1.0000000000000002,
+  "exact_ar_feas": 0.9637780212104239,
+  "exact_conditional_objective": -22.152679081731623,
   "depth": 433,
   "n_total": 10,
   "n_slack": 0,
-  "new_optimization_seconds": 14341.279987705871,
-  "imported_optimization_seconds": 84.96967051457614,
-  "imported_depths": 5,
+  "new_optimization_seconds": 14532.171867460711,
+  "imported_optimization_seconds": 0.0,
+  "imported_depths": 0,
   "compile_seconds": 0.0,
-  "prepare_seconds": 0.135673139244318,
-  "peak_memory_mb": 332.4765625,
-  "import_provenance": {
-    "run_identifier": "78d7652fb21518237be5d89062149ab19f5f1798756eafb61fec46e7d532980b",
-    "directory": "/home/ard22l/PCQAOA/code-tuning/final_experiment/random_cops/results/pcqaoa_stateprep/final_0493",
-    "files": {
-      "depths.json": "6bd02812292071a5c5e61138eea97da2f9e4fb9a3df59f4917d38dd2864fb995"
-    }
-  }
+  "prepare_seconds": 2.36186815216206,
+  "import_provenance": {},
+  "optimizer_protocol": "original_gate_budget_numpy_prng_numpy_adam",
+  "loss": -22.152679081729588,
+  "optimize_seconds": 67.32706985203549,
+  "optimizer_segment_wall_seconds": 69.18419713503681,
+  "measurement_seconds": 0.034599767066538334
 }
