@@ -33,7 +33,7 @@ def optimize_resumable(cost, step_fn, *, shape, steps, restarts,
                        zero_pad_first=True,
                        compile_warmup=True,
                        should_stop=lambda: False):
-    """Follow the existing restart/angle conventions, retaining final losses.
+    """Run checkpointed Adam restarts and record final losses.
 
     State includes the *next* step/restart to execute. At the first restart,
     inherited angles are zero-padded if zero_pad_first is true (PenaltyQAOA).

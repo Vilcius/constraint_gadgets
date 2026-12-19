@@ -28,7 +28,7 @@ class Simulator(PCSimulator):
             self.initial = self.model.state.copy()
             # Use the objective diagonal without a dense unitary or projector.
             values = np.asarray(instance['objective_values'], dtype=float)
-            # Existing objective Hamiltonians omit the identity offset.
+            # Objective Hamiltonians omit the identity offset.
             _, _, offset = base.qubo_to_ising(np.asarray(instance['Q']))
             self.energy = values.copy()
             self.phase_energy = values - offset
@@ -41,8 +41,7 @@ class Simulator(PCSimulator):
         if method=='penaltyqaoa':
             self.model=PenaltyQAOA(np.asarray(instance['Q']),instance['constraints'],
                 penalty=1.0,angle_strategy='QAOA',compile_on_init=False)
-            # Match the existing runner's dynamic-penalty tuning_functions,
-            # including its coalesced coefficient construction and wire order.
+            # Preserve the coalesced penalty coefficients and wire order.
             unit=base.build_penalty_hamiltonian(self.model.parsed_constraints,
                 self.model.slack_info,1.0,fallback_wire=self.model.x_wires[0])
             qr,pr=self.model.qubo_Ham.pauli_rep,unit.pauli_rep

@@ -16,11 +16,11 @@ BASIS = ["rx", "ry", "rz", "h", "x", "y", "z", "t", "s", "cx"]
 METHODS = ["PC-QAOA", "QAOA+", "GM-QAOA", "PenaltyQAOA"]
 
 
-def configure(threads=1):
-    """Single-threaded numerical libraries and CPU-only 64-bit JAX."""
+def configure(threads=None):
+    """Configure numerical libraries and CPU-only 64-bit JAX."""
     for name in ["OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
                  "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "RAYON_NUM_THREADS"]:
-        os.environ[name] = str(threads)
+        os.environ[name] = str(threads) if threads is not None else os.environ.get(name, "6")
     os.environ["JAX_ENABLE_X64"] = "true"
     os.environ["JAX_PLATFORMS"] = "cpu"
 

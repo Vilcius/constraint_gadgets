@@ -1,8 +1,4 @@
-"""Self-contained reproduction of all manuscript figures, tables, and statistics.
-
-Reads exclusively from the committed raw data inside ``experiments/``.
-No external manuscript repository, optimization, or circuit synthesis is required.
-"""
+"""Figures, tables, and statistics from saved benchmark results."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -18,7 +14,7 @@ import pandas as pd
 from scipy.stats import t
 
 # ---------------------------------------------------------------------------
-# Shared manuscript palette and plotting style
+# Plot settings
 # ---------------------------------------------------------------------------
 COLORS = {
     "PC-QAOA": "#1f77b4",
@@ -197,6 +193,12 @@ def load_paper_data(repo_root: Path | None = None) -> PaperData:
     prep = initial_preparation_rows(resources)
     assert prep.groupby("method").size().eq(500).all()
 
+    compiled = pd.read_csv(results / "circuit_resources/logical.csv")
+    resources = compiled.loc[compiled["p"].isin([1, 5])].rename(columns={
+        "depth": "circuit_depth", "p": "depth", "cnot": "two_qubit_gates", "qubits": "logical_qubits",
+    }).copy()
+    assert resources.groupby(["method", "depth"]).size().eq(500).all()
+
     # 4. One-layer QAOA+ gate-budget comparison (V-GB, LR-GB, QAOA+ p=1)
     q_budget = pd.read_csv(results / "gate_budget/pcqaoa_stateprep_qaoa_p1/comparisons.csv")
     assert len(q_budget) == 500 and set(q_budget["instance_id"]) == ids
@@ -250,7 +252,7 @@ def load_paper_data(repo_root: Path | None = None) -> PaperData:
 
 
 # ---------------------------------------------------------------------------
-# Figures (exact layout & styling of the IJOC / arXiv manuscript)
+# Figures
 # ---------------------------------------------------------------------------
 def _legend_handles():
     handles = [Line2D([], [], color=COLORS[name], label=name) for name in LEGEND_ORDER]
@@ -517,34 +519,39 @@ def tables_dataset_and_search_space(data: PaperData) -> dict[str, pd.DataFrame]:
 
 
 def table_7_resources(data: PaperData) -> pd.DataFrame:
-    """Appendix Table 7: Preparation gates, full-circuit gates/CNOTs, qubits, and optimization time."""
+    """Circuit resources and cumulative optimization time."""
     rows = []
-    # Initial preparation
-    for col, label in [("total_gates", "Initial Total Gates"), ("two_qubit_gates", "Initial CNOT Gates")]:
-        row = {"Resource": label}
-        for m in LEGEND_ORDER:
-            row[m] = format_mean_ci(data.prep.loc[data.prep["method"].eq(m), col], decimals=1)
-        rows.append(row)
-    # Full circuit p=1 and p=5
-    for d in (1, 5):
-        for col, label in [("total_gates", f"Total Gates (p={d})"), ("two_qubit_gates", f"CNOT Gates (p={d})")]:
-            row = {"Resource": label}
-            for m in LEGEND_ORDER:
-                sub = data.resources.loc[data.resources["method"].eq(m) & data.resources["depth"].eq(d)]
-                row[m] = format_mean_ci(sub[col], decimals=1)
-            rows.append(row)
-    # Logical qubits
-    row_q = {"Resource": "Register Qubits"}
-    for m in LEGEND_ORDER:
-        sub = data.resources.loc[data.resources["method"].eq(m) & data.resources["depth"].eq(1)]
-        row_q[m] = format_mean_ci(sub["logical_qubits"], decimals=2)
-    rows.append(row_q)
-    # Cumulative optimization time through p=5
-    row_t = {"Resource": "Optimization Time p=1..5 (s)"}
-    cum_t = data.equal_layer.groupby(["method", "instance_id"])["optimize_seconds"].sum().reset_index()
-    for m in LEGEND_ORDER:
-        row_t[m] = format_mean_ci(cum_t.loc[cum_t["method"].eq(m), "optimize_seconds"], decimals=3)
-    rows.append(row_t)
+    for column, label in [("total_gates", "Initial Total Gates"),
+                          ("one_qubit_gates", "Initial Single-Qubit Gates"),
+                          ("two_qubit_gates", "Initial CNOT Gates")]:
+        rows.append({"Resource": label, **{
+            m: format_mean_ci(data.prep.loc[data.prep.method.eq(m), column], decimals=1)
+            for m in LEGEND_ORDER}})
+    for depth, column, label in [
+        (1, "total_gates", "Total Gates (p=1)"), (5, "total_gates", "Total Gates (p=5)"),
+        (5, "two_qubit_gates", "CNOT Gates (p=5)"), (5, "circuit_depth", "Depth (p=5)"),
+        (5, "two_qubit_depth", "Two-Qubit Depth (p=5)"),
+    ]:
+        rows.append({"Resource": label, **{
+            m: format_mean_ci(data.resources.loc[data.resources.method.eq(m) &
+                              data.resources.depth.eq(depth), column], decimals=0)
+            for m in LEGEND_ORDER}})
+    routing = pd.read_csv(data.repo_root / "experiments/results/circuit_resources/routing.csv")
+    for column, label in [("routed_cnot_5", "Routed CNOT"), ("routed_depth_5", "Routed Depth")]:
+        for topology in ("line", "grid"):
+            rows.append({"Resource": f"{label}, {topology.title()} (p=5)", **{
+                m: format_mean_ci(routing.loc[routing.method.eq(m) & routing.topology.eq(topology), column], decimals=0)
+                for m in LEGEND_ORDER}})
+    qubits = data.resources.loc[data.resources.depth.eq(1)]
+    rows.append({"Resource": "Mean Register Qubits", **{
+        m: format_mean_ci(qubits.loc[qubits.method.eq(m), "logical_qubits"], decimals=3)
+        for m in LEGEND_ORDER}})
+    rows.append({"Resource": "Maximum Register Qubits", **{
+        m: int(qubits.loc[qubits.method.eq(m), "logical_qubits"].max()) for m in LEGEND_ORDER}})
+    times = data.equal_layer.groupby(["method", "instance_id"])["optimize_seconds"].sum().reset_index()
+    rows.append({"Resource": "Optimization Time p=1..5 (s)", **{
+        m: format_mean_ci(times.loc[times.method.eq(m), "optimize_seconds"], decimals=3)
+        for m in LEGEND_ORDER}})
     return pd.DataFrame(rows)
 
 

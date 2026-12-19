@@ -1,4 +1,4 @@
-"""Batched NumPy forward execution of the unchanged native PC-QAOA circuit."""
+"""Batched NumPy evaluation of linear-ramp PC-QAOA circuits."""
 import numpy as np
 from .schedules import angles
 

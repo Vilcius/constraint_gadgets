@@ -1,4 +1,4 @@
-"""Shared publication style for the tuning and final-experiment notebooks."""
+"""Matplotlib styles and figure export helpers."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -14,7 +14,7 @@ from matplotlib import font_manager
 
 @lru_cache(maxsize=1)
 def publication_font():
-    """Use Beamer-style Latin Modern Sans, with bundled CM Sans as fallback."""
+    """Use Latin Modern Sans, with bundled Computer Modern Sans as fallback."""
     kpsewhich = shutil.which("kpsewhich")
     if kpsewhich:
         result = subprocess.run([kpsewhich, "lmsans10-regular.otf"],
@@ -53,7 +53,7 @@ METHOD_COLORS = {
 
 
 def apply_publication_style():
-    """Apply publication styling with the user's Beamer-style sans default."""
+    """Apply the shared sans-serif plotting style."""
     family = publication_font()
     mpl.rcParams.update({
         "font.family": "sans-serif",
@@ -139,7 +139,7 @@ def polish_figure(figure):
 
 
 class FigureWriter:
-    """Beamer-style sans PDF export with matching 300-DPI PNG previews."""
+    """Export PDF figures and 300-DPI PNG previews."""
 
     def __init__(self, directory, latex=True, display_inline=False):
         apply_publication_style()
@@ -148,7 +148,7 @@ class FigureWriter:
         # Keep the same renderer and font throughout the notebook.
         self.latex = False
         self.display_inline = display_inline
-        self.font_status = publication_font() + " (Beamer-style sans serif)"
+        self.font_status = publication_font()
 
     def save(self, figure, name):
         import matplotlib.pyplot as plt

@@ -543,7 +543,7 @@ def estimate_constraint_penalty(constraint_str: str, n_x: int, penalty_weight: f
     Hamiltonian -- just that term (no mixer), reusing the real
     build_penalty_hamiltonian / apply_cost_unitary construction.
     Set coalesce=True for shared-angle QAOA, which merges repeated Pauli
-    words. The default retains the legacy raw expansion.
+    words. The default estimates the uncoalesced expansion.
     """
     from . import qaoa_base as base
 

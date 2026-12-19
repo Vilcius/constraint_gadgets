@@ -1,0 +1,90 @@
+[
+  {
+    "instance_id": "final_0311",
+    "method": "PC-QAOA",
+    "topology": "line",
+    "status": "complete",
+    "total_gates": 9661,
+    "cnot": 6958,
+    "one_qubit": 2703,
+    "depth": 6213,
+    "two_qubit_depth": 4757
+  },
+  {
+    "instance_id": "final_0311",
+    "method": "PC-QAOA",
+    "topology": "grid",
+    "status": "complete",
+    "total_gates": 7222,
+    "cnot": 4519,
+    "one_qubit": 2703,
+    "depth": 4957,
+    "two_qubit_depth": 3338
+  },
+  {
+    "instance_id": "final_0311",
+    "method": "QAOA+",
+    "topology": "line",
+    "status": "complete",
+    "total_gates": 9281,
+    "cnot": 6201,
+    "one_qubit": 3080,
+    "depth": 6732,
+    "two_qubit_depth": 4624
+  },
+  {
+    "instance_id": "final_0311",
+    "method": "QAOA+",
+    "topology": "grid",
+    "status": "complete",
+    "total_gates": 6950,
+    "cnot": 3870,
+    "one_qubit": 3080,
+    "depth": 5005,
+    "two_qubit_depth": 2974
+  },
+  {
+    "instance_id": "final_0311",
+    "method": "GM-QAOA",
+    "topology": "line",
+    "status": "complete",
+    "total_gates": 30526,
+    "cnot": 22777,
+    "one_qubit": 7749,
+    "depth": 19139,
+    "two_qubit_depth": 15446
+  },
+  {
+    "instance_id": "final_0311",
+    "method": "GM-QAOA",
+    "topology": "grid",
+    "status": "complete",
+    "total_gates": 21442,
+    "cnot": 13693,
+    "one_qubit": 7749,
+    "depth": 15505,
+    "two_qubit_depth": 10137
+  },
+  {
+    "instance_id": "final_0311",
+    "method": "PenaltyQAOA",
+    "topology": "line",
+    "status": "complete",
+    "total_gates": 1215,
+    "cnot": 946,
+    "one_qubit": 269,
+    "depth": 590,
+    "two_qubit_depth": 471
+  },
+  {
+    "instance_id": "final_0311",
+    "method": "PenaltyQAOA",
+    "topology": "grid",
+    "status": "complete",
+    "total_gates": 906,
+    "cnot": 637,
+    "one_qubit": 269,
+    "depth": 507,
+    "two_qubit_depth": 380
+  }
+]

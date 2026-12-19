@@ -420,7 +420,7 @@ class PCQAOA:
             beta_idx += 1
 
     # ==================================================================
-    # Helpers (unchanged from original)
+    # Helpers
     # ==================================================================
 
     def check_feasibility(self, bitstring: str) -> bool:
@@ -459,7 +459,7 @@ class PCQAOA:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Module-level helper (unchanged from pcqaoa_qaoa.py)
+# Module-level helper
 # ─────────────────────────────────────────────────────────────────────────────
 
 def _load_vcg_gadget(

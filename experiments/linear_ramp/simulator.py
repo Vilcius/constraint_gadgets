@@ -1,4 +1,4 @@
-"""Selected generator times applied through the unchanged PC-QAOA gate circuit."""
+"""Apply linear-ramp generator times to the PC-QAOA circuit."""
 import numpy as np
 from core.dicke_state_prep import DickeStatePrep
 from ..gate_budget.simulator import Simulator as CircuitSimulator
@@ -6,7 +6,7 @@ from .schedule import native_beta_factor
 
 
 class Simulator(CircuitSimulator):
-    """Change only deterministic angle assignment; retain the original operations."""
+    """PC-QAOA statevector simulation with deterministic ramp angles."""
 
     def mixer(self, state, beta, tangent=False, reverse=False):
         derivative = np.zeros_like(state) if tangent else None

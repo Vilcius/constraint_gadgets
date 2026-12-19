@@ -16,6 +16,7 @@ The results are in [`results/circuit_resources/`](../results/circuit_resources/)
 |---|---|
 | `logical/<COP>.json` | Qubits, total gates, CNOT gates, depth and two-qubit depth for each method at p = 1, 2 and 5 |
 | `routing/<COP>.json` | SWAP gates, routed CNOT gates, routed depth and routed two-qubit depth for each method, topology and p = 1, 2 |
+| `routing_validation/` | Direct p = 5 routing checks on 20 sampled COPs, selection, skipped circuits, and relative errors |
 | `logical.csv` | All logical records |
 | `resources.csv` | One row per COP and method, with initial-preparation and per-layer gate counts |
 | `routing.csv` | One row per COP, method and topology, with p = 5 extrapolations and routing overheads |
@@ -44,12 +45,14 @@ Choose a separate output directory. The runner will not write to the published `
 uv run python -m experiments.circuit_resources.runner verify --instance final_0001
 
 # Logical and routed resources for all 500 COPs
-uv run python -m experiments.circuit_resources.runner logical --output paper_outputs/circuit_resources --workers 2
-uv run python -m experiments.circuit_resources.runner route --output paper_outputs/circuit_resources --workers 2
+uv run python -m experiments.circuit_resources.runner logical --output paper_outputs/circuit_resources --workers 2 --threads 6
+uv run python -m experiments.circuit_resources.runner route --output paper_outputs/circuit_resources --workers 2 --threads 6
 uv run python -m experiments.circuit_resources.analysis --results paper_outputs/circuit_resources --write
 
 # Route p = 5 circuits directly for 20 random COPs and compare with the extrapolation
-uv run python -m experiments.circuit_resources.runner check-routing --output paper_outputs/circuit_resources
+uv run python -m experiments.circuit_resources.runner check-routing --output paper_outputs/circuit_resources --workers 2 --threads 6
 ```
 
 Repeating a command skips COPs that already have a saved record.
+
+Runs use two workers with six physical CPU cores each by default. Direct routing checks are saved in `routing_validation/`, including skipped circuits and signed and absolute relative errors.

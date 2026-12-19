@@ -293,7 +293,7 @@ class PenaltyQAOA:
         return counts
 
     # ------------------------------------------------------------------
-    # Helpers (unchanged from original)
+    # Helpers
     # ------------------------------------------------------------------
 
     def get_circuit_resources(self, opt: bool = False) -> Tuple:

@@ -1,28 +1,25 @@
-"""Build the compact original-500-COP gate-budget notebook."""
+"""Build the 500-COP gate-budget notebook."""
 from pathlib import Path
 import nbformat
 
 ROOT=Path(__file__).resolve().parents[2]
 CELLS = [('markdown',
-  '# Gate-Budget Comparisons: Original 500 COPs\n'
+  '# Gate-Budget Comparisons: 500 COPs\n'
   '\n'
-  'This notebook reads the original 500-COP dataset. GM-QAOA at $p=5$ and QAOA+ at $p=1$ define '
+  'This notebook reads the fixed 500-COP dataset. GM-QAOA at $p=5$ and QAOA+ at $p=1$ define '
   'separate circuit gate budgets. Each comparison includes '
   '$\\mathrm{PC\\text{-}QAOA}^{\\mathrm{V\\text{-}GB}}$ and '
   '$\\mathrm{PC\\text{-}QAOA}^{\\mathrm{LR\\text{-}GB}}$ at their allocated depths.\n'
   '\n'
-  'No training, simulation or resource estimation starts here. Figures use the manuscript notation, '
-  'colors, markers and Beamer-style sans-serif fonts. Shaded bands are pointwise 95% Student-$t$ '
-  'intervals across COPs.\n'
+  'The notebook reads saved results. Shaded bands show pointwise 95% Student-$t$ intervals across COPs.\n'
   '\n'
-  'While runs are incomplete, curves can contain different COPs. The coverage table reports the '
-  'contributing count at every size. Use the paired-difference tables to compare methods on identical '
-  'COPs; missing deep targets are never replaced by shallower results.'),
+  'Coverage tables report the number of COPs at each size. Paired comparisons use COPs '
+  'with completed target-depth results for both methods.'),
  ('code',
   'from pathlib import Path\n'
   'import os,sys,json,importlib\n'
   'from types import SimpleNamespace\n'
-  'REPO=next(p for p in [Path.cwd(),*Path.cwd().parents,Path.cwd()/"code-tuning"]\n'
+  'REPO=next(p for p in [Path.cwd(),*Path.cwd().parents]\n'
   '          if (p/"experiments/config.json").exists())\n'
   'sys.path.insert(0,str(REPO))\n'
   'HERE=REPO/"experiments"\n'
@@ -49,12 +46,12 @@ CELLS = [('markdown',
   'manifest=json.loads((HERE/"artifacts/manifest.json").read_text())\n'
   'references={r["id"]:r for r in manifest["instances"]}\n'
   'print("Dataset:",len(references),"COPs")\n'
-  'print("Figure Directory:",FIGURES)\n'),
+  'print("Figure Directory:",os.path.relpath(FIGURES,REPO))\n'),
  ('markdown',
   '## GM-QAOA Comparison Progress\n'
   '\n'
   'The GM-QAOA comparison loads independently of QAOA+. Completed and pending counts refer to the '
-  'original dataset.'),
+  'fixed dataset.'),
  ('code',
   'gm_budgets,gm_results,gm_progress=readers.load_gm_comparison()\n'
   'gm_frame=notebook_plots.prepare_gm(gm_results)\n'
@@ -94,7 +91,7 @@ CELLS = [('markdown',
  ('code', 'notebook_plots.render(q_budgets,q_frame,"QAOA+",FIGURES/"qaoa_p1")')]
 
 
-CALIBRATION_MARKDOWN='## Calibrated Linear Ramp\n\nBoth reference budgets use the same strict linear schedule. At layer $\\ell=1,\\ldots,p$,\n\n$$g_\\ell=\\frac{1.2}{\\sigma_0}\\frac{\\ell}{p},\\qquad b_\\ell=0.9\\frac{p-\\ell+1}{p},\\qquad\n\\sigma_0=\\sqrt{\\langle H_C^2\\rangle_{\\psi_0}-\\langle H_C\\rangle_{\\psi_0}^2}.$$\n\nThe cost unitary is $e^{-ig_\\ell H_C}$. The native cost angle is $2g_\\ell$; Grover operations use $e^{i2b_\\ell P_j}$, free-X operations use $e^{ib_\\ell X}$, and XY operations retain their generator convention. Zero variance falls back to the maximum absolute nonidentity Hamiltonian coefficient. Initial-state variance includes the full cost Hamiltonian, penalties, and slack register.\n\nThe schedule was chosen using the original QAOA+ gate budgets: primary constraints were split into training, validation, and testing groups, with 300, 100, and 100 COPs. The highest-validation strict linear candidate had amplitudes $1.2$ and $0.9$. These settings are transferred to the GM-QAOA budgets without retuning. No optimum is used to set angles on evaluation COPs. All cases, including $p=1$, use the calibrated angles. There is no angle optimization or circuit JIT compilation.\n\nCalibration details and held-out results are reported in Appendix E of the manuscript.'
+CALIBRATION_MARKDOWN='## Calibrated Linear Ramp\n\nBoth reference budgets use the same strict linear schedule. At layer $\\ell=1,\\ldots,p$,\n\n$$g_\\ell=\\frac{1.2}{\\sigma_0}\\frac{\\ell}{p},\\qquad b_\\ell=0.9\\frac{p-\\ell+1}{p},\\qquad\n\\sigma_0=\\sqrt{\\langle H_C^2\\rangle_{\\psi_0}-\\langle H_C\\rangle_{\\psi_0}^2}.$$\n\nThe cost unitary is $e^{-ig_\\ell H_C}$. The native cost angle is $2g_\\ell$. Grover operations use $e^{i2b_\\ell P_j}$, free-X operations use $e^{ib_\\ell X}$, and XY operations retain their generator convention. Zero variance falls back to the maximum absolute nonidentity Hamiltonian coefficient. Initial-state variance includes the full cost Hamiltonian, penalties, and slack register.\n\nThe schedule was chosen using the QAOA+ gate budgets: primary constraints were split into training, validation, and testing groups, with 300, 100, and 100 COPs. The highest-validation strict linear candidate had amplitudes $1.2$ and $0.9$. These settings are transferred to the GM-QAOA budgets without retuning. No optimum is used to set angles on evaluation COPs. All cases, including $p=1$, use the calibrated angles. There is no angle optimization or circuit JIT compilation.\n\nCalibration details and held-out results are reported in Appendix E of the manuscript.'
 CELLS.insert(2,("markdown",CALIBRATION_MARKDOWN))
 
 def main():
@@ -103,7 +100,7 @@ def main():
     notebook=nbformat.v4.new_notebook(cells=cells,metadata={
         'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'},
         'language_info':{'name':'python','version':'3'}})
-    path=ROOT/'experiments/notebooks/gate_budget_results.ipynb'
+    path=ROOT/'notebooks/03_gate_budget_and_linear_ramp.ipynb'
     nbformat.write(notebook,path)
     print(path)
 

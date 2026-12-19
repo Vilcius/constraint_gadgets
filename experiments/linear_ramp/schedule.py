@@ -1,4 +1,4 @@
-"""Strict linear schedule selected on the original calibration/validation split."""
+"""Linear schedule selected on the training and validation splits."""
 import numpy as np
 
 ANGLE_SCHEME = 'calibrated_linear_ramp_v1'

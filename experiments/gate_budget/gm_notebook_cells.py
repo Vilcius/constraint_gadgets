@@ -8,9 +8,9 @@ p=\max\left(1,\left\lfloor\frac{G_{\mathrm{GM}}(5)-A}{B}\right\rfloor\right).$$
 
 The linear-ramp variant uses the same target depths with the selected calibrated strict linear schedule (cost amplitude 1.2, mixer amplitude 0.9, initial-state energy standard deviation, and doubled Grover projector rotations), rerun for each target depth. It performs one forward circuit execution without angle optimization. Its line includes only completed ramp results.
 
-Gate counts include initial preparation and all repeated operations, decomposed into $\{RX,RY,RZ,H,X,Y,Z,T,S,\mathrm{CNOT}\}$. The allocated depths and minimum-depth exceptions are calculated from the saved resource tables and reported below. The circuits, slack penalties, optimizer settings and measurements remain unchanged. There is no depth cap or circuit compilation.
+Gate counts include initial preparation and all repeated operations, decomposed into $\{RX,RY,RZ,H,X,Y,Z,T,S,\mathrm{CNOT}\}$. The allocated depths and minimum-depth exceptions are calculated from the saved resource tables and reported below. There is no depth cap or circuit compilation.
 
-Saved target depths are included immediately. Missing targets require optimization; shallower results are not substituted. The timing figures include all optimized depths through the target, using the current uncompiled timings for depths 1–5. The two methods can require different amounts of classical optimization despite similar circuit gate counts. Figures compare only COPs with both results. Shaded bands show pointwise 95% Student-$t$ intervals across COPs.'''
+Comparisons use completed target depths. Timing figures sum optimization time through each target depth. The two methods can require different amounts of classical optimization despite similar circuit gate counts. Figures compare only COPs with both results. Shaded bands show pointwise 95% Student-$t$ intervals across COPs.'''
 CODE = r'''from experiments.gate_budget.gm_analysis import load_gm_comparison
 gm_budgets, gm_results, gm_progress = load_gm_comparison()
 print(f"GM-QAOA p=5: {int((gm_results.method == 'GM-QAOA').sum())}/{len(gm_budgets)} Available")

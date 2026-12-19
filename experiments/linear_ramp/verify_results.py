@@ -1,4 +1,4 @@
-"""Verify both saved public 500-COP calibrated linear-ramp datasets."""
+"""Verify both saved 500-COP linear-ramp datasets."""
 from pathlib import Path
 import json
 import numpy as np

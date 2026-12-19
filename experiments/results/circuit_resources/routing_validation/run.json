@@ -1,0 +1,67 @@
+{
+  "identifier": "c9e47c3a5f8dd75deb647a35462cb2bc90b74d63fe18c8d33fb48b182bad34bf",
+  "method": "routing_validation",
+  "manifest_hash": "177b2db67ea2c77a73825c24d9acf57f6e4e023e5ab97d2d6315c724b60ab95a",
+  "config": {
+    "sample": 20,
+    "seed": 3,
+    "workers": 2,
+    "threads": 6,
+    "seed_transpiler": 11,
+    "routing_hash": "b7a59dad924e35616ff0179fe308180f9d80e642f3abe91ec941c6748d8d403d",
+    "qiskit": "2.6.3",
+    "rustworkx": "0.18.1"
+  },
+  "source": {
+    "commit": "110abba44f21eca5cbba79dc00262922e2f4be70",
+    "files": {
+      "core/qaoa_plus.py": "cf15f5054dc54c57eaf2cfee56fd4da4d95647474fcc4bfdeed16cfcc0ee6387",
+      "core/penalty_qaoa.py": "a3e390cc96f7730c8d02807353e2cc66650833cb832db6ea693dbc90231eeb54",
+      "core/figure_style.py": "76eda4569851d5fe4869b2b550fcb8b4b1c3a5c092840d34d1fbb76c5b0b7681",
+      "core/resource_estimation.py": "f310511ce394980841b1367f59f24a3bf3067def45bc10268a07325c22a5d61d",
+      "core/dicke_state_prep.py": "07f4e8315f43b19fe54f6682a248fe91bbb6b3283131475aaf3298cc5be30383",
+      "core/vcg.py": "f9d39cbc225dbaa76335815c4edb98e59216438785c3b93fdd58937e07d1d424",
+      "core/optimization.py": "3babc37cc0ee9d3602741a5d06980d712baa25d1fc0dcde7dc5416b387a6ac97",
+      "core/gm_qaoa.py": "2140f73363be2c1b5f34c440413f809db54f749180d0d9e0192b0d08413eb854",
+      "core/constraint_handler.py": "d36f9ff81d10d44939a8978d659a348d5b87280c19fe3f9cd16f8b2e15166403",
+      "core/constraint_state_prep.py": "a061306962e600a4f87544e3f3c7e9ca35c5025868990a7eb371dfc82356fb87",
+      "core/storage.py": "1b1fd6b88640ebac577d9fe2475d1f72bf76de1226212bae7869cbd38168ac24",
+      "core/pc_qaoa.py": "ecb7e531e0af1584cd86f0eb781e30e9647cef227c15395b9709d196a22a0b70",
+      "core/penalty_heuristics.py": "0fe54ea1bf7ed778baa3d86c71224c8d0872fe3adab39275cdf4d355dd8f8a2f",
+      "core/qaoa_base.py": "ad645de1749f11bc7a333272bb24c1fabb418e0dd1087bfa9fb348ded0b9011e",
+      "core/__init__.py": "cc543314180d0ce9f623dafbac22f9a1fb85c23d9e7e54c3094b0181db9edcd3",
+      "experiments/config.json": "d6298ca8d59c67e48d8ff624b638346d0d78494684b327b77748e52d6a3b75d9",
+      "experiments/datasets.py": "19b8638ed988134dacc4d64b9a4ab7c6173507be77a527aafcdee176678e4833",
+      "experiments/runner.py": "9b2a309b82a9619d8e8b9a4db32925ad966ffc1a3e0a1e003b7a8a76a6c47c06",
+      "experiments/storage.py": "5b442ded4280b787751a726fa80ee5c9c30e6ebbb6cc84a5c2b175c4eb67b4c2",
+      "experiments/studies.py": "f2085dd5dc23139a757bd86ca834ab88c7654502667a4cc8dd1d96f8c25ee485",
+      "experiments/equal_layer.py": "05b88e4b84c8528153ef726a57278f870d606ffe3cab4649ac964bd44d9dc5db",
+      "experiments/gate_budget/simulator.py": "13d5916612d3af9fca20c4753c3336ab296adf7a0de0009c9670826a0a452cdf",
+      "experiments/circuit_resources/__init__.py": "05b31b603848c0d52ae134e0b15880b420ca56a4cc18ebb39241c3070e214302",
+      "experiments/circuit_resources/runner.py": "88fad36ef37d7b40d4f015dc5ee11faea012f9c419f1fb3b40ece54e980fdef9",
+      "experiments/circuit_resources/circuits.py": "62d038227709f3c6909f82730df887eb1b09e23c7c961a6399592c35dbea2d13",
+      "experiments/circuit_resources/analysis.py": "8bdb60e491593e83a8af65aa282b189fa4c62fa85ee2bc7a15fa827608b83b89",
+      "experiments/partition_comparison/runner.py": "7239038554438cc9e573faac045785c2351d4630165f5c7a05b87f3260373033",
+      "experiments/partition_comparison/analysis.py": "eb645d54f974c12ad140521c838f09a868fed350bdacadd14c72d0e37933f5fb",
+      "experiments/partition_comparison/__init__.py": "15b13f3d8042ccb76f2641cb2af8bb900a7103b646c4764b2f0a315a8b81fba2"
+    }
+  },
+  "environment": {
+    "python": "3.12.12",
+    "platform": "Linux-5.14.0-741.28.1.el9_9.x86_64-x86_64-with-glibc2.34",
+    "packages": {
+      "pennylane": "0.43.1",
+      "pennylane-lightning": "0.43.0",
+      "jax": "0.6.2",
+      "jaxlib": "0.6.2",
+      "optax": "0.2.5",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "sympy": "1.14.0",
+      "matplotlib": "3.10.3",
+      "pandas": "2.3.1",
+      "nbformat": "5.10.4",
+      "nbclient": "0.11.0"
+    }
+  }
+}

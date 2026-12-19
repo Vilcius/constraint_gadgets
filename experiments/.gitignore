@@ -92,7 +92,7 @@ results/linear_ramp_gm_p5/**
 !results/linear_ramp_gm_p5/**/*.json
 !results/linear_ramp_gm_p5/**/*.csv
 
-# Completed linear-ramp calibration; checkpoints and other outputs remain local.
+# Linear-ramp calibration results
 !calibration/results/
 calibration/results/**
 !calibration/results/**/
@@ -110,9 +110,9 @@ calibration/results/**
 results/circuit_resources/**
 !results/circuit_resources/**/
 !results/circuit_resources/**/*.json
-!results/circuit_resources/*.csv
+!results/circuit_resources/**/*.csv
 
-# Constraint-partition comparison; checkpoints remain local.
+# Constraint-partition results
 !results/partition_comparison/
 results/partition_comparison/**
 !results/partition_comparison/**/

@@ -62,7 +62,7 @@ def load_gm_comparison(output=None):
                 continue
             if record is None or [r['depth'] for r in history] != list(range(1, target+1)):
                 continue
-            # Use current uncompiled prefix times for imported historical prefixes.
+            # Sum uncompiled optimization times for the reused prefix.
             timing = sum(float(r.get('optimize_seconds', 0)) for r in history if r['depth'] > 5)
             timing += sum(float(r.get('optimize_seconds', 0)) for r in prefix if r['depth'] <= min(5, target))
             chosen = dict(**budget, **metrics(np.asarray(record['counts'])/sum(record['counts']), instance))

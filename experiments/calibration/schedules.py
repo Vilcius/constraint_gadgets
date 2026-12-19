@@ -30,6 +30,6 @@ def angles(spec,depth,scale):
     l=np.arange(1,depth+1,dtype=float)
     x=l/depth;y=1-(l-1)/depth
     if spec.get('shape','linear') != 'linear':
-        raise ValueError('Public calibration accepts linear schedules only')
+        raise ValueError('Calibration accepts linear schedules only')
     cooling=min(1.,(spec['depth_pivot']/depth)**spec['depth_power'])
     return np.column_stack((2*spec['gamma']*cooling*x/scale,spec['beta']*cooling*y))

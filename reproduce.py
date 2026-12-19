@@ -4,12 +4,14 @@
 Usage:
     uv run python reproduce.py all       # Render all figures, print tables, verify headline numbers
     uv run python reproduce.py figures   # Render Figures 2, 3, 4, and Appendix Figure 6 (PDF + PNG)
-    uv run python reproduce.py tables    # Print Tables 1, 7, 8-10, dataset stats, test split, paired CIs
+    uv run python reproduce.py tables    # Print manuscript tables, dataset statistics, test metrics, and paired CIs
     uv run python reproduce.py verify    # Run headline-number verification assertions
 """
 from __future__ import annotations
 
 import argparse
+import subprocess
+import sys
 from pathlib import Path
 
 from experiments.paper_reproduction import (
@@ -64,16 +66,16 @@ def main() -> None:
         print("\n=== Appendix C: Search-Space Reduction (|F| vs |F_str|) ===")
         print(ds["search_space"].round(2).to_string(index=False))
 
-        print("\n=== Appendix Table 7: Logical Circuit Resources and Optimization Time ===")
+        print("\n=== Circuit Resources and Optimization Time ===")
         print(table_7_resources(data).to_string(index=False))
 
-        print("\n=== Appendix Table 8: Equal-Layer p=5 Grouped by Overlap ===")
+        print("\n=== Equal-Layer p=5 Grouped by Overlap ===")
         print(table_8_overlap_equal_layer(data).to_string(index=False))
 
-        print("\n=== Appendix Table 9: One-Layer QAOA+ Budget by Compliance ===")
+        print("\n=== One-Layer QAOA+ Budget by Compliance ===")
         print(table_9_qaoa_budget_compliance(data).to_string(index=False))
 
-        print("\n=== Appendix Table 10: Both Gate Budgets Grouped by Overlap ===")
+        print("\n=== Both Gate Budgets Grouped by Overlap ===")
         print(table_10_gate_budget_overlap(data).to_string(index=False))
 
         print("\n=== Appendix E: 100-COP Held-Out Test Split (10,000 shots) ===")
@@ -81,6 +83,10 @@ def main() -> None:
 
         print("\n=== Appendix F: 50-Cluster Paired-Difference 95% Student-t CIs ===")
         print(paired_clustered_ci_summary(data).to_string(index=False))
+
+    if args.action in ("all", "tables", "verify"):
+        for module in ("circuit_resources", "partition_comparison"):
+            subprocess.run([sys.executable, "-m", f"experiments.{module}.analysis", "--verify"], check=True)
 
     if args.action == "verify":
         print("All headline manuscript assertions passed.")

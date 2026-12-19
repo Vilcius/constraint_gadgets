@@ -70,6 +70,8 @@ Reproducing the paper figures and tables reads the saved 500-COP results and doe
 │   ├── 📄 <a href="experiments/run_linear_ramp.py">run_linear_ramp.py</a>                            ← Linear-ramp gate-budget PC-QAOA runner
 │   ├── 📄 <a href="experiments/compute_resources.py">compute_resources.py</a>                          ← Logical resource counts (PC-QAOA, QAOA+, Penalty)
 │   ├── 📄 <a href="experiments/gm_analysis.py">gm_analysis.py</a>                                ← Logical resource counts (GM-QAOA)
+│   ├── 📁 <a href="experiments/circuit_resources/">circuit_resources/</a>                         ← Logical and routed circuit resources
+│   ├── 📁 <a href="experiments/partition_comparison/">partition_comparison/</a>                      ← Alternative constraint partitions
 │   ├── 📄 <a href="experiments/paper_reproduction.py">paper_reproduction.py</a>                         ← Data loading and plotting for paper figures/tables
 │   ├── 📁 <a href="experiments/artifacts/">artifacts/</a>                                    ← Fixed 500-COP manifest (<a href="experiments/artifacts/manifest.json">manifest.json</a>)
 │   ├── 📁 <a href="experiments/gate_budget/">gate_budget/</a>                                  ← Gate-budget allocation rules and simulator
@@ -131,7 +133,7 @@ Completed simulation outputs are saved under [experiments/results/](experiments/
 uv run python reproduce.py all
 ```
 
-This writes Figures 2, 3, 4, and Appendix Figure 6 (PDF and PNG) and prints Tables 1, 7, 8 to 10, Appendix C dataset counts, Appendix E held-out test metrics, and Appendix F 50-cluster paired-difference confidence intervals.
+This writes the manuscript figures as PDF and PNG files and prints the summary tables, circuit resources, partition comparisons, dataset counts, held-out test metrics, and paired confidence intervals.
 
 To inspect the figures and tables interactively, open JupyterLab:
 
@@ -160,13 +162,15 @@ uv run python experiments/run_qaoa_plus.py        run --workers 2 --threads 6
 uv run python experiments/run_gm_qaoa.py          run --workers 2 --threads 6
 ```
 
-Compute logical gate counts:
+Compute the manuscript circuit resources:
 
 ```bash
-uv run python experiments/compute_resources.py
-uv run python experiments/compute_resources.py --stateprep-only
-uv run python -m experiments.gm_analysis --limit 0 --timeout 120
+uv run python -m experiments.circuit_resources.runner logical --output paper_outputs/circuit_resources --workers 2 --threads 6
+uv run python -m experiments.circuit_resources.runner route --output paper_outputs/circuit_resources --workers 2 --threads 6
+uv run python -m experiments.circuit_resources.analysis --results paper_outputs/circuit_resources --write
 ```
+
+The [circuit-resource guide](experiments/circuit_resources/README.md) and [partition-comparison guide](experiments/partition_comparison/README.md) include the remaining checks and rerun commands.
 
 Run the gate-budget and linear-ramp studies:
 
@@ -188,7 +192,7 @@ Additional runner options and multi-machine sharding are described in [experimen
 
 ## Reproducibility
 
-The dataset manifest ([experiments/artifacts/manifest.json](experiments/artifacts/manifest.json)) stores all 500 objective matrices, constraint sets, structural partitions, feasible sets, optimal solutions, and random seeds. Each saved result directory records its manifest hash, hyperparameters, optimizer settings, and 10,000-shot measurement metrics so all paper figures and tables can be regenerated directly from disk.
+The dataset manifest ([experiments/artifacts/manifest.json](experiments/artifacts/manifest.json)) stores all 500 objective matrices, constraint sets, structural partitions, feasible sets, optimal solutions, and random seeds. Each saved result directory records its manifest hash, hyperparameters, optimizer settings, and 10,000-shot measurement metrics so benchmark figures and tables can be regenerated from the saved results.
 
 ## Citation
 

@@ -1,6 +1,6 @@
 # Linear-ramp calibration
 
-This folder contains the code and results for the calibration in Appendix E. It uses the benchmark's [500 COPs](../artifacts/manifest.json), [training/validation/test split](../linear_ramp/calibration_split.json), and public simulator.
+This folder contains the code and results for the calibration in Appendix E. It uses the benchmark's [500 COPs](../artifacts/manifest.json), [training/validation/test split](../linear_ramp/calibration_split.json), and statevector simulator.
 
 ## Saved results
 
@@ -24,7 +24,7 @@ The selected schedule is `dea23ca882c7`:
 
 Its mean exact P(opt) is 0.3862883902 on validation and 0.3522137969 on the 100 held-out test COPs. Test results are not used to select the schedule.
 
-Each stage includes run settings, source hashes, per-COP JSON results and summary CSVs. Calibration results contain exact and 10,000-shot metrics, energies and timings. Full distributions and counts were not saved for every calibration candidate. The separate `test/` folder includes angles, probabilities and counts. Source hashes and run identities describe the original runs.
+Each stage includes run settings, source hashes, per-COP JSON results and summary CSVs. Results contain exact and 10,000-shot metrics, energies and timings. The `test/` folder also includes angles, probabilities and counts.
 
 ## Check the saved results
 
@@ -57,4 +57,4 @@ uv run python -m experiments.calibration.runner test --output paper_outputs/cali
 uv run python -m experiments.calibration.analysis --results paper_outputs/calibration --verify
 ```
 
-To run one stage, add `--stage screen`, `train`, `refine`, `wide` or `validation` to the `run` command. Later stages need the earlier results. Repeating a command resumes compatible saved work. New timings depend on the machine and do not replace the saved historical timings.
+To run one stage, add `--stage screen`, `train`, `refine`, `wide` or `validation` to the `run` command. Later stages need the earlier results. Repeating a command resumes compatible saved work.

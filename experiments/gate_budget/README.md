@@ -16,7 +16,7 @@ uv run python experiments/run_gate_budget_stateprep.py run --reference-method qa
 uv run python experiments/run_gate_budget_stateprep.py run --reference-method gm_qaoa --workers 2 --threads 6
 ```
 
-The linear-ramp comparisons use the same layer allocations and the fixed schedule in [../linear_ramp/config.json](../linear_ramp/config.json), with cost amplitude 1.6, mixer amplitude 0.9, and initial-state energy standard-deviation normalization. The parameters are shared across both reference budgets.
+The linear-ramp comparisons use the same layer allocations and the fixed schedule in [../linear_ramp/config.json](../linear_ramp/config.json), with cost amplitude 1.2, mixer amplitude 0.9, and initial-state energy standard-deviation normalization. The parameters are shared across both reference budgets.
 
 ```bash
 uv run python experiments/run_linear_ramp.py run --reference-method qaoa_plus --workers 2 --threads 6

@@ -1,9 +1,8 @@
-"""Gate-budget plot labels and legends matching the current manuscript."""
+"""Gate-budget plot labels, colors, and legends."""
 import math
 import numpy as np
 from core.figure_style import FigureWriter as BaseFigureWriter
 
-# manuscript/scripts/figure_palette.py: identical semantic colors.
 VGB_COLOR='#009E73'
 RAMP_COLOR='#E69F00'
 QAOA_COLOR='#8B5FBF'

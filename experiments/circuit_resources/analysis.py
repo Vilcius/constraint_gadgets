@@ -14,6 +14,7 @@ extrapolated linearly from p = 1 and p = 2.
 import argparse
 import glob
 import json
+import random
 from pathlib import Path
 
 import numpy as np
@@ -30,6 +31,59 @@ def read_records(folder):
     for path in sorted(glob.glob(str(folder / "*.json"))):
         rows += json.loads(Path(path).read_text())
     return pd.DataFrame(rows)
+
+
+def verify_records(results):
+    from .circuits import load_manifest
+    identifiers = [i["id"] for i in load_manifest()]
+    for folder, levels in [("logical", [identifiers, METHODS, [1, 2, 5]]),
+                           ("routing", [identifiers, METHODS, [1, 2], ["line", "grid"]])]:
+        keys = ["instance_id", "method", "p"] + (["topology"] if folder == "routing" else [])
+        frame = read_records(results / folder)
+        actual = pd.MultiIndex.from_frame(frame[keys])
+        expected = pd.MultiIndex.from_product(levels, names=keys)
+        if actual.has_duplicates or len(actual.difference(expected)) or len(expected.difference(actual)):
+            raise ValueError(f"{folder}: missing, unexpected, or duplicate records")
+
+
+def verify_routing_validation(results):
+    directory = results / "routing_validation"
+    selected = json.loads((directory / "selection.json").read_text())
+    from .circuits import load_manifest
+    configuration = json.loads((directory / "run.json").read_text())["config"]
+    expected_selection = random.Random(configuration["seed"]).sample(load_manifest(), configuration["sample"])
+    if selected != [i["id"] for i in expected_selection]:
+        raise ValueError("Routing validation selection differs from its saved seed")
+    extrapolated = pd.read_csv(results / "routing.csv").set_index(["instance_id", "method", "topology"])
+    rows, skipped = [], []
+    for identifier in selected:
+        records = json.loads((directory / f"{identifier}.json").read_text())
+        for method in METHODS:
+            group = [r for r in records if r["method"] == method]
+            complete = [r for r in group if r["status"] == "complete"]
+            if not (len(group) == 1 and group[0]["status"] == "skipped"):
+                if len(complete) != 2 or {r["topology"] for r in complete} != {"line", "grid"}:
+                    raise ValueError(f"Incomplete routing validation: {identifier}, {method}")
+        for record in records:
+            if record["instance_id"] != identifier or record["method"] not in METHODS:
+                raise ValueError(f"Unexpected routing validation record: {identifier}")
+            if record["status"] == "skipped":
+                skipped.append(record)
+                continue
+            e = extrapolated.loc[(identifier, record["method"], record["topology"])]
+            rows.append({**record, "cnot_relative": e.routed_cnot_5 / record["cnot"] - 1,
+                         "depth_relative": e.routed_depth_5 / record["depth"] - 1})
+    rebuilt = pd.DataFrame(rows)
+    for metric in ("cnot", "depth"):
+        rebuilt[f"{metric}_absolute_relative"] = rebuilt[f"{metric}_relative"].abs()
+    saved = pd.read_csv(directory / "validation.csv")
+    rebuilt = pd.read_csv(pd.io.common.StringIO(rebuilt.to_csv(index=False)))
+    pd.testing.assert_frame_equal(saved, rebuilt, check_exact=False, rtol=1e-12)
+    if skipped != json.loads((directory / "skipped.json").read_text()):
+        raise ValueError("Routing validation skip records differ")
+    print(f"Direct routing validation: {len(selected)} COPs, {len(saved)} circuits, {len(skipped)} skipped method/COP combinations")
+    print(f"Mean absolute relative errors: CNOT {100 * saved.cnot_absolute_relative.mean():.2f}%, "
+          f"depth {100 * saved.depth_absolute_relative.mean():.2f}%")
 
 
 def build_tables(results):
@@ -149,6 +203,10 @@ def main():
     parser.add_argument("--write", action="store_true", help="rebuild the CSVs in --results")
     parser.add_argument("--figure", type=Path, help="directory for the resource figure")
     args = parser.parse_args()
+    if args.verify:
+        verify_records(args.results)
+        if (args.results / "routing_validation").exists():
+            verify_routing_validation(args.results)
     logical, wide, routing = build_tables(args.results)
     tables = {"logical.csv": logical, "resources.csv": wide, "routing.csv": routing}
     if args.write:

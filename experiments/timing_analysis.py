@@ -1,4 +1,4 @@
-"""Read isolated uncompiled reruns without changing original performance data."""
+"""Load and compare compiled and uncompiled optimization timings."""
 import json
 from pathlib import Path
 import numpy as np

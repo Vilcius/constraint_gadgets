@@ -72,6 +72,34 @@ def initialize_worker(slots, stop, threads):
     signal.signal(signal.SIGTERM, lambda *_: stop.set())
 
 
+@contextmanager
+def experiment_pool(workers=2, threads=6, jobs=1):
+    """Use the benchmark's physical-core allocation for additional experiments."""
+    if workers < 1 or threads < 1:
+        raise ValueError("workers and threads must be positive")
+    cpus = physical_cpus()
+    workers = min(workers, len(cpus), max(1, jobs))
+    per_worker = min(threads, max(1, len(cpus) // workers))
+    context = mp.get_context("spawn")
+    stop, slots = context.Event(), context.Queue()
+    for index in range(workers):
+        slots.put(cpus[index * per_worker:(index + 1) * per_worker])
+    print(f"{workers} workers × {per_worker} physical CPU cores", flush=True)
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(
+        max_workers=workers, mp_context=context, initializer=initialize_worker,
+        initargs=(slots, stop, per_worker), max_tasks_per_child=1,
+    ) as pool:
+        yield pool
+
+
+def experiment_task(task, job):
+    try:
+        return task(job)
+    finally:
+        SLOTS.put(SLOT)
+
+
 def worker(job):
     try:
         if STOP.is_set():

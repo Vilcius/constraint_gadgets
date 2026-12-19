@@ -10,8 +10,7 @@ Training procedure:
 2. ma-QAOA layer sweep, warm-starting each new layer from the previous
    depth's optimal angles, until AR >= ar_threshold or max_layers.
 
-The only public training entry point is train().  Raw angle optimisation
-is intentionally not exposed.
+Use train() to optimize the gadget angles.
 """
 
 import itertools as it
@@ -43,7 +42,7 @@ def state_quality(state, feasible_mask):
 
 
 def loss_from_state(state, feasible_mask, mode=1, weight=1.0):
-    """mode 0: historical energy; 1: total infidelity; 2: conditional loss."""
+    """mode 0: energy; 1: total infidelity; 2: conditional loss."""
     p_f, fidelity, conditional = state_quality(state, feasible_mask)
     return jnp.real(jnp.where(mode == 0, 1-2*p_f,
                     jnp.where(mode == 1, 1-fidelity,
@@ -169,7 +168,7 @@ class VCG:
         self.train_time = None   # wall-clock seconds for the full train() call
 
     # ------------------------------------------------------------------
-    # Training (the only public path to set opt_angles)
+    # Training
     # ------------------------------------------------------------------
 
     def train(self, verbose: bool = True) -> float:
@@ -381,8 +380,8 @@ class VCG:
     def tuning_functions(self, angle_strategy, n_layers):
         """Opt-in state/loss QNodes with dynamic mode/weight for JIT reuse.
 
-        Retains the legacy parameter layout (including its unused identity
-        slot), so exported angles work with existing opt_circuit()/DB loaders.
+        The parameter layout includes an unused identity slot for compatibility
+        with opt_circuit() and database loaders.
         """
         dev = qml.device('default.qubit', wires=self.var_wires)
         mask = jnp.asarray(self.outcomes) == -1

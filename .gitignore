@@ -34,8 +34,7 @@ results/pending_overlapping/
 # Gadget DB backup
 gadgets/vcg_db.pkl.bak
 
-# Track completed scientific runs and their archived source.
-# Other runs, smoke outputs, and process locks remain local.
+# Tuning results
 tuning/results/*
 !tuning/results/full/
 !tuning/results/full-b-five-methods/
@@ -57,17 +56,17 @@ experiments/tests/
 *.log
 *.out
 
-# Optimizer continuation state stays local; retain scientific gadget files.
+# Optimizer checkpoints and process locks
 **/checkpoint.pkl
 **/checkpoint.previous.pkl
 **/.run.lock
 
-# Keep tuning data, but not generated figure exports.
+# Generated tuning figures
 tuning/results/**/figures/
 tuning/results/**/*.pdf
 tuning/results/**/*.png
 
-# Local uv virtual environment, reproduced paper figure outputs, and archived v1 files
+# Virtual environment, generated figures, and archives
 .venv/
 .pytest_cache/
 paper_outputs/

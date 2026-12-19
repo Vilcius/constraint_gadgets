@@ -27,6 +27,8 @@ def source_identity():
         ROOT / "tuning" / "results" / "full" / "selected_vcg_db.pkl",
         ROOT / "tuning" / "results" / "full" / "manifest_a.json",
     ]
+    files += list((HERE / "circuit_resources").glob("*.py"))
+    files += list((HERE / "partition_comparison").glob("*.py"))
     hashes = {
         str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
         for path in files if path.exists()

@@ -30,7 +30,7 @@ def initial_preparation_rows(resources):
             layer = (float(five[metric]) - float(one[metric])) / 4
             if preparation < -1e-7 or layer < -1e-7:
                 raise ValueError(f'Negative affine component: {key}, {metric}')
-            # Existing published tables store integer gate counts. Refuse silent
+            # Saved tables store integer gate counts. Refuse silent
             # rounding if a future estimator/model no longer has this property.
             if not np.isclose(preparation, round(preparation), atol=1e-7, rtol=0):
                 raise ValueError(f'Noninteger preparation estimate: {key}, {metric}')

@@ -32,7 +32,7 @@ def verify(results, replay=False):
         if 'protocol' in run:
             historical = {k: run[k] for k in ('protocol', 'specification', 'manifest_hash', 'source', 'environment')}
             if digest(historical) != run_id:
-                raise ValueError('Historical generating identity mismatch')
+                raise ValueError('Run identity mismatch')
         rows = []
         by_id = {}
         for iid in selected['instances']:
@@ -46,7 +46,7 @@ def verify(results, replay=False):
             if 'protocol' in run:
                 expected_id = digest([run_id, iid, dict(candidates=selected['candidates'], depth=budgets[iid]['target_depth'])])
                 if record['identity'] != expected_id:
-                    raise ValueError('Historical task identity mismatch')
+                    raise ValueError('Task identity mismatch')
             for row in record['rows']:
                 if row['instance_id'] != iid or row['depth'] != budgets[iid]['target_depth']:
                     raise ValueError('Instance or budget mismatch')
