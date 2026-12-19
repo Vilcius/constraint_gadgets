@@ -1,0 +1,29 @@
+{
+  "candidate": {
+    "family": "wide_followup",
+    "normalization": "initial_std",
+    "gamma": 1.2,
+    "beta": 0.9,
+    "shape": "linear",
+    "grover_gap": 2.0,
+    "depth_power": 0.0,
+    "depth_pivot": 20.0,
+    "id": "dea23ca882c7"
+  },
+  "angles": [
+    [
+      0.046129373659152546,
+      0.9
+    ]
+  ],
+  "normalizers": {
+    "max_all": 38.25,
+    "max_pair": 18.75,
+    "max_linear": 38.25,
+    "rms": 57.41678761477343,
+    "local_l1": 59.5,
+    "mean_abs": 7.116666666666666,
+    "initial_std": 52.02758697166518,
+    "spectral_half_range": 83.5
+  }
+}

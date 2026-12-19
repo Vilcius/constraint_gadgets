@@ -20,6 +20,7 @@ This folder holds the fixed 500-COP benchmark dataset, experiment runners, logic
 | [paper_reproduction.py](paper_reproduction.py) | Data loader and plotting functions used by [reproduce.py](../reproduce.py) and [notebooks/01_paper_figures_and_tables.ipynb](../notebooks/01_paper_figures_and_tables.ipynb). |
 | [gate_budget/README.md](gate_budget/README.md) | Gate-budget allocation rules, NumPy statevector simulator, and simulator details. |
 | [linear_ramp/](linear_ramp/) | Linear-ramp schedule ($g_\ell = \frac{1.2}{\sigma_i}\frac{\ell}{p_i}$, $d_\ell = 0.9\frac{p_i - \ell + 1}{p_i}$), simulator, and 100-COP test split (`calibration_split.json`). |
+| [calibration/](calibration/) | Linear-ramp calibration code, candidate grids, stage results, and held-out test data (Appendix E). |
 | [results/](results/) | Saved 500-COP optimization results and logical resource tables. |
 
 ## Running Commands

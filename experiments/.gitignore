@@ -8,11 +8,8 @@
 **/results/*
 !**/results/.gitkeep
 
-# Collected figures for local sharing
+# Generated figures
 figures/
-
-# Separate local benchmark excluded from this published snapshot
-knapsack_ev/
 
 # Fixed random-COP dataset used by the published notebooks
 !artifacts/manifest.json
@@ -24,8 +21,6 @@ results/equal_layer/**
 !results/equal_layer/**/*.json
 !results/equal_layer/**/*.csv
 !results/equal_layer/**/*.md
-!results/equal_layer/**/*.pdf
-!results/equal_layer/**/*.png
 
 !results/gate_budget/
 results/gate_budget/**
@@ -33,8 +28,6 @@ results/gate_budget/**
 !results/gate_budget/**/*.json
 !results/gate_budget/**/*.csv
 !results/gate_budget/**/*.md
-!results/gate_budget/**/*.pdf
-!results/gate_budget/**/*.png
 
 !results/gate_budget_linear_ramp_mixer_scaled/
 results/gate_budget_linear_ramp_mixer_scaled/**
@@ -42,8 +35,6 @@ results/gate_budget_linear_ramp_mixer_scaled/**
 !results/gate_budget_linear_ramp_mixer_scaled/**/*.json
 !results/gate_budget_linear_ramp_mixer_scaled/**/*.csv
 !results/gate_budget_linear_ramp_mixer_scaled/**/*.md
-!results/gate_budget_linear_ramp_mixer_scaled/**/*.pdf
-!results/gate_budget_linear_ramp_mixer_scaled/**/*.png
 
 !results/resource_estimates/
 results/resource_estimates/**
@@ -51,8 +42,6 @@ results/resource_estimates/**
 !results/resource_estimates/**/*.json
 !results/resource_estimates/**/*.csv
 !results/resource_estimates/**/*.md
-!results/resource_estimates/**/*.pdf
-!results/resource_estimates/**/*.png
 
 !results/stateprep_resource_estimates/
 results/stateprep_resource_estimates/**
@@ -60,26 +49,6 @@ results/stateprep_resource_estimates/**
 !results/stateprep_resource_estimates/**/*.json
 !results/stateprep_resource_estimates/**/*.csv
 !results/stateprep_resource_estimates/**/*.md
-!results/stateprep_resource_estimates/**/*.pdf
-!results/stateprep_resource_estimates/**/*.png
-
-!results/figures/
-results/figures/**
-!results/figures/**/
-!results/figures/**/*.json
-!results/figures/**/*.csv
-!results/figures/**/*.md
-!results/figures/**/*.pdf
-!results/figures/**/*.png
-
-!results/vcg_figures/
-results/vcg_figures/**
-!results/vcg_figures/**/
-!results/vcg_figures/**/*.json
-!results/vcg_figures/**/*.csv
-!results/vcg_figures/**/*.md
-!results/vcg_figures/**/*.pdf
-!results/vcg_figures/**/*.png
 
 # Intermediate per-depth records and obsolete archives stay local.
 results/gate_budget/**/depth_*.json
@@ -122,3 +91,16 @@ results/linear_ramp_gm_p5/**
 !results/linear_ramp_gm_p5/**/
 !results/linear_ramp_gm_p5/**/*.json
 !results/linear_ramp_gm_p5/**/*.csv
+
+# Completed linear-ramp calibration; checkpoints and other outputs remain local.
+!calibration/results/
+calibration/results/**
+!calibration/results/**/
+!calibration/results/**/run.json
+!calibration/results/**/selection.json
+!calibration/results/**/result.json
+!calibration/results/**/status.json
+!calibration/results/**/angles.json
+!calibration/results/**/distribution.json
+!calibration/results/**/*.csv
+!calibration/results/selected_schedule.json
