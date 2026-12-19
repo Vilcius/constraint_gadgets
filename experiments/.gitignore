@@ -104,3 +104,19 @@ calibration/results/**
 !calibration/results/**/distribution.json
 !calibration/results/**/*.csv
 !calibration/results/selected_schedule.json
+
+# Ancilla-free logical and routed circuit resources.
+!results/circuit_resources/
+results/circuit_resources/**
+!results/circuit_resources/**/
+!results/circuit_resources/**/*.json
+!results/circuit_resources/*.csv
+
+# Constraint-partition comparison; checkpoints remain local.
+!results/partition_comparison/
+results/partition_comparison/**
+!results/partition_comparison/**/
+!results/partition_comparison/plan.json
+!results/partition_comparison/**/depths.json
+!results/partition_comparison/**/result.json
+!results/partition_comparison/**/status.json

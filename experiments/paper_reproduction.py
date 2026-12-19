@@ -372,8 +372,8 @@ def figure_4_gate_budget(data: PaperData, save_dir: Path | None = None):
     axes[0, 1].set_title("(a) One-layer QAOA+ gate budget", fontsize=8.5, pad=10, loc="left", x=0.18)
     axes[1, 1].set_title("(b) Five-layer GM-QAOA gate budget", fontsize=8.5, pad=10, loc="left", x=0.15)
     gb_handles = [
-        Line2D([], [], color=VARIANT_COLORS["Gate budget"], marker="s", label=r"PC-QAOA$^{\mathrm{V-GB}}$", lw=1.3, markersize=3.5),
-        Line2D([], [], color=VARIANT_COLORS["Linear ramp"], marker="^", label=r"PC-QAOA$^{\mathrm{LR-GB}}$", lw=1.3, markersize=3.5),
+        Line2D([], [], color=VARIANT_COLORS["Gate budget"], marker="s", label=r"PC-QAOA$^{\mathrm{V\text{-}GB}}$", lw=1.3, markersize=3.5),
+        Line2D([], [], color=VARIANT_COLORS["Linear ramp"], marker="^", label=r"PC-QAOA$^{\mathrm{LR\text{-}GB}}$", lw=1.3, markersize=3.5),
         Line2D([], [], color=COLORS["QAOA+"], marker="D", label="QAOA+, $p=1$", lw=1.3, markersize=3.5),
         Line2D([], [], color=COLORS["GM-QAOA"], marker="D", label="GM-QAOA, $p=5$", lw=1.3, markersize=3.5),
     ]

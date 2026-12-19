@@ -21,6 +21,8 @@ This folder holds the fixed 500-COP benchmark dataset, experiment runners, logic
 | [gate_budget/README.md](gate_budget/README.md) | Gate-budget allocation rules, NumPy statevector simulator, and simulator details. |
 | [linear_ramp/](linear_ramp/) | Linear-ramp schedule ($g_\ell = \frac{1.2}{\sigma_i}\frac{\ell}{p_i}$, $d_\ell = 0.9\frac{p_i - \ell + 1}{p_i}$), simulator, and 100-COP test split (`calibration_split.json`). |
 | [calibration/](calibration/) | Linear-ramp calibration code, candidate grids, stage results, and held-out test data (Appendix E). |
+| [circuit_resources/](circuit_resources/) | Ancilla-free logical gate counts, depth, two-qubit depth, and routed resources on line and grid connectivity (Section 6.2.2, Table 10). |
+| [partition_comparison/](partition_comparison/) | Comparison of alternative constraint partitions on the 250 overlapping COPs (Appendix F.1). |
 | [results/](results/) | Saved 500-COP optimization results and logical resource tables. |
 
 ## Running Commands
@@ -41,6 +43,10 @@ uv run python experiments/run_gm_qaoa.py          run --workers 2 --threads 6
 uv run python experiments/compute_resources.py
 uv run python experiments/compute_resources.py --stateprep-only
 uv run python -m experiments.gm_analysis --limit 0 --timeout 120
+
+# Ancilla-free circuit resources and partition comparison (see each folder's README)
+uv run python -m experiments.circuit_resources.analysis --verify
+uv run python -m experiments.partition_comparison.analysis --verify
 
 # Gate-budget variational and linear-ramp runs
 uv run python experiments/run_gate_budget_stateprep.py run --workers 2 --threads 6
